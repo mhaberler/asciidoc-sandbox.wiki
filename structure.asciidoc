@@ -1,5 +1,7 @@
 = Extending LinuxCNC
 
+:relative-ext: .asciidoc
+
 :ini: {basebackend@docbook:'':ini}
 :hal: {basebackend@docbook:'':hal}
 :ngc: {basebackend@docbook:'':ngc}
@@ -2735,5 +2737,4 @@ automatically does 'the right thing' if needed.
   or oword subroutine. This sets the error message and aborts the
   progam. Previously there was no clean way to abort a Python oword
   subroutine.
-
 
