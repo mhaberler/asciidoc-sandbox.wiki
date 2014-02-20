@@ -1,4 +1,3 @@
-
 = Extending LinuxCNC
 
 :ini: {basebackend@docbook:'':ini}
@@ -66,10 +65,10 @@ M- and G-codes, and O-words subroutine calls have some fairly different syntax.
 O-word procedures, for example, take positional parameters
 with a specific syntax like so:
 
-[source,{ngc}]
----------------------------------------------------------------------
+----
+; a Quoted Block
 o<test> call [1.234] [4.65]
----------------------------------------------------------------------
+----
 
 whereas M- or G-codes typically take required or optional 'word'
 parameters. For istance, G76 (threading) requires the P,Z,I,J and K
@@ -211,7 +210,7 @@ To give you an idea how the pieces fit together, let's explore a
 fairly minimal but complete remapped code definition. We choose an
 unallocated M-code and add the following option to the ini file:
 
-[source,{ini}]
+[source,ini]
 ---------------------------------------------------------------------
 [RS274NGC]
 REMAP=M400  modalgroup=10 argspec=Pq ngc=myprocedure
@@ -477,7 +476,7 @@ in the `module_basename.remap` module
 which might look like so:
 
 [source,python]
----------------------------------------------------------------------
+----
 from interpreter import INTERP_OK
 from emccanon import MESSAGE
 
@@ -488,7 +487,8 @@ def g886(self, **words):
         MESSAGE("the P word was present")
     MESSAGE("comment on this line: '%s'" % (self.blocks[self.remap_level].comment))
     return INTERP_OK
----------------------------------------------------------------------
+----
+
 Try this with out with:
   g88.6 x1 y2 z3
   g88.6 x1 y2 z3 p33 (a comment here)
