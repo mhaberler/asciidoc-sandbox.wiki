@@ -535,21 +535,22 @@ message is returned as above.
 ===== Fields
 * This message MUST carry a _Component_ submessage.
 * The _Component_ submessage MUST carry the *name* field.
-* The _Component_ submessage MUST carry the *timer*, *userarg1* and *userarg2* field.
+* The _Component_ submessage MAY carry the *timer*, *userarg1* and *userarg2* field.
 * This message MUST carry a _Pin_ message for each of pin.
-* Each _Pin_ message MUST carry the *name*, *type*, *dir* and *flags* fields.
-* A _Pin_ message of type HAL_FLOAT MUST carry the *epsilon* field.
+* Each _Pin_ message MUST carry the *name*, *type* and *dir* fields.
+* Each _Pin_ message MAY carry the *epsilon*, and *flags* fields.
+* Depending on type, each _Pin_ message MAY carry the *halbit*, *halfloat*, *hals32*, or *halu32* fields.
 
 ===== Interpretation
 The MT_HALRCOMP_BIND_CONFIRM message asserts that the component now exists and
 is of the proper type. The _Component_ and _Pin_ messages describe the
-actual component layout, and may be interpreted by the actor, for
-instance to dynamically create user interface widgest matching the
+actual component layout, and may be interpreted by the agent, for
+instance to dynamically create user interface widgets matching the
 type/direction semantics of the pin.
 
-The _Component_ *scantimer* field is to be interpreted as cycle
+The _Component_ *timer* field is to be interpreted as cycle
 duration for change detection. The  _Component_ *flags* field may be
-used to driver halserver behavior at the group level, and is not
+used to driver haltalk behavior at the component level, and is not
 interpreted by the protocol.
 
 The *epsilon* field has significance for float pins only; it denotes
@@ -557,7 +558,7 @@ the difference relative to the last scan which must be be exceeded to
 report a float pin as 'changed'.
 
 The _Pin_ *flags* field is an uninterpreted per-pin field which may be used
-by an actor to drive the halserver behavior on a per-pin level.
+by an agent to drive the haltalk behavior on a per-pin level.
 
 ==== Container type MT_HALRCOMP_BIND_REJECT
 
