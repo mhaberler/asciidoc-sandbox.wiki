@@ -27,7 +27,7 @@ be synced by observing HAL pins, for instance at the G-code level.
 
 == Concepts
 
-=== Actors: Remote Thread functions
+===  Remote Thread functions
 
 In the traditional HAL model, a thread function is a piece of code
 executing in the same address space as the HAL pins the component
@@ -43,7 +43,7 @@ component code since due to network delays they cannot provide
 realtime guarantuees.
 
 The entity implementing a remote thread function by talking the
-HALrcomp protocol will be denoted as _actor_ for the rest of this document.
+HALrcomp protocol will be denoted as _agent_ for the rest of this document.
 
 === Remote components
 
@@ -60,9 +60,9 @@ The component model remains unchanged with respect to component name, pin
 names, type and direction.
 
 Creating the component and its pins is decoupled from the
-execution of actor code. A remote component may be defined
+execution of agent code. A remote component may be defined
 at the halcmd level, or by using the HAL API. At this point, it's pins
-may be linked to; however, the associated actor is not
+may be linked to; however, the associated agent is not
 required to be active at pin link time.
 
 A remote component is created by calling 'hal_init_mode(name,
@@ -75,9 +75,9 @@ enter the state 'COMP_READY'.
 
 To be useful, a remote component requires a halserver process which
 executes on the same host as the realtime environment, and
-serves requests on behalf of one or several remote actors.
+serves requests on behalf of one or several remote agent.
 
-The halserver process interacts with a remote actor by means
+The halserver process interacts with a remote agent by means
 of the HALrcomp protocol. It is a regular user process, tied into HAL
 through the rcomp HAL API, and talks to other parties via the HALrcomp
 protocol which is realized in zeroMQ/protobuf.
@@ -504,8 +504,10 @@ message Container {
 ===== Fields
 * This message MUST carry a _Component_ submessage.
 * The _Component_ submessage MUST carry the *name* field.
+* The _Component_ submessage MAY carry the *timer*, *userarg1* and *userarg1* fields.
 * This message MAY carry repeated _Pin_ messages.
 * Any _Pin_ message present MUST carry the *name*, *type* and *dir* fields.
+* A _Pin_ message may carry the *epsilon* and *flags* fields.
 
 ===== Interpretation
 If no _Pin_ messages are present, then this message refers to an
@@ -533,10 +535,10 @@ message is returned as above.
 ===== Fields
 * This message MUST carry a _Component_ submessage.
 * The _Component_ submessage MUST carry the *name* field.
-* The _Component_ submessage MAY carry the *scantimer* and *flags* field.
+* The _Component_ submessage MUST carry the *timer*, *userarg1* and *userarg2* field.
 * This message MUST carry a _Pin_ message for each of pin.
-* Each _Pin_ message MUST carry the *name*, *type* and *dir* fields.
-* A _Pin_ message MAY carry the *epsilon* and  *flags* fields.
+* Each _Pin_ message MUST carry the *name*, *type*, *dir* and *flags* fields.
+* A _Pin_ message of type HAL_FLOAT MUST carry the *epsilon* field.
 
 ===== Interpretation
 The MT_HALRCOMP_BIND_CONFIRM message asserts that the component now exists and
@@ -715,4 +717,3 @@ affect the protocol flows per se.
 This document currently does not specify how configuration values like
 zeroMQ URI's are assigned. Besides the traditional ini file method,
 the zeroMQ beacon protocol might be used for autodiscovery of parties.
-
