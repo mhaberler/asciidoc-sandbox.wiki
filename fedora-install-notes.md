@@ -10,8 +10,11 @@ Working through an fedora Xfce install on virtualbox.
 
  ./configure --with-python=python2.7
  make
-sudo make setuid
-sudo touch /var/log/linuxcnc.log
-sudo cp rtapi/rsyslogd-linuxcnc.conf /etc/rsyslog.d/
+
+ sudo make setuid
+ sudo touch /var/log/linuxcnc.log
+ sudo cp rtapi/rsyslogd-linuxcnc.conf /etc/rsyslog.d/
+
+
 
 
