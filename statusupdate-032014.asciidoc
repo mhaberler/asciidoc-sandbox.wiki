@@ -130,7 +130,9 @@ I follow a different - transparent proxying approach - based upon https://github
 
 In effect this means any protobuf message defined in a .proto file can be made available as/can be parsed from a JSON object, without any special purpose code.
 
-What is left is how to push these JSON objects over websocket streams. To provide this function, I have added a simple websockets proxy based on libwebsockets; this takes care of the mapping of websockets streams towards any zeroMQ socket, as well as the transformation between JSON and protobuf messages. An initial implementation is complete and works as expected.
+What is left is how to push these JSON objects over websocket streams. To provide this function, I have added a simple websockets proxy based on http://libwebsockets.org/trac/libwebsockets[libwebsockets]; this takes care of the mapping of websockets streams towards any zeroMQ socket, as well as the transformation between JSON and protobuf messages. An initial implementation is complete and works as expected. 
+
+I've done some work with the author of libwebockets primarily to ease integration with the zeroMQ event loop.
 
 
 = Service Discovery
