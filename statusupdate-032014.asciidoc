@@ -86,6 +86,31 @@ The HAL library has been extended to support  new named objects used here. Those
 
 What is a bit different in approach: HAL - at least in the case of groups and rcomps - is primarily used as a driving data structure for userland processes; the HAL library per se does nothing on itself with either. Corresponding extensions to halcmd permit describing groups and rcomps in halcmd, and server components later attach to HAL and retrieve these descriptions to provide a service.
 
+One new programming paradigm I have used extensively, and also retrofitted into hal_lib.c is scoped locks. The reason is: with scoped locks it is practically impossible to 'forget to unlock a mutex' at every possible code exit. That alone has removed 95 calls to rtapi_mutex_give() in hal_lib.c.
+
+Here is an example - first the support function in hal_lib.c
+
+ void halpr_autorelease_mutex(void *variable)
+ {
+    if (hal_data != NULL)
+	rtapi_mutex_give(&(hal_data->mutex));
+    else
+	// programming error
+	rtapi_print_msg(RTAPI_MSG_ERR,
+			"HAL:%d BUG: halpr_autorelease_mutex called before hal_data inited\n",
+			rtapi_instance);
+ }
+
+Usage example:
+
+   {
+	hal_oldname_t *oldname  __attribute__((cleanup(halpr_autorelease_mutex)));
+
+	/* get mutex before accessing shared data */
+	rtapi_mutex_get(&(hal_data->mutex));
+
+Any way one exits from the '{' scope, the mutex will be unlocked automatically; much harder to get wrong.
+
 = Logging API
 
 I view log messages as a form of data like any other; while logs should go to say a logfile, or a log server like syslogd, log messages should still be available for using code - without digging around in external files. The LinuxCNC NML support does include an error channel which  was intended to provide this, but its design is rather poor with respect to the using side: any using code receiving a log/error message consumes that particular message, which means no other using component has a chance to see that message. That pattern is simply not very useful; the proper abstraction is a publish/subscribe pattern where each user receives and identical message stream regardless of what other using code sees.
@@ -159,7 +184,9 @@ You will notice the infrastructure plumbing part is fairly progressed; however I
 - redo the gladevcp Python code to work with the protocol version as spoken by haltalk
 - actually start on rewriting task to use the new infrastructure.
 
-The first two are straightforward; the third is major. Again here is a question of "do you continue with the software as it stands, or do you restructure it first and then do the plumbing?". 
+The first two are straightforward and will result in say gladevcp applications usable remotely. That is already a useful step, and might warrant an intermediate snapshot release.
+
+However, the third step is major. Again here is a question of "do you continue with the code as it stands, or do you restructure it first and then do the plumbing?". 
 
 I've decided to go a route which might be a bit controversial: before I retrofit the new plumbing into task I will restructure task as follows:
 
@@ -172,9 +199,7 @@ A side effect of this restructuring is a new API: the interpreter will be able t
 
 Another side effect is: it will become much easier to have more than one interpreter available, and that opens the route to MDI-while paused.
 
-I do expect this restructuring step to take at least a month, maybe two, but the long-term upside warrants this step in my view.
-
-
+I do expect this restructuring step to take at least a month, maybe two, but the long-term upside warrants this step in my view. I hope to be able to provide a 'gladevcp remote only' snapshot in a much shorter timeframe; it is more about documenting the external build requisites than polishing activities.
 
 
 = Appendix: Haltalk performance
