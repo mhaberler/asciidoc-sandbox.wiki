@@ -151,6 +151,32 @@ My goal is to simplify and unifiy this RT startup/shutdown sequence like so:
 This step is mostly complete, except for folding msgd into rtapi_app. While I was at it, I also added a unform thread creation API which works for both kernel and userland threads, and will obviate the need for the threads component altogether.
 
 
+= So what is next?
+
+You will notice the infrastructure plumbing part is fairly progressed; however I have not started upon actually modifying task and other using code to actually use it. The order I intend to work on this is:
+
+- complete messagebus, and add flow control
+- redo the gladevcp Python code to work with the protocol version as spoken by haltalk
+- actually start on rewriting task to use the new infrastructure.
+
+The first two are straightforward; the third is major. Again here is a question of "do you continue with the software as it stands, or do you restructure it first and then do the plumbing?". 
+
+I've decided to go a route which might be a bit controversial: before I retrofit the new plumbing into task I will restructure task as follows:
+
+- the interpreter will be spun out as either a separate thread or a separate process altogether; in either case zeroMQ API'S will be at the front and back side of the interpreter.
+- task will stop operating the interpreter explicitly, rather only tell it to run a command or file, or abort, and other than that only observe its status.
+
+The justification for this step is: first, the control structure between task and interpreter is completely upside down as it stands - instead the interpreter telling task where it is, task gets to guess where it could be or not be, and call upon the interpreter for the next step. This control structure inversion has been a neverending source of MDI bugs, and has resulted in a disgusting patchwork in task which I consider beyond repair.
+
+A side effect of this restructuring is a new API: the interpreter will be able to talk to say a UI *during a run*, i.e. without abort/restart/run from line, and say interact for parameters.
+
+Another side effect is: it will become much easier to have more than one interpreter available, and that opens the route to MDI-while paused.
+
+I do expect this restructuring step to take at least a month, maybe two, but the long-term upside warrants this step in my view.
+
+
+
+
 = Appendix: Haltalk performance
 
 Haltalk is where all the HAL pin and signal polling happens for change detection and reporting; this is the key step in replacing the NML EMC_STATUS structure. Now, reporting all of the HAL pins and signals may be quite a sizeable task; my back-of-the-envelope calculation suggests monitoring at least 500 pins/sigals should be possible without fear of a performance impact.
