@@ -1,4 +1,3 @@
-
 = No more NML: A Status Update
 
 Michael Haberler, 03/2014
@@ -37,8 +36,11 @@ Both patterns now have an API which rests on the same foundation - a zeroMQ tran
 I will give interaction examples in due course; but any of them will be in the low-dozen-of-lines range of effort for basic interaction, i.e. comprehensible by mortals, and usable without C/C++ skills. No more NML rocket science.
 
 If one wants to read up and get ready for what is coming, I would recommend:
+
 - work through the Google protobuf tutorial (Python; maybe C++) and get the gist how this tool works: https://developers.google.com/protocol-buffers/docs/tutorials
-- get the hang how zeroMQ works - the 'zeroMQ Guide' is very complete (and long) http://zguide.zeromq.org/page:all ; keep in mind the only sockets, and interaction patterns which will be used at the API level are ROUTER/DEALER and XPUB/XSUB.
+- get the hang how zeroMQ works - the 'zeroMQ Guide' is very complete (and long) http://zguide.zeromq.org/page:all 
+
+Re zeroMQ - keep in mind the only sockets, and interaction patterns which will be used at the API level are ROUTER/DEALER and XPUB/XSUB.
 
 == Polling is history
 
@@ -52,7 +54,8 @@ Status reports should contain grandiose diagrams, and this one is no exception. 
 
 image::images/pipeline.png[align="center"]
 
-Interfacing between RT and non-RT:
+== Interfacing between RT and non-RT:
+
 The two interaction API's mentioned above are provided by two server processes, messagebus and haltalk. Messagebus handles queued command/response interaction; haltalk handles getting/setting of HAL pins+signals, reporting of changes in HAL groups, and interaction with remote components. Haltalk is also the natural place where bridging between remote HAL instances via a shared remote component happens (the latter is not implemented yet but poses no conceptual difficulties; all HAL library and messaging support is in place).
 
 == Interfacing between Messagebus and RT components:
@@ -75,6 +78,7 @@ The protobuf binding generator for nanopb can be told made to create fixed-size 
 == HAL extensions
 
 The HAL library has been extended to support  new named objects used here. Those are:
+
 -  groups - named collections of signals as a unit of change detection and reporting
 -  remote components - see the HALRcomp description
 -  named ringbuffers. Those live outside components, and enable components to pass messages between them.
@@ -138,6 +142,7 @@ Furthermore, the startup process involves a series of checks on the enviroment, 
 This complexitiy is engraved in the scripts/realtime script, and it is not pretty. It is also prone to failure, and sensitive to platform differences.
 
 My goal is to simplify and unifiy this RT startup/shutdown sequence like so:
+
 - rtapi_app will handle both userland and kernel threads startup and shutdown
 - rtapi_app gets a remote command interface for using code like halcmd, to insert/remove components, start/stop threads etc
 - the (minor) functionality provided by rtapi_msgd will be folded into rtapi_app as a thread.
