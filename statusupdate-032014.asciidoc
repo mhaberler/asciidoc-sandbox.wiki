@@ -221,3 +221,5 @@ To check where we are, I did a setup with all of the halui pins (137 in my examp
 11398 mah       20   0  5052 2024 1800 S   1.1  0.1   0:01.34 halui
 11467 mah       20   0 35044 3916 3548 S   1.1  0.3   0:01.01 haltalk    <------------
 28168 mah       20   0 30108  13m 5036 S   1.1  0.9   7:03.08 wish
+
+(irrelevant processes deleted)
