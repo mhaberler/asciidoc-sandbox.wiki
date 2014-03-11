@@ -55,7 +55,7 @@ get libsodium - authentication & encryption prerequisite for zeromq:
  sudo ldconfig
  cd ..
 
-get zeromq 4.0.4 stable:
+get libzmq 4.0.4 stable:
 
  git clone https://github.com/zeromq/zeromq4-x.git
  cd zeromq4-x/
@@ -88,6 +88,10 @@ get libwebsockets:
  make
  sudo make install
  cd ..
+
+get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
+
+ sudo easy_install pyzmq
 
 get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
 
