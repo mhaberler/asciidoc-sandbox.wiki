@@ -1,0 +1,18 @@
+= Beaglebone Image preparation
+
+== started from setup_sdcard.sh as described here: http://blog.machinekit.io/p/machinekit_16.html
+
+ apt-get update
+ apt-get upgrade
+
+ # make free space - wipe docs toolchain
+ apt-get remove --purge asciidoc source-highlight dblatex  xsltproc groff
+ apt-get autoremove
+
+looking better now:
+
+ rootfs          3.5G  2.5G  863M  75% /
+
+== upgraded kernel to -bone41 from http://www.machinekit.net/deb/wheezy-armhf/v3.8.13xenomai-bone41/ :
+
+ dpkg -i *.deb
