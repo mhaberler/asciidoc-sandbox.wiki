@@ -52,6 +52,7 @@ get libsodium - authentication & encryption prerequisite for zeromq:
  make
  make check  # optional - takes 10+ minutes
  sudo make install
+ sudo ldconfig
  cd ..
 
 get zeromq 4.0.4 stable:
@@ -62,7 +63,19 @@ get zeromq 4.0.4 stable:
  sh autogen.sh 
  ./configure --prefix=/usr --with-pgm
  make
+ make check # ca 40sec
  sudo make install
+ sudo ldconfig
+ cd ..
+
+get czmq master:
+
+ git clone git://github.com/zeromq/czmq.git
+ cd czmq
+ ./autogen.sh
+ ./configure && make check
+ sudo make install
+ sudo ldconfig
  cd ..
 
 get libwebsockets:
@@ -76,7 +89,7 @@ get libwebsockets:
  sudo make install
  cd ..
 
-get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
+get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
 
  svn checkout http://protobuf.googlecode.com/svn/trunk/ protobuf-read-only
  cd protobuf-read-only
@@ -85,6 +98,7 @@ get protobuf bleeding edge: we do this because a patch from a dropbox fellow whi
  make
  make check  # this takes a loooong time on the BB (>15min)
  sudo make install
+ sudo ldconfig
  cd python/
  python setup.py build
  python setup.py test
