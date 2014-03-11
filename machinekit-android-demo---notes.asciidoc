@@ -16,3 +16,21 @@ looking better now:
 === upgraded kernel to -bone41 from http://www.machinekit.net/deb/wheezy-armhf/v3.8.13xenomai-bone41/ :
 
  dpkg -i *.deb
+
+speed looks good now:
+
+ linuxcnc@arm:~$ cat /proc/cpuinfo 
+ processor       : 0
+ model name      : ARMv7 Processor rev 2 (v7l)
+ BogoMIPS        : 990.68
+ Features        : swp half thumb fastmult vfp edsp thumbee neon vfpv3 tls 
+ CPU implementer : 0x41
+ CPU architecture: 7
+ CPU variant     : 0x3
+ CPU part        : 0xc08
+ CPU revision    : 2
+
+ Hardware        : Generic AM33XX (Flattened Device Tree)
+ Revision        : 0000
+ Serial          : 0000000000000000
+
