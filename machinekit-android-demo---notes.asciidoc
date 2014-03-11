@@ -118,3 +118,9 @@ edit /opt/scripts/am335x_evm.sh and disable these lines by adding a '#' in front
  #/etc/init.d/udhcpd restart
  #/sbin/ifconfig usb0 192.168.7.2 netmask 255.255.255.252
  #/usr/sbin/udhcpd -S /etc/udhcpd.conf
+
+try instructions from: http://www.codealpha.net/864/how-to-set-up-a-rtl8192cu-on-the-beaglebone-black-bbb/
+
+ git clone git://github.com/cmicali/rtl8192cu_beaglebone.git
+ cd rtl8192cu_beaglebone/
+ make CROSS_COMPILE=""
