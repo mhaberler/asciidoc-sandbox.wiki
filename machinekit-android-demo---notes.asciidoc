@@ -34,3 +34,29 @@ speed looks good now:
  Revision        : 0000
  Serial          : 0000000000000000
 
+= Install prerequisites
+
+ sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev
+
+Packages needed from source - everything goes into /usr for minimum surprise:
+
+get zeromq 4.0.4 stable:
+
+ mkdir src
+ cd src
+ git clone https://github.com/zeromq/zeromq4-x.git
+ cd zeromq4-x/
+ git checkout -b v4.0.4 v4.0.4
+
+
+get libwebsockets:
+
+ git clone https://github.com/warmcat/libwebsockets.git
+ cd libwebsockets/
+ mkdir build
+ cd build/
+ cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr
+ make
+ sudo make install
+
+
