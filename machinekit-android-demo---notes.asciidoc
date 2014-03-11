@@ -108,3 +108,13 @@ get protobuf bleeding edge: we do this because a patch from a dropbox fellow whi
  python setup.py test
  sudo python setup.py install
  cd ../..
+
+== make the BB work as WiFi access point
+
+first, disable the usb0 Ethernet-over-USB interface
+
+edit /opt/scripts/am335x_evm.sh and disable these lines by adding a '#' in front:
+
+ #/etc/init.d/udhcpd restart
+ #/sbin/ifconfig usb0 192.168.7.2 netmask 255.255.255.252
+ #/usr/sbin/udhcpd -S /etc/udhcpd.conf
