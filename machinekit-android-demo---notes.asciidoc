@@ -59,9 +59,10 @@ get zeromq 4.0.4 stable:
  git clone https://github.com/zeromq/zeromq4-x.git
  cd zeromq4-x/
  git checkout -b v4.0.4 v4.0.4
-
-xxxxxx
-
+ sh autogen.sh 
+ ./configure --prefix=/usr --with-pgm
+ make
+ sudo make install
  cd ..
 
 get libwebsockets:
@@ -82,5 +83,10 @@ get protobuf bleeding edge: we do this because a patch from a dropbox fellow whi
  sh autogen.sh
  ./conigure --prefix=/usr
  make
- make check
-
+ make check  # this takes a loooong time on the BB (>15min)
+ sudo make install
+ cd python/
+ python setup.py build
+ python setup.py test
+ sudo python setup.py install
+ cd ../..
