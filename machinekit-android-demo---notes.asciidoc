@@ -36,18 +36,33 @@ speed looks good now:
 
 = Install prerequisites
 
- sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev
+ sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools
 
 Packages needed from source - everything goes into /usr for minimum surprise:
 
-get zeromq 4.0.4 stable:
-
  mkdir src
  cd src
+
+get libsodium - authentication & encryption prerequisite for zeromq:
+
+ git clone https://github.com/jedisct1/libsodium.git
+ cd libsodium
+ sh autogen.sh
+ ./configure --prefix=/usr
+ make
+ make check  # optional - takes 10+ minutes
+ sudo make install
+ cd ..
+
+get zeromq 4.0.4 stable:
+
  git clone https://github.com/zeromq/zeromq4-x.git
  cd zeromq4-x/
  git checkout -b v4.0.4 v4.0.4
 
+xxxxxx
+
+ cd ..
 
 get libwebsockets:
 
@@ -58,5 +73,14 @@ get libwebsockets:
  cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr
  make
  sudo make install
+ cd ..
 
+get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
+
+ svn checkout http://protobuf.googlecode.com/svn/trunk/ protobuf-read-only
+ cd protobuf-read-only
+ sh autogen.sh
+ ./conigure --prefix=/usr
+ make
+ make check
 
