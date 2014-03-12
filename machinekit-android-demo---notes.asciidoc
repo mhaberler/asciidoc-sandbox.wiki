@@ -201,9 +201,34 @@ total 1592
  -rw-r--r-- 1 root root 857799 Mar 12 06:43 8188eu.ko
  -rw-r--r-- 1 root root 554550 Mar 12 05:33 8192cu.ko
 
+Next, blacklisted the native drivers:
+
+  $ cat /etc/modprobe.d/blacklist.conf 
+  # Blacklist native RealTek 8188CUs drivers
+  blacklist rtl8192cu
+  blacklist rtl8192c_common
+  blacklist rtlwifi
+
+Reboot with wifi stick in, depending on the wifi stick either driver should be now visible (this is with the TL-WN725N active):
+
+
+ linuxcnc@arm:~$ lsmod 
+ Module                  Size  Used by
+ cpufreq_userspace       2002  0 
+ g_multi                47408  0 
+ libcomposite           13888  1 g_multi
+ nfsd                  187593  2 
+ 8188eu                663614  0   <------------------
+ evdev                   6814  1 
+
+ linuxcnc@arm:~$ lsusb 
+ Bus 001 Device 002: ID 0bda:8179 Realtek Semiconductor Corp.  <------------------
+ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+ Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
 
 
+linuxcnc@arm:/lib/modules/3.8.13xenomai-bone41/kernel/drivers/net/wireless$ 
 first, disable the usb0 Ethernet-over-USB interface
 
 edit /opt/scripts/am335x_evm.sh and disable these lines by adding a '#' in front:
