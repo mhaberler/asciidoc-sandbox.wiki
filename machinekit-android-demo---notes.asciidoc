@@ -275,6 +275,7 @@ linuxcnc@arm:~/src$ cat /etc/default/hostapd
  DAEMON_OPTS="-d"
 
 create a /etc/hostapd-bone.conf like so:
+
  #logger_syslog_level=0
  # Wifi device
  interface=wlan0
@@ -314,5 +315,6 @@ Finally we need to enable wlan0 in /etc/network/interfaces, so add:
         broadcast 192.168.7.255
         up service hostapd restart
 
-that's all! just 237 or so easy steps!
+that's all! just 237 or so easy steps! Reboot and you should be in business - the AP should now be visible and a client connected should get an IP address in the 192.168.7.x range. Note this client config does not support an Internet connection through NAT like going through eth0 (left as an exercise for the reader).
+
 
