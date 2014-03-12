@@ -89,6 +89,17 @@ get libwebsockets:
  sudo make install
  cd ..
 
+get libjansson 2.5 (JSON C library):
+
+ git clone https://github.com/akheron/jansson.git
+ cd jansson/
+ git checkout -b 2.5 origin/2.5
+ autoreconf -i
+ ./configure --prefix=/usr
+ make
+ make check
+ sudo make install
+
 get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
 
  sudo easy_install pyzmq
