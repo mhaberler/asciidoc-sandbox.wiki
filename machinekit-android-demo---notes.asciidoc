@@ -36,7 +36,7 @@ speed looks good now:
 
 = Install prerequisites
 
- sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools
+ sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools  libusb-1.0-0-dev libudev-dev 
 
 Packages needed from source - everything goes into /usr for minimum surprise:
 
@@ -316,5 +316,4 @@ Finally we need to enable wlan0 in /etc/network/interfaces, so add:
         up service hostapd restart
 
 that's all! just 237 or so easy steps! Reboot and you should be in business - the AP should now be visible and a client connected should get an IP address in the 192.168.7.x range. Note this client config does not support an Internet connection through NAT like going through eth0 (left as an exercise for the reader).
-
 
