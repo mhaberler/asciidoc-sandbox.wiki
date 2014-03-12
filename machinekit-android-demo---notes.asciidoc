@@ -109,7 +109,7 @@ get protobuf bleeding edge: we do this because a patch from a dropbox fellow whi
  sudo python setup.py install
  cd ../..
 
-== make the BB work as WiFi access point
+== make the BB work with Realtek USB WiFi sticks
 
 I have three Wifi USB sticks, and got them all to work; I just tried one in Access Point mode:
 
@@ -226,19 +226,93 @@ Reboot with wifi stick in, depending on the wifi stick either driver should be n
  Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
  Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
+To enable the BB to connect via wifi to an existing access point, go from here:
 
+ /etc/network/interfaces :
 
-linuxcnc@arm:/lib/modules/3.8.13xenomai-bone41/kernel/drivers/net/wireless$ 
-first, disable the usb0 Ethernet-over-USB interface
+ # WiFi Example
+ auto wlan0
+ iface wlan0 inet dhcp
+     wpa-ssid "essid"
+     wpa-psk  "password"
 
-edit /opt/scripts/am335x_evm.sh and disable these lines by adding a '#' in front:
+ run 'ifdown wlan0', then 'ifup wlan0'. With some luck the BB connects and gets an IP address for wlan0.
 
- #/etc/init.d/udhcpd restart
- #/sbin/ifconfig usb0 192.168.7.2 netmask 255.255.255.252
- #/usr/sbin/udhcpd -S /etc/udhcpd.conf
+== make the BB work with Realtek USB Wifi sticks as Access Point
 
-try instructions from: http://www.codealpha.net/864/how-to-set-up-a-rtl8192cu-on-the-beaglebone-black-bbb/
+This requires 'hostapd', however the hostapd binary from debian dont work and segfaults. But to get the config files, install the hostapd package nevertheless:
 
- git clone git://github.com/cmicali/rtl8192cu_beaglebone.git
- cd rtl8192cu_beaglebone/
- make CROSS_COMPILE=""
+  $ sudo apt-get install hostapd
+
+That leaves a binary /usr/sbin/hostapd which is broken. Remove it:
+ 
+  $ sudo rm -f /usr/sbin/hostapd
+
+Now we build a working hostapd. Fortunately there is one in the https://github.com/lwfinger/rtl8188eu repo which we built the driver from on mah.priv.at; however we need to build this on the BB now:
+
+On the BB, do this:
+
+ linuxcnc@arm:~$ mkdir src; cd src
+ linuxcnc@arm:~/src$ git clone https://github.com/lwfinger/rtl8188eu
+ linuxcnc@arm:~/src$ cd rtl8188eu/hostapd-0.8/
+ linuxcnc@arm:rtl8188eu/hostapd-0.8$ cp defconfig .config
+ linuxcnc@arm:rtl8188eu/hostapd-0.8$ make
+ linuxcnc@arm:rtl8188eu/hostapd-0.8$ sudo make install
+
+This will install our new hostapd in /usr/local/bin/hostapd.
+
+Adapt /etc/init.d/hostapd to refer to the proper path - change DAEMON_SBIN to read:
+
+ DAEMON_SBIN=/usr/local/bin/hostapd
+
+next, enable hostapd on startup, so edit /etc/default/hostapd to read:
+
+linuxcnc@arm:~/src$ cat /etc/default/hostapd 
+
+ ...
+ DAEMON_CONF="/etc/hostapd-bone.conf"
+ ...
+ DAEMON_OPTS="-d"
+
+create a /etc/hostapd-bone.conf like so:
+ #logger_syslog_level=0
+ # Wifi device
+ interface=wlan0
+ # netlink driver not present/needed
+ #driver=nl80211
+ # AP-Name
+ ssid=machinekit
+ # frequency
+ channel=1
+ # up to 54Mbit, also 802.11 and 802.11b
+ hw_mode=g
+ # auth mode "Open System Authentication" 
+ auth_algs=1
+ # accept only WPA2
+ wpa=2
+ # Pre-Shared-Key (PSK) , cleartext
+ wpa_passphrase=<my-super-secret-password, 8chars min>
+
+Now we need DHCP service on wlan0, so we edit /etc/udhcpd.conf to read:
+
+ # see http://sssg1.whoi.edu/swap2/sources/build/etc/udhcpd/udhcpd.conf.sample
+ #
+ start      192.168.7.2
+ end        192.168.7.100
+ #interface  usb0
+ interface  wlan0
+ max_leases 10
+ option subnet 255.255.255.0
+ option  lease   864000          # 10 days of seconds
+
+Finally we need to enable wlan0 in /etc/network/interfaces, so add:
+
+ auto wlan0
+        iface wlan0 inet static
+        address 192.168.7.1
+        netmask 255.255.255.0
+        broadcast 192.168.7.255
+        up service hostapd restart
+
+that's all! just 237 or so easy steps!
+
