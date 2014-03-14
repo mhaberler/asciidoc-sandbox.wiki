@@ -1,12 +1,21 @@
-= Installing Qt5 on Linux
+= Goal: rebuild Alex's QtQuickVcp on Linux
 
-(guided by Alex)
+Caveat: this requires a full build of linuxcnc as it stands in http://git.mah.priv.at/gitweb?p=emc2-dev.git;a=shortlog;h=refs/heads/rebase-ubc3 , meaning all prerequisite packages need to be installed first!
+
+So the sequence is:
+- install all linuxcnc prerequisites
+- build linuxcnc
+- build nzmqt
+
+
+
+= Installing Qt5 on Linux
 
 First, download the Qt 5.2.1 online installer from http://download.qt-project.org/official_releases/online_installers
 
 in my case the right one was http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.5.0-2-online.run (I use 32bit linux)
 
-you will need ca 1GB on the /tmp partition; I move all qt+android stuff to a separate partition (/qt in my case)
+you will need ca 1GB on the /tmp partition during download; I move all qt+android stuff to a separate partition (/qt in my case)
 
   mah@wheezy:/qt/tmp$ wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.5.0-2-online.run
 
@@ -24,5 +33,11 @@ qt-opensource-linux-x86-1.5.0-2-online.run: ELF 32-bit LSB executable, Intel 803
 I just changed the install destination to /qt/Qt, left the rest as default.
 The online installer takes maybe 15mins. /qt/Qt is about 2.1GB post install.
 
-The linux binaries are in /qt/Qt/5.2.1/gcc/bin/ , so add this to your PATH in .profile .
+The qtcreator lives in /qt/Qt/Tools/QtCreator/bin , so add this to your PATH in .bashrc .
+
+    PATH=$PATH:/qt/Qt/Tools/QtCreator/bin
+
+=
+
+(guided by Alex; goal is to rebuild his app https://github.com/strahlex/QtQuickVcp
 
