@@ -1,0 +1,24 @@
+= Installing Qt5 on Linux
+
+(guided by Alex)
+
+First, download the Qt 5.2.1 online installer from http://download.qt-project.org/official_releases/online_installers
+
+in my case the right one was http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.5.0-2-online.run (I use 32bit linux)
+
+you will need ca 1GB on the /tmp partition; I move all qt+android stuff to a separate partition (/qt in my case)
+
+  mah@wheezy:/qt/tmp$ wget http://download.qt-project.org/official_releases/online_installers/qt-opensource-linux-x86-1.5.0-2-online.run
+
+Aha, a binary, so make executable and start:
+
+  mah@wheezy:/qt/tmp$ file qt-opensource-linux-x86-1.5.0-2-online.run 
+qt-opensource-linux-x86-1.5.0-2-online.run: ELF 32-bit LSB executable, Intel 80386, version 1 (GNU/Linux), dynamically linked (uses shared libs), for GNU/Linux 2.6.15, BuildID[sha1]=d80f042dc74ddfdd7aff2824a84a7b3822778715, not stripped
+
+  mah@wheezy:/qt/tmp$ ls -l 
+  -rw-r--r-- 1 mah mah  23748345 Feb 17 13:44 qt-opensource-linux-x86-1.5.0-2-online.run
+  mah@wheezy:/qt/tmp$ chmod +x qt-opensource-linux-x86-1.5.0-2-online.run 
+  mah@wheezy:/qt/tmp$ ./qt-opensource-linux-x86-1.5.0-2-online.run 
+
+
+I just changed the install destination to /qt/Qt, left the rest as default.
