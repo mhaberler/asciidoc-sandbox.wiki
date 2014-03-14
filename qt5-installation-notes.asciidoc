@@ -24,4 +24,5 @@ qt-opensource-linux-x86-1.5.0-2-online.run: ELF 32-bit LSB executable, Intel 803
 I just changed the install destination to /qt/Qt, left the rest as default.
 The online installer takes maybe 15mins. /qt/Qt is about 2.1GB post install.
 
+The linux binaries are in /qt/Qt/5.2.1/gcc/bin/ , so add this to your PATH in .profile .
 
