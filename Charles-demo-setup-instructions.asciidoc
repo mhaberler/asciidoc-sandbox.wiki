@@ -21,7 +21,9 @@ This works as is only if a monitor is connected. If not, please review
 
 you might want to activate DISPLAY according to your setup so output goes over X somewhere else if the BB has no monitor.
 
-=== run the machinekit/src/hal/haltalk/examples/rundemo.sh script
+=== running the demo locally on the BB
+
+ $ sh machinekit/src/hal/haltalk/examples/rundemo.sh 
 
 two windows come up: halscope, and the gladevcp motorctrl application. The shell script leaves halcmd running at a prompt, so you can look at pins, signals etc.
 
