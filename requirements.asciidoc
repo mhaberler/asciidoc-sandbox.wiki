@@ -77,7 +77,9 @@ setting hard limits on message sizes as currently mandated by NML/RCS.
 
 The transport stack shall support waiting for a message (optionally
 with a timeout which may be zero) without resorting to busy waiting
-(cyclically polling for a new message being present).
+(cyclically polling for a new message to appear).
+
+In effect this means the message stack must support operating on a filedescriptor which can be passed to the poll(2) system call, and thus enable integration into arbitray event loops (gtk, gobject, libev, libevent, zloop etc). 
 
 ===  Startup order
 
@@ -112,7 +114,7 @@ prerequisites. Support for optional autodetection of peers is desirable.
 ===  Authentication and encryption
 
 Optional support for strong authentication and encryption is
-desirable.
+desirable. All encryption and authentication shall be end-to-end.
 
 
 == Message Encoding requirements
