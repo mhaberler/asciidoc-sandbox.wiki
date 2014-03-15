@@ -69,7 +69,7 @@ In theory now the motor should be moveable, Led and switch should work both dire
   SUBSYSTEM=="net", ACTION=="add", DRIVERS=="?*", ATTR{dev_id}=="0x0", ATTR{type}=="1", KERNEL=="eth*",   NAME="eth0"
 
 - reboot, login in
-- run /sbin/ifconfig, it should say:
+- run /sbin/ifconfig, it should say something like this:
 
 
  wlan0     Link encap:Ethernet  HWaddr c0:4a:00:14:2b:55  
@@ -80,3 +80,34 @@ In theory now the motor should be moveable, Led and switch should work both dire
           TX packets:2034 errors:0 dropped:10 overruns:0 carrier:0
           collisions:0 txqueuelen:1000 
           RX bytes:379831 (370.9 KiB)  TX bytes:199234 (194.5 KiB)
+
+- you can now connect a Wifi client, use ESSID machinekit password beaglebone , encryption=WPAPSK2
+- the client should connect and obtain an IP address in the 192.168.7.x range.
+
+You can test basic connectivity by connecting to the msgd built in webserver, I've enabled it for now; point your client browser to
+
+   http://192.168.7.1:7681/index.html
+
+you should get a reply page saying 'Hello Charles!' .
+
+= Reconfigure the demo to work over Wifi instead of eth0
+
+decide which one you want. If going for wifi, edit:
+
+  machinekit/src/hal/haltalk/examples/haltalk.ini
+
+you'll find these lines - comment/uncomment as needed:
+
+ # to enable remote operation, it's best to bind to a specific interface:
+ GROUP_STATUS_URI=tcp://eth0:*
+ RCOMP_STATUS_URI=tcp://eth0:*
+ COMMAND_URI=tcp://eth0:*
+
+ # to work over wifi (wlan0) on the BB, use these, and comment the ones above:
+ #GROUP_STATUS_URI=tcp://wlan0:*
+ #RCOMP_STATUS_URI=tcp://wlan0:*
+ #COMMAND_URI=tcp://wlan0:*
+
+Stop and restart the demo, and it should work over wifi (or so I hope!)
+
+all the best -m
