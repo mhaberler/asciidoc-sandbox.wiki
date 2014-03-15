@@ -41,3 +41,36 @@ The qtcreator lives in /qt/Qt/Tools/QtCreator/bin , so add this to your PATH in 
 
 (guided by Alex; goal is to rebuild his app https://github.com/strahlex/QtQuickVcp
 
+== Installing the Android development environment
+
+Android SDK download: http://developer.android.com/sdk/index.html
+Android NDK download: http://developer.android.com/tools/sdk/ndk/index.html
+Apache ant download: http://ant.apache.org/
+Oracle Java JDK download: http://www.oracle.com/technetwork/java/javase/downloads/index.html
+
+this is what I got:
+
+ mah@wheezy:/qt/tmp$ ls -l
+ -rw-r--r-- 1 mah mah 496876498 Mar 14 14:59 adt-bundle-linux-x86-20131030.zip
+ -rw-r--r-- 1 mah mah 405218267 Mar 14 14:09 android-ndk-r9d-linux-x86.tar.bz2
+ -rw-r--r-- 1 mah mah   4320310 Mar 14 13:56 apache-ant-1.9.3-bin.tar.bz2
+ -rw-r--r-- 1 mah mah 293457920 Mar 14 14:08 jdk-7u51-linux-i586
+
+extract them all, I have them like so:
+
+ mah@wheezy:/qt$ ls -l
+ drwxr-x---  4 mah  mah   4096 Oct 30 14:22 adt-bundle-linux-x86-20131030
+ drwxr-xr-x 10 mah  mah   4096 Mar  1 01:40 android-ndk-r9d
+ drwxr-xr-x  6 mah  mah   4096 Dec 23 15:52 apache-ant-1.9.3
+ drwxr-xr-x  8 mah  mah   4096 Dec 19 04:25 jdk1.7.0_51
+ drwx------  2 root root 16384 Mar 14 13:36 lost+found
+ drwxr-xr-x  5 mah  mah   4096 Mar 14 14:51 Qt
+ drwxr-xr-x  2 mah  mah   4096 Mar 14 18:36 tmp
+
+Now install the proper Android SDK version for your tablet/phone, everything above 4.0 should work
+
+My Nexus is Android 4.2.2 so 
+
+mah@wheezy:/qt/adt-bundle-linux-x86-20131030/sdk/tools$ ./android
+
+
