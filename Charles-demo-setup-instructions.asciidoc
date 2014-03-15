@@ -51,8 +51,8 @@ Led, switch on BB:
 
 find the line in motorctrl.hal - right now the UI Led is looped remotely to the UI toggelbutton1. comment out the 'net' line below and connect GPIO in+out pins as needed:
 
-# make led follow togglebutton for now:
-net led motorctrl.led1 <== motorctrl.togglebutton1
+ # make led follow togglebutton for now:
+ net led motorctrl.led1 <== motorctrl.togglebutton1
 
 In theory now the motor should be moveable, Led and switch should work both directions.
 
