@@ -13,15 +13,15 @@ Depending on whether you use wifi and the BB as access point, a bit of config jo
 
 This should do. 
 
-== start the demo locally on the BB:
+== configure the demo
 
-This works as is only if a monitor is connected. If not, please review
+This works out of the box only if a monitor is connected. If not, please review
 
    machinekit/src/hal/haltalk/examples/rundemo.sh
 
 you might want to activate DISPLAY according to your setup so output goes over X somewhere else if the BB has no monitor.
 
-=== running the demo locally on the BB
+== running the demo locally on the BB
 
  $ sh machinekit/src/hal/haltalk/examples/rundemo.sh 
 
@@ -29,7 +29,7 @@ two windows come up: halscope, and the gladevcp motorctrl application. The shell
 
 To end the demo, just ^D out of halcmd. This leaves the gladevcp panel running; it will try to reconnect. You might want to kill it though.
 
-=== getting basic visual effects
+== getting basic visual effects
 
 in halscope, click 'Roll'.
 
