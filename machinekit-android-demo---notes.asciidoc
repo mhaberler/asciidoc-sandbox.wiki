@@ -253,7 +253,7 @@ To enable the BB to connect via wifi to an existing access point, go from here:
 
 We'll configure interface wlan0 to 'NAT through eth0'. This means if the beaglebone has Internet connectivity through eth0, so will have the WiFi clients. The config files below will configure your AP to use:
 
-  ESSID machinekit
+  SSID machinekit
   password beaglebone 
   encryption WPA2 PSK
 
