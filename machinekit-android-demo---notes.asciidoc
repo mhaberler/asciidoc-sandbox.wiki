@@ -325,7 +325,7 @@ Now we need DHCP service on wlan0, so we edit /etc/udhcpd.conf to read:
  opt domain	local
  opt lease	864000		# 10 days of seconds
 
-We use an 'exotic' 172.x subnet to avoid collisions with first-level NAT in front of eth0. This makes it more likely Internet connectivity works with Wifi clients.
+We use an 'exotic' 172.x subnet to avoid collisions with first-level NAT in front of eth0. This makes it more likely Internet connectivity works with Wifi clients if eth0 already has an Internet connection using NAT.
 
 We need two more shell scripts to configure the NAT:
 
