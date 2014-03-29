@@ -251,7 +251,9 @@ To enable the BB to connect via wifi to an existing access point, go from here:
 
 == make the BB work with Realtek USB Wifi sticks as Access Point
 
-This requires 'hostapd', however the hostapd binary from debian dont work and segfaults. But to get the config files, install the hostapd package nevertheless:
+We'll configure interface wlan0 to 'NAT through eth0'. This means if the beaglebone has Internet connectivity through eth0, so will have the WiFi clients.
+
+The setup requires 'hostapd', however the hostapd binary from debian dont work and segfaults. But to get the config files, install the hostapd package nevertheless:
 
   $ sudo apt-get install hostapd
 
@@ -303,27 +305,61 @@ create a /etc/hostapd-bone.conf like so:
  # accept only WPA2
  wpa=2
  # Pre-Shared-Key (PSK) , cleartext
- wpa_passphrase=<my-super-secret-password, 8chars min>
+ # <my-super-secret-password, 8chars min>
+ wpa_passphrase=beaglebone 
 
 Now we need DHCP service on wlan0, so we edit /etc/udhcpd.conf to read:
 
  # see http://sssg1.whoi.edu/swap2/sources/build/etc/udhcpd/udhcpd.conf.sample
- #
- start      192.168.7.2
- end        192.168.7.100
- #interface  usb0
  interface  wlan0
- max_leases 10
- option subnet 255.255.255.0
- option  lease   864000          # 10 days of seconds
+ start      172.29.0.2
+ end        172.29.255.254
+ max_leases 100
+ opt dns 	172.29.0.1 8.8.8.8  8.8.4.4
+ opt router	172.29.0.1
+ opt subnet 	255.255.0.0
+ opt domain	local
+ opt lease	864000		# 10 days of seconds
+
+We use an 'exotic' 172.x subnet to avoid collisions with first-level NAT in front of eth0. This makes it more likely Internet connectivity works with Wifi clients.
+
+We need two more shell scripts to configure the NAT:
+
+/etc/init-wlan-ap is for starting the NAT and reads:
+
+ #!/bin/bash
+ # Enable NAT
+ iptables --flush
+ iptables --table nat --flush
+ iptables --delete-chain
+ iptables --table nat --delete-chain
+ iptables --table nat --append POSTROUTING --out-interface $2 -j MASQUERADE
+ iptables --append FORWARD --in-interface $1 -j ACCEPT
+ sysctl -w net.ipv4.ip_forward=1
+ service udhcpd restart
+ 
+
+The other file /etc/stop-wlan-ap is for stopping the NAT and reads:
+
+ #!/bin/bash
+ iptables --flush
+ iptables --delete-chain
+ service udhcpd stop
+
+make these files executable:
+
+ chmod +x /etc/init-wlan-ap /etc/stop-wlan-ap
 
 Finally we need to enable wlan0 in /etc/network/interfaces, so add:
 
  auto wlan0
-        iface wlan0 inet static
-        address 192.168.7.1
-        netmask 255.255.255.0
-        broadcast 192.168.7.255
-        up service hostapd restart
+	iface wlan0 inet static
+	address 172.29.0.1
+	netmask 255.255.0.0
+	broadcast 172.29.255.255
+	up /etc/init-wlan-ap wlan0 eth0 up
+	up service hostapd restart
+	down /etc/stop-wlan-ap
+	down service hostapd stop
 
-that's all! just 237 or so easy steps! Reboot and you should be in business - the AP should now be visible and a client connected should get an IP address in the 192.168.7.x range. Note this client config does not support an Internet connection through NAT like going through eth0 (left as an exercise for the reader).
+that's all! just 237 or so easy steps! Reboot and you should be in business - the AP should now be visible and a client connected should get an IP address in the 172.29.0.x range.
