@@ -251,7 +251,11 @@ To enable the BB to connect via wifi to an existing access point, go from here:
 
 == make the BB work with Realtek USB Wifi sticks as Access Point
 
-We'll configure interface wlan0 to 'NAT through eth0'. This means if the beaglebone has Internet connectivity through eth0, so will have the WiFi clients.
+We'll configure interface wlan0 to 'NAT through eth0'. This means if the beaglebone has Internet connectivity through eth0, so will have the WiFi clients. The config files below will configure your AP to use:
+
+  ESSID machinekit
+  password beaglebone 
+  encryption WPA2 PSK
 
 The setup requires 'hostapd', however the hostapd binary from debian dont work and segfaults. But to get the config files, install the hostapd package nevertheless:
 
