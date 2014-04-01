@@ -6,7 +6,7 @@ I have three Wifi USB sticks, and got them all to work; I just tried one in Acce
 - Edimax EW-7811Un
 - a TP-Link http://www.patriotmemory.com/product/detail.jsp?prodline=6&catid=97&prodgroupid=163&id=1198&type=24[PCUSBW1150]
 
-image::http://static.machinekit.io/img/realtek-wifi-usb-bestiary-small.jpg[Realtek Wifi USB sticks]
+image::http://static.machinekit.io/img/realtek-wifi-usb-bestiary.jpg[Realtek Wifi USB sticks]
 
 The stock kernel drivers are useless, so we need to build our own drivers.
 
