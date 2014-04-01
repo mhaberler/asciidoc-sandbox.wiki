@@ -57,7 +57,7 @@ Next, blacklist the native drivers:
   blacklist rtl8192c_common
   blacklist rtlwifi
 
-Reboot with wifi stick in, depending on the wifi stick either driver should be now visible (this is with the TL-WN725N active):
+Reboot with wifi stick plugged in, depending on the wifi stick either driver should be now visible (this is with the TL-WN725N inserted):
 
 
  linuxcnc@arm:~$ lsmod 
