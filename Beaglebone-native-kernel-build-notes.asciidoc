@@ -10,8 +10,6 @@ So the current situation is: to built a kernel right now the best option is to b
 
 A native -bone43 build compiled with the default gcc-4.6 is http://static.mah.priv.at/public/deploy-gcc-4.6/[in a temporary location here].
 
-The same -bone43 build compiled with gcc-4.7 is http://static.mah.priv.at/public/deploy-gcc-4.7/[in a temporary location here].
-
 == Native build with gcc-4.7
 
 I'm unsure if gcc-4.6 is problematic for the BB kernel build, but anyway here are the notes to build with 4.7:
