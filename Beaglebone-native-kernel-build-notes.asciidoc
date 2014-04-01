@@ -2,15 +2,17 @@
 
 The Xenomai 3.8 kernel used for Charles's machinekit SD image so far did not support building kernel modules on the target. Occasionally it would be handy to be able to build a driver on target though.
 
-Two issues with build support prevented this in the [linux-dev](https://github.com/cdsteinkuehler/linux-dev) repo; those have been resolved.
+Two issues with build support prevented this in the https://github.com/cdsteinkuehler/linux-dev[linux-dev repo]; those have been resolved.
 
 A third issue only present when cross-building (this kernel has so far been cross-built on an x86 host) cannot be resolved right now because it is dependent on the deb-pkg make target support in the linux kernel repository which is unreliable when cross-building; I understand this will clear up as baseline support moves forward to 3.14.
 
 So the current situation is: to built a kernel right now the best option is to build on the target. That I did, and the resulting install builds kernel modules out-of-tree just fine. 
 
-A native -bone43 build compiled with the default gcc-4.6 is [here](http://static.mah.priv.at/public/deploy-gcc-4.6/).
+A native -bone43 build compiled with the default gcc-4.6 is http://static.mah.priv.at/public/deploy-gcc-4.6/[in a temporary location here].
 
 == Native build with gcc-4.7
+
+I'm unsure if gcc-4.6 is problematic for the BB kernel build, but anyway here are the notes to build with 4.7:
 
 The linux-dev scripts only support native builds with the default gcc. Now on wheezy the default gcc is gcc-4.6 (see gcc -v).
 
