@@ -1,4 +1,4 @@
-== make the BB work with Realtek USB WiFi sticks
+== make the Beaglebone work with Realtek USB WiFi sticks
 
 I have three Wifi USB sticks, and got them all to work; I just tried one in Access Point mode:
 
@@ -6,7 +6,13 @@ I have three Wifi USB sticks, and got them all to work; I just tried one in Acce
 - Edimax EW-7811Un
 - a TP-Link http://www.patriotmemory.com/product/detail.jsp?prodline=6&catid=97&prodgroupid=163&id=1198&type=24[PCUSBW1150]
 
-The stock kernel drivers are useless, we need to build our own; the TL-WN725N needs a 8188eu.ko module, whereas the other twoo need a 8192cu.ko module. 
+The stock kernel drivers are useless, so we need to build our own drivers.
+
+The prerequisite is a kernel package which supports out-of-tree kernel module builds; the kernel which currently comes with the SD card image does NOT support this. You need to upgrade the kernel first, see this https://github.com/mhaberler/asciidoc-sandbox/wiki/Beaglebone-native-kernel-build-notes[note] . 
+
+
+
+; the TL-WN725N needs a 8188eu.ko module, whereas the other twoo need a 8192cu.ko module. 
 
 For the 8188eu.ko module, I found this to work: 
 
