@@ -1,6 +1,6 @@
 = Beaglebone kernel module building
 
-The Xenomai 3.8 kernel used for Charles's machinekit SD image so far did not support building kernel modules on the target. Occasionally it would be handy to be able to build a driver on target though.
+The Xenomai 3.8 kernel used for Charles's machinekit SD image so far did not support building kernel modules on the target. But it would be great if users were able to build kernel modules on the target as needed; I ran into this problem when trying to get Realtek Wifi USB sticks working so the BB could be used as Wifi client or access point.
 
 Two issues with build support prevented this in the https://github.com/cdsteinkuehler/linux-dev[linux-dev repo]; those have been resolved.
 
