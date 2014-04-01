@@ -102,17 +102,20 @@ That leaves a binary /usr/sbin/hostapd which is broken. Remove it:
  
   $ sudo rm -f /usr/sbin/hostapd
 
-Now we build a working hostapd. Fortunately there is one in the https://github.com/lwfinger/rtl8188eu repo which we built the driver from on mah.priv.at; however we need to build this on the BB now:
+Now we build a working hostapd. Fortunately there is one in the https://github.com/lwfinger/rtl8188eu repo which we just built the driver from, so:
 
 On the BB, do this:
 
- linuxcnc@arm:~$ mkdir src; cd src
- linuxcnc@arm:~/src$ git clone https://github.com/lwfinger/rtl8188eu
- linuxcnc@arm:~/src$ cd rtl8188eu/hostapd-0.8/
- linuxcnc@arm:rtl8188eu/hostapd-0.8$ cp defconfig .config
- linuxcnc@arm:rtl8188eu/hostapd-0.8$ make
- linuxcnc@arm:rtl8188eu/hostapd-0.8$ sudo make install
-
+ linuxcnc@arm:/src$ cd rtl8188eu/hostapd-0.8/hostapd
+ linuxcnc@arm:rtl8188eu/hostapd-0.8/hostapd$ cp defconfig .config
+ linuxcnc@arm:rtl8188eu/hostapd-0.8/hostapd$ make
+  CC  config_file.c
+  ... lots of output ...
+  LD  hostapd_cli
+ linuxcnc@arm:/src/rtl8188eu/hostapd-0.8/hostapd$ sudo make install
+ mkdir -p /usr/local/bin
+   for i in hostapd hostapd_cli; do cp -f $i /usr/local/bin/$i; done
+  
 This will install our new hostapd in /usr/local/bin/hostapd.
 
 Adapt /etc/init.d/hostapd to refer to the proper path - change DAEMON_SBIN to read:
