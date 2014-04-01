@@ -6,21 +6,28 @@ I have three Wifi USB sticks, and got them all to work; I just tried one in Acce
 - Edimax EW-7811Un
 - a TP-Link http://www.patriotmemory.com/product/detail.jsp?prodline=6&catid=97&prodgroupid=163&id=1198&type=24[PCUSBW1150]
 
+image::http://static.mah.priv.at/img/realtek-wifi-usb-bestiary.jpg[Realtek Wifi USB sticks]
+
 The stock kernel drivers are useless, so we need to build our own drivers.
 
 The prerequisite is a kernel package which supports out-of-tree kernel module builds; the kernel which currently comes with the SD card image does NOT support this. You need to upgrade the kernel first, see this https://github.com/mhaberler/asciidoc-sandbox/wiki/Beaglebone-native-kernel-build-notes[note] . 
 
-
-
-; the TL-WN725N needs a 8188eu.ko module, whereas the other twoo need a 8192cu.ko module. 
+the TL-WN725N needs a 8188eu.ko module, whereas the other two need a 8192cu.ko module. 
 
 For the 8188eu.ko module, I found this to work: 
 
- mah@mah2:~$  git clone https://github.com/lwfinger/rtl8188eu.git
- mah@mah2:~$  cd rtl8188eu/
- mah@mah2:~/rtl8188eu$  make KSRC=/home/cdsteinkuehler/linux-dev/KERNEL/ CROSS_COMPILE=arm-linux-gnueabihf- ARCH=arm
- mah@mah2:~/rtl8188eu$ ls -l 8188eu.ko
- -rw-r--r-- 1 mah mah 857799 Mar 12 07:40 8188eu.ko
+ linuxcnc@arm:/src$ git clone https://github.com/lwfinger/rtl8188eu.git
+ linuxcnc@arm:/src$ cd rtl8188eu/
+ linuxcnc@arm:/src/rtl8188eu$ make
+ make ARCH=arm CROSS_COMPILE= -C /lib/modules/3.8.13xenomai-bone43/build M=/src/rtl8188eu  modules
+ make[1]: Entering directory `/usr/src/linux-headers-3.8.13xenomai-bone43'
+  CC [M]  /src/rtl8188eu/core/rtw_ap.o
+  ... lots of output ...
+  LD [M]  /src/rtl8188eu/8188eu.ko
+ make[1]: Leaving directory `/usr/src/linux-headers-3.8.13xenomai-bone43'
+
+ linuxcnc@arm:/src/rtl8188eu$ ls -l 8188eu.ko
+ -rw-r--r-- 1 linuxcnc linuxcnc 857799 Apr  1 05:36 8188eu.ko
 
 Transferred this 8188eu.ko file back to the BB. 
 
