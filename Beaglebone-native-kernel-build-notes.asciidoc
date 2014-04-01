@@ -16,7 +16,7 @@ I'm unsure if gcc-4.6 is problematic for the BB kernel build, but anyway here ar
 
 The linux-dev scripts only support native builds with the default gcc. Now on wheezy the default gcc is gcc-4.6 (see gcc -v).
 
-To build the kernel with gcc-4.7 the default gcc must be switched to 4.7 from 4.6 (see also [here on switching defaults for gcc](http://charette.no-ip.com:81/programming/2011-12-24_GCCv47/). Proceed like so:
+To build the kernel with gcc-4.7 the default gcc must be switched to 4.7 from 4.6 (see also http://charette.no-ip.com:81/programming/2011-12-24_GCCv47/[here on switching defaults for gcc]). Proceed like so:
 
  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.6 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.6
  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.7 40 --slave /usr/bin/g++ g++ /usr/bin/g++-4.7
