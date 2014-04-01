@@ -29,69 +29,80 @@ For the 8188eu.ko module, I found this to work:
  linuxcnc@arm:/src/rtl8188eu$ ls -l 8188eu.ko
  -rw-r--r-- 1 linuxcnc linuxcnc 857799 Apr  1 05:36 8188eu.ko
 
-Transferred this 8188eu.ko file back to the BB. 
-
+linuxcnc@arm:/src/rtl8188eu$ sudo make install
+install -p -D -m 644 8188eu.ko  /lib/modules/3.8.13xenomai-bone43/kernel/drivers/net/wireless/8188eu.ko
+/sbin/depmod -a 3.8.13xenomai-bone43
+mkdir -p /lib/firmware/rtlwifi
+cp -n rtl8188eufw.bin /lib/firmware/rtlwifi/.
 For the 8192cu.ko module, I followed instructions from: http://www.codealpha.net/864/how-to-set-up-a-rtl8192cu-on-the-beaglebone-black-bbb/ ; the driver needs to be compiled with an unpacked kernel source, so I did this on mah.priv.at and refer to /home/cdsteinkuehler/linux-dev/KERNEL/ which right now has the 3.8.13xenomai-bone41 build in it. So:
 
- mah@mah2:~ git clone git://github.com/cmicali/rtl8192cu_beaglebone.git
- mah@mah2:~ cd rtl8192cu_beaglebone/
+ linuxcnc@arm:/src$ git clone git@github.com:mhaberler/rtl8192cu_beaglebone.git
+Cloning into 'rtl8192cu_beaglebone'...
+remote: Reusing existing pack: 197, done.
+remote: Total 197 (delta 0), reused 0 (delta 0)
+Receiving objects: 100% (197/197), 1.95 MiB | 427 KiB/s, done.
+Resolving deltas: 100% (46/46), done.
+linuxcnc@arm:/src$ cd rtl8192cu_beaglebone/
+linuxcnc@arm:/src/rtl8192cu_beaglebone$ vi .git/config
+linuxcnc@arm:/src/rtl8192cu_beaglebone$ vi Makefile
+linuxcnc@arm:/src/rtl8192cu_beaglebone$ make
+make ARCH=arm CROSS_COMPILE= -C /lib/modules/3.8.13xenomai-bone43/build M=/src/rtl8192cu_beaglebone  modules
+make[1]: Entering directory `/usr/src/linux-headers-3.8.13xenomai-bone43'
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_cmd.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_security.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_debug.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_io.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_ioctl_query.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_ioctl_set.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_ieee80211.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_mlme.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_mlme_ext.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_wlan_util.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_pwrctrl.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_rf.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_recv.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_sta_mgt.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_xmit.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_p2p.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_br_ext.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/rtw_iol.o
+  CC [M]  /src/rtl8192cu_beaglebone/core/efuse/rtw_efuse.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/hal_init.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_hal_init.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_phycfg.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_rf6052.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_dm.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_rxdesc.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_cmd.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_mp.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/usb/usb_ops_linux.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/usb/usb_halinit.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/usb/rtl8192cu_led.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/usb/rtl8192cu_xmit.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/usb/rtl8192cu_recv.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_sreset.o
+  CC [M]  /src/rtl8192cu_beaglebone/hal/rtl8192c/usb/Hal8192CUHWImg.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/osdep_service.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/os_intfs.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/usb_intf.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/ioctl_linux.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/xmit_linux.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/mlme_linux.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/recv_linux.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/ioctl_cfg80211.o
+  CC [M]  /src/rtl8192cu_beaglebone/os_dep/linux/rtw_android.o
+  LD [M]  /src/rtl8192cu_beaglebone/8192cu.o
+  Building modules, stage 2.
+  MODPOST 1 modules
+  CC      /src/rtl8192cu_beaglebone/8192cu.mod.o
+  LD [M]  /src/rtl8192cu_beaglebone/8192cu.ko
+make[1]: Leaving directory `/usr/src/linux-headers-3.8.13xenomai-bone43'
+linuxcnc@arm:/src/rtl8192cu_beaglebone$ ls -l 8192cu.ko
+-rw-r--r-- 1 linuxcnc linuxcnc 554550 Apr  1 05:48 8192cu.ko
 
- mah@mah2:~/rtl8192cu_beaglebone$ make KSRC=/home/cdsteinkuehler/linux-dev/KERNEL/ CROSS_COMPILE=arm-linux-gnueabihf-
- make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -C /home/cdsteinkuehler/linux-dev/KERNEL/ M=/home/mah/rtl8192cu_beaglebone modules
- make[1]: Entering directory `/home/cdsteinkuehler/linux-dev/KERNEL'
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_cmd.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_security.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_debug.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_io.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_ioctl_query.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_ioctl_set.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_ieee80211.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_mlme.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_mlme_ext.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_wlan_util.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_pwrctrl.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_rf.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_recv.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_sta_mgt.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_xmit.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_p2p.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_br_ext.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/rtw_iol.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/core/efuse/rtw_efuse.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/hal_init.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_hal_init.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_phycfg.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_rf6052.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_dm.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_rxdesc.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_cmd.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_mp.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/usb/usb_ops_linux.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/usb/usb_halinit.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/usb/rtl8192cu_led.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/usb/rtl8192cu_xmit.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/usb/rtl8192cu_recv.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/rtl8192c_sreset.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/hal/rtl8192c/usb/Hal8192CUHWImg.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/osdep_service.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/os_intfs.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/usb_intf.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/ioctl_linux.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/xmit_linux.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/mlme_linux.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/recv_linux.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/ioctl_cfg80211.o
- CC [M]  /home/mah/rtl8192cu_beaglebone/os_dep/linux/rtw_android.o
- LD [M]  /home/mah/rtl8192cu_beaglebone/8192cu.o
- Building modules, stage 2.
- MODPOST 1 modules
- CC      /home/mah/rtl8192cu_beaglebone/8192cu.mod.o
- LD [M]  /home/mah/rtl8192cu_beaglebone/8192cu.ko
- make[1]: Leaving directory `/home/cdsteinkuehler/linux-dev/KERNEL'
- mah@mah2:~/rtl8192cu_beaglebone$ ls -l 8192cu.ko
- -rw-r--r-- 1 mah mah 554550 Mar 11 23:48 8192cu.ko
-
-Transferred this 8192cu.ko file back to the BB. 
+linuxcnc@arm:/src/rtl8192cu_beaglebone$ sudo make install
+install -p -m 644 8192cu.ko  /lib/modules/3.8.13xenomai-bone43/kernel/drivers/net/wireless/
+/sbin/depmod -a 3.8.13xenomai-bone43
 
 On the BB, move both drivers to destination:
 
