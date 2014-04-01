@@ -2,8 +2,8 @@
 
 I have three Wifi USB sticks, and got them all to work; I just tried one in Access Point mode:
 
-- TL-WN725N Ver 2.0 (label at bottom of carton), recommended
-- Edimax EW-7811Un
+- http://www.tp-link.us/products/details/?categoryid=&model=TL-WN725N[TL-WN725N Ver 2.0] (label at bottom of carton), recommended
+- http://www.edimax.com/en/produce_detail.php?pd_id=347&pl1_id=1[Edimax EW-7811Un] 
 - a TP-Link http://www.patriotmemory.com/product/detail.jsp?prodline=6&catid=97&prodgroupid=163&id=1198&type=24[PCUSBW1150]
 
 image::http://static.machinekit.io/img/realtek-wifi-usb-bestiary.jpg[Realtek Wifi USB sticks]
