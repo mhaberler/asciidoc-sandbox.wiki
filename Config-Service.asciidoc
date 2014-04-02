@@ -34,7 +34,7 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 
 == Existing software: candidates
 
-There is a number of candidate packages which matches the requirements more or less:
+There is a number of candidate packages and libraries which matches the requirements more or less:
 
 * Apache http://zookeeper.apache.org/doc/trunk/zookeeperOver.html[ZooKeeper's] data model matches the above requirements best, and many client bindings exist. Unfortunately it is a Java application, and goes way beyond what is required here (replication, atomic updates etc). Stable.
 
@@ -44,7 +44,7 @@ There is a number of candidate packages which matches the requirements more or l
 
 * http://webd.is/[webdis] is a HTTP/JSON layer over redis. Written in C. While webdis takes care of the JSON/HTTP access path, a C API again would need a http layer, or webdis needs to be added a zeroMQ/protobuf layer. Only about 2500 lines of C, so likely possible. Does expose the raw Redis API over URI's; no data model abstraction.
 
-
+* https://github.com/mojombo/toml[TOML] basically an INI file parser on steroids, with lots of bindings. Not a networked service. Good fit on data model. Seems quite in flux, sketchy documentation.
 
 
 
