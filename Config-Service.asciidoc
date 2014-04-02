@@ -24,13 +24,30 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 
 * It SHOULD be possible to use a INI-file like file format for external storage.
 * The namespace SHOULD be organized in a tree structure of arbitrary depth (section names with an arbitrary number of subsections)
-* Any section MUST have a unique string as a key (for example '/section1/susection2')
+* Any section MUST have a unique string as a key (for example '/section1/subsection2')
 * It SHOULD be possible to create and update items on the fly, at least in some designated sections
 * Changes to items must persist invocations, at least in some designated sections
 * It SHOULD be possible to 'watch' an item for change, and receive notification on change
 * client side API's: 
 ** C, Python MUST be available
-** JSON/Websockets SHOULD be available
+** JSON/Websockets or JSON/HTTP SHOULD be available
+
+== Existing software: candidates
+
+There is a number of candidate packages which matches the requirements more or less:
+
+* Apache http://zookeeper.apache.org/doc/trunk/zookeeperOver.html[ZooKeeper's] data model matches the above requirements best, and many client bindings exist. Unfortunately it is a Java application, and goes way beyond what is required here (replication, atomic updates etc). Stable.
+
+* https://coreos.com/docs/cluster-management/setup/getting-started-with-etcd/[etcd] comes close in data model and features as well. Format is JSON only, the API is HTTP, so a http client library is needed. etcd is written in http://golang.org/[go], which is a substantial external dependency. Rather young software.
+
+* http://redis.io/[Redis] is a networked key/value store (aka 'noSQL database'). A tree-structured data model needs to be layered on top of redis, suggesting direct use of the Redis API may not be a good idea. Stable, established user base and community.
+
+* http://webd.is/[webdis] is a HTTP/JSON layer over redis. Written in C. While webdis takes care of the JSON/HTTP access path, a C API again would need a http layer, or webdis needs to be added a zeroMQ/protobuf layer. Only about 2500 lines of C, so likely possible. Does expose the raw Redis API over URI's; no data model abstraction.
+
+
+
+
+
 
 = Architecture notes
 
