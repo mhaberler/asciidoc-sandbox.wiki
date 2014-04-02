@@ -5,28 +5,36 @@ Michael Haberler, 3/2014
 
 == Problem statement
 
-Currently LinuxCNC uses a INI file format for configuration information. This works as long as all components desiring configuration information share a file system. This cannot be assumed in a setup where several, possibly heterogenuous hosts are involved in running an application. For instance, it is unclear what happens when an INI item refers to a filename (e.g. 'HALFILE = foo.hal'). In the distributed scenario a client may not be able to open(2) this file, which is currently assumed.
+Currently LinuxCNC uses a INI file format for configuration information. This works as long as all components desiring configuration information share a file system. This cannot be assumed in a setup where several, possibly heterogenuous hosts are involved in running an application. For instance, it is unclear what happens when an INI item refers to a filename (e.g. 'HALFILE = foo.hal'). In the distributed scenario a client may not be able to open(2) this file, which is currently assumed; in that case, a config server either needs to provide the file contents instead of the filename; or it makes the file accessible in some other way.
 
 Related to this is value persistence (for instance, interpreter state), which is saved on exit, and reloaded on startup.
 
 A third aspect is propagation of value changes. So far, after editing an INI file, a restart of the application was required to bring the new settings into effect. This can be improved by notifying config clients of a value change they might be interested in. For instance, this would enable 'live changes' of tunable parameters, including persistence across sessions.
 
-Assuming ini files are continued to be the primary file format, these goals are partially in conflict:
+Assuming INI-like files are continued to be the primary file format, these goals are partially in conflict:
 
+* comment retention: updating a hand-edited INI file by a library without breaking comments is hard, and barely any library does this (and if so, under all conditions and without mutilation)
+* file contents: INI-files are simple key/value stores - there is no provision for tagging items with attributes (like 'this is a file')
+* repeating groups: very few INI parsers have the ability to store, retrieve and update a list of values associated with a key.
+* flat structure: the classic INI file format is a single-level list of sections, each section with a list of items (key/value pairs). This is a very restrictive layout, making for a unwieldy organisation of the namespace.
 
-
+However, the LinuxCNC community is very used to INI-like formats, and deviating radically here will meet resistance, require a learning curve, and support effort.
 
 = Requirements for a configuration vehicle
 
-* It SHOULD be possible to use a ini-file 'like' format
+* It SHOULD be possible to use a INI-file like format.
+* The namespace should be organized in a tree structure of arbitrary depth (section names and arbitary subsections)
+
+* It SHOULD be possible to create and update items on the fly.
+* It SHOULD be possible to 'watch' 
+* client side API's: 
+** C, Python MUST be available
+** JSON/Websockets SHOULD be available
 
 
+//* Items are key/value string pairs
 
-* client side API's: C, Python must be available
-
-
-
-= A bird's eye view
+= Architecture
 
 The way I am thinking about this can be depicted like so:
 
