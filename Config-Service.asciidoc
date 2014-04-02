@@ -3,7 +3,7 @@
 Michael Haberler, 3/2014
 
 
-== Backdrop
+== Problem statement
 
 Currently LinuxCNC uses a INI file format for configuration information. This works as long as all components desiring configuration information share a file system. This cannot be assumed in a setup where several, possibly heterogenuous hosts are involved in running an application. For instance, it is unclear what happens when an INI item refers to a filename (e.g. 'HALFILE = foo.hal'). In the distributed scenario a client may not be able to open(2) this file, which is currently assumed.
 
@@ -11,7 +11,14 @@ Related to this is value persistence (for instance, interpreter state), which is
 
 A third aspect is propagation of value changes. So far, after editing an INI file, a restart of the application was required to bring the new settings into effect. This can be improved by notifying config clients of a value change they might be interested in. For instance, this would enable 'live changes' of tunable parameters, including persistence across sessions.
 
+Assuming ini files are continued to be the primary file format, these goals are partially in conflict:
+
+
+
+
 = Requirements for a configuration vehicle
+
+* It SHOULD be possible to use a ini-file 'like' format
 
 
 
