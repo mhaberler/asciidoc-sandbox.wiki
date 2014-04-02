@@ -22,19 +22,17 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 
 = Requirements for a configuration vehicle
 
-* It SHOULD be possible to use a INI-file like format.
-* The namespace should be organized in a tree structure of arbitrary depth (section names and arbitary subsections)
-
-* It SHOULD be possible to create and update items on the fly.
-* It SHOULD be possible to 'watch' 
+* It SHOULD be possible to use a INI-file like file format for external storage.
+* The namespace SHOULD be organized in a tree structure of arbitrary depth (section names with an arbitrary number of subsections)
+* Any section MUST have a unique string as a key (for example '/section1/susection2')
+* It SHOULD be possible to create and update items on the fly, at least in some designated sections
+* Changes to items must persist invocations, at least in some designated sections
+* It SHOULD be possible to 'watch' an item for change, and receive notification on change
 * client side API's: 
 ** C, Python MUST be available
 ** JSON/Websockets SHOULD be available
 
-
-//* Items are key/value string pairs
-
-= Architecture
+= Architecture notes
 
 The way I am thinking about this can be depicted like so:
 
