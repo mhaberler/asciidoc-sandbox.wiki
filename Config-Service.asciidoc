@@ -20,7 +20,7 @@ Assuming INI-like files are continued to be the primary file format, these goals
 
 However, the LinuxCNC community is very used to INI-like formats, and deviating radically here will meet resistance, require a learning curve, and support effort.
 
-= Requirements for a configuration vehicle
+= Requirements for a configuration & persistence vehicle
 
 * It SHOULD be possible to use a INI-file like file format for external storage.
 * The namespace SHOULD be organized in a tree structure of arbitrary depth (section names with an arbitrary number of subsections)
@@ -36,16 +36,24 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 
 There is a number of candidate packages and libraries which matches the requirements more or less:
 
-* Apache http://zookeeper.apache.org/doc/trunk/zookeeperOver.html[ZooKeeper's] data model matches the above requirements best, and many client bindings exist. Unfortunately it is a Java application, and goes way beyond what is required here (replication, atomic updates etc). Stable.
+* Apache http://zookeeper.apache.org/doc/trunk/zookeeperOver.html[ZooKeeper's] data model matches the above requirements best, and many client bindings exist. Unfortunately it is a Java application, and goes way beyond what is required here (replication, atomic updates etc). Stable. Has change notification support.
 
-* https://coreos.com/docs/cluster-management/setup/getting-started-with-etcd/[etcd] comes close in data model and features as well. Format is JSON only, the API is HTTP, so a http client library is needed. etcd is written in http://golang.org/[go], which is a substantial external dependency. Rather young software.
+* https://coreos.com/docs/cluster-management/setup/getting-started-with-etcd/[etcd] comes close in data model and features as well. Format is JSON only, the API is HTTP, so a http client library is needed. etcd is written in http://golang.org/[go], which is a substantial external dependency. Rather young software. Has change notification support.
 
-* http://redis.io/[Redis] is a networked key/value store (aka 'noSQL database'). A tree-structured data model needs to be layered on top of redis, suggesting direct use of the Redis API may not be a good idea. Stable, established user base and community.
+* http://redis.io/[Redis] is a networked key/value store (aka 'noSQL database'). A tree-structured data model needs to be layered on top of redis, suggesting direct use of the Redis API may not be a good idea. Stable, established user base and community. Has low-level change notification support which can be built upon. Data model could be implemented by using the embedded LUA support in redis.
 
-* http://webd.is/[webdis] is a HTTP/JSON layer over redis. Written in C. While webdis takes care of the JSON/HTTP access path, a C API again would need a http layer, or webdis needs to be added a zeroMQ/protobuf layer. Only about 2500 lines of C, so likely possible. Does expose the raw Redis API over URI's; no data model abstraction.
+* http://webd.is/[webdis] is a HTTP/JSON layer over redis. Written in C. While webdis takes care of the JSON/HTTP access path, a C API again would need a http layer, or webdis needs to be added a zeroMQ/protobuf layer. Only about 2500 lines of C, so likely possible. Does expose the raw Redis API over URI's.
+ Data model could be implemented by using the embedded LUA support in redis.
 
-* https://github.com/mojombo/toml[TOML] basically an INI file parser on steroids, with lots of bindings. Not a networked service. Good fit on data model. Seems quite in flux, sketchy documentation.
+* https://github.com/mojombo/toml[TOML] basically an INI file parser on steroids, with lots of bindings. Not a networked service, so no change notification support. Good fit on data model. Seems quite in flux, sketchy documentation.
 
+== API consequences of using existing packages
+
+Right now we pull everything through zeroMQ/protobuf channels and that is stable, easy and convenient. Also, strongly typed.
+
+When using zookeeper, etcd, redis or webis, a client C and Python library must be either chosen or written, and the protocol would be whatever the package provides.
+
+...
 
 
 
