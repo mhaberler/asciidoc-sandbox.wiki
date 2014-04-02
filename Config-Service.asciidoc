@@ -1,10 +1,17 @@
-= Remote HAL Components
-
-Michael Haberler, 11/2013
-
 = Configuration and Persistence
 
-An issue which I tend to address eventually is to deal with configuration and  persistent values across LinuxCNC invocations in a coherent way. This will eventually replace the local per-host inifile scheme required now, and there might well be a single ini file which is made accessible to all parties over zeroMQ sockets. While at it, it makes sense to address the issue of tunable and persistent parameters.
+Michael Haberler, 3/2014
+
+
+== Backdrop
+
+Currently LinuxCNC uses a INI file format for configuration information. This works as long as all components desiring configuration information share a file system. This cannot be assumed in a setup where several, possibly heterogenuous hosts are involved in running an application. For instance, it is unclear what happens when an INI item refers to a filename (e.g. 'HALFILE = foo.hal'). In the distributed scenario a client may not be able to open(2) this file, which is currently assumed.
+
+Related to this is value persistence (for instance, interpreter state), which is saved on exit, and reloaded on startup.
+
+A third aspect is propagation of value changes. So far, after editing an INI file, a restart of the application was required to bring the new settings into effect. This can be improved by notifying config clients of a value change they might be interested in. For instance, this would enable 'live changes' of tunable parameters, including persistence across sessions.
+
+= A bird's eye view
 
 The way I am thinking about this can be depicted like so:
 
