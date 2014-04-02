@@ -52,6 +52,9 @@ There is a number of candidate packages and libraries which matches the requirem
 * http://webd.is/[webdis] is a HTTP/JSON layer over redis. Written in C. While webdis takes care of the JSON/HTTP access path, a C API again would need a http layer, or webdis needs to be added a zeroMQ/protobuf layer. Only about 2500 lines of C, so likely possible. Does expose the raw Redis API over URI's.
  Data model could be implemented by using the embedded LUA support in redis.
 
+* The http://zguide.zeromq.org/page:all#Reliable-Pub-Sub-Clone-Pattern[Pub-Sub-Clone pattern in the zeroMQ Guide] example. 
+
+
 * https://github.com/mojombo/toml[TOML] basically an INI file parser on steroids, with lots of bindings. Not a networked service, so no change notification support. Good fit on data model. Seems quite in flux, sketchy documentation.
 
 == API consequences of using existing packages
