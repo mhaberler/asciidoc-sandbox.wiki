@@ -31,6 +31,13 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 * client side API's: 
 ** C, Python MUST be available
 ** JSON/Websockets or JSON/HTTP SHOULD be available
+* It SHOULD be possible to view and edit config information over a Web UI
+
+== Flows 
+
+* program config values
+* tunable parameters
+* discovery and selection
 
 == Existing software: candidates
 
