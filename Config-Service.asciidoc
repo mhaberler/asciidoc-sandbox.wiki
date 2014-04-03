@@ -22,6 +22,8 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 
 = Requirements for a configuration & persistence vehicle
 
+* it MUST be possible to autodiscover the config service remotely, based on a unique ID.
+* it MUST be possible to retrieve all information - k/v
 * It SHOULD be possible to use a INI-file like file format for external storage.
 * The namespace SHOULD be organized in a tree structure of arbitrary depth (section names with an arbitrary number of subsections)
 * Any section MUST have a unique string as a key (for example '/section1/subsection2')
@@ -32,6 +34,8 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 ** C, Python MUST be available
 ** JSON/Websockets or JSON/HTTP SHOULD be available
 * It SHOULD be possible to view and edit config information over a Web UI
+
+Givent 
 
 == Flows 
 
@@ -52,8 +56,7 @@ There is a number of candidate packages and libraries which matches the requirem
 * http://webd.is/[webdis] is a HTTP/JSON layer over redis. Written in C. While webdis takes care of the JSON/HTTP access path, a C API again would need a http layer, or webdis needs to be added a zeroMQ/protobuf layer. Only about 2500 lines of C, so likely possible. Does expose the raw Redis API over URI's.
  Data model could be implemented by using the embedded LUA support in redis.
 
-* The http://zguide.zeromq.org/page:all#Reliable-Pub-Sub-Clone-Pattern[Pub-Sub-Clone pattern in the zeroMQ Guide] example. 
-
+* The http://zguide.zeromq.org/page:all#Reliable-Pub-Sub-Clone-Pattern[Pub-Sub-Clone pattern in the zeroMQ Guide] example. This is very close in data model, interfaces and functionality. It has no provisions for HTTP/JSON but zeromq/JSON translated to websockets should be easy to handle given the existing infrastructure. It is not a full-blown server, just a manual example right now.
 
 * https://github.com/mojombo/toml[TOML] basically an INI file parser on steroids, with lots of bindings. Not a networked service, so no change notification support. Good fit on data model. Seems quite in flux, sketchy documentation.
 
