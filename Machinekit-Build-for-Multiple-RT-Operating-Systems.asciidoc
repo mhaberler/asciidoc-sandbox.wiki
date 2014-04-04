@@ -31,7 +31,7 @@ other realtime operating systems (from here on called \'RTOS').
 
 There have been some isolated efforts to remedy this
 single-source situation a bit, namely the MiniEMC2 Project by Sergey
-Kaydalov (Xenomai-based) and work by Michael BÃ¼sch to support a
+Kaydalov (Xenomai-based) and work by Michael Büsch to support a
 RT-PREEMPT patched kernel, as well as several others. Various of them have
 been based on outdated versions of LinuxCNC or have relied on custom
 kernels, making them rather less useful.
