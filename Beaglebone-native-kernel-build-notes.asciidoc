@@ -10,9 +10,17 @@ So the current situation is: to built a kernel right now the best option is to b
 
 A native -bone43 build compiled with the default gcc-4.6 is http://static.mah.priv.at/public/deploy-gcc-4.6/[in a temporary location here].
 
+The same -bone43 build compiled with gcc-4.7 is http://static.mah.priv.at/public/deploy-gcc-4.7/[in a temporary location here].
+
 == Native build with gcc-4.7
 
-I'm unsure if gcc-4.6 is problematic for the BB kernel build, but anyway here are the notes to build with 4.7:
+Here are some notes to build with 4.7; I asked Robert Nelson wrt compiler versions, the word I got was:
+
+
+ For the kernel (v3.8.x) 4.6.x is fine, it even builds/boots fine with trusty's 4.8.x based gcc.
+ http://rcn-ee.homeip.net:81/dl/farm/deb/archive/COMPLETE-3.8.13-bone43_1.0-trusty-armhf.txt
+ Recently (v3.13.x), there has been some neon optimized drivers included (traditionally the kernel has been floating point free). So 4.7.x+ is recommended for that.
+
 
 The linux-dev scripts only support native builds with the default gcc. Now on wheezy the default gcc is gcc-4.6 (see gcc -v).
 
