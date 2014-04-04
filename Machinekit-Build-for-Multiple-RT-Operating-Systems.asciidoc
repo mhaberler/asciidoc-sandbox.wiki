@@ -1,7 +1,7 @@
 =  Machinekit Build for Multiple RT Operating Systems
 
 
-[[cha:ubpoos]] (((Unified RTOS Builds)))
+[[cha:ubpoos]] (((Machinekit RTOS Builds)))
 
 :ini: {basebackend@docbook:'':ini}
 :hal: {basebackend@docbook:'':hal}
@@ -650,21 +650,13 @@ In case you have an existing `linuxcnc` directory and want to add this
 branch, run this:
 
  $ cd linuxcnc
- $ git remote add github-mah https://github.com/mhaberler/linuxcnc.git
- $ git fetch github-mah
- $ git checkout -b unified-build-candidate-3  github-mah/unified-build-candidate-3
+ $ git remote add machinekit https://github.com/machinekit/machinekit.git
+ $ git fetch machinekit
+ $ git checkout -b machinekit-master  machinekit/master
 
 To clone a new copy:
 
- $ git clone --branch unified-build-candidate-3 --origin github-mah https://github.com/mhaberler/linuxcnc.git [<directory>]
-
-In case you want to check out a development branch other than
-unified-build-candidate-3, replace the name as appropriate (for
-instance, unified-build-candidate-3-joints_axes4 which contains the
-current status of the joints_axes4 development branch, or
-ubc3-circular-blend-arc-alpha, which contains Rob Ellenberg's new
-trajectory planner work).
-
+ $ git clone  --origin machinekit https://github.com/machinekit/machinekit.git [<directory>]
 
 The simplest way to compile this package is:
 
@@ -968,9 +960,9 @@ can be ignored).
 
 == Issue Tracker 
 
-The issue tracker for the Unified Build development is here:
+The issue tracker for the Machinekit is here:
 
-https://github.com/zultron/linuxcnc/issues?&state=open
+https://github.com/machinekit/machinekit/issues?labels=&page=1&state=open
 
 Feel free to add issues so they are not lost.
 
