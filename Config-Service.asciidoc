@@ -35,13 +35,17 @@ However, the LinuxCNC community is very used to INI-like formats, and deviating 
 ** JSON/Websockets or JSON/HTTP SHOULD be available
 * It SHOULD be possible to view and edit config information over a Web UI
 
-Givent 
 
 == Flows 
 
-* program config values
-* tunable parameters
-* discovery and selection
+* program config values: programs at startup typically query configuration values, possibly merging overrides from the command line. Simple key/value access, section known through program name or command line option.
+
+* tunable parameters: some program might query a value like above, but declare interest in updates to this value, for instance through a callback. This requires the config store to notify any subscribers of a value change, and library support to enable the client to act acordingly.
+
+* persistence: some programs require values to be retained across invocation; this means storing all key/value pairs and reloading on program start. 
+
+* discovery and selection: some programs might need to discover 'what is there' by querying the config store repeatedly. For instance, a generic UI program like gladevcp might provide an option to show a list of configurations, and select one to execute. This would suggest querying a designated section at startup, and subsequent sections thereafter (post user selection).
+
 
 == Existing software: candidates
 
@@ -62,13 +66,11 @@ There is a number of candidate packages and libraries which matches the requirem
 
 == API consequences of using existing packages
 
-Right now we pull everything through zeroMQ/protobuf channels and that is stable, easy and convenient. Also, strongly typed.
+LinuxCNC classic uses an inifile access library.
 
-When using zookeeper, etcd, redis or webis, a client C and Python library must be either chosen or written, and the protocol would be whatever the package provides.
+In the distributed case, this could be mapped onto a zeroMQ/protobuf vehicle.
 
-...
-
-
+When using zookeeper, etcd, redis or webis, a client C and Python library must be either chosen or written, and the protocol would be whatever the package provides; eg http, JSON.
 
 = Architecture notes
 
