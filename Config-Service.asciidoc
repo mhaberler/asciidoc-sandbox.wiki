@@ -68,7 +68,7 @@ There is a number of candidate packages and libraries which matches the requirem
 
 LinuxCNC classic uses an inifile access library.
 
-In the distributed case, this could be mapped onto a zeroMQ/protobuf vehicle.
+In the distributed case, this could be mapped onto a zeroMQ/protobuf vehicle, which is ok for C and Python clients; for JSON/websockets config access the existing proxy JSON/ws <-> zeromq/protobuf could be used.
 
 When using zookeeper, etcd, redis or webis, a client C and Python library must be either chosen or written, and the protocol would be whatever the package provides; eg http, JSON.
 
