@@ -2,10 +2,14 @@
 
 Michael Haberler, 4/2014
 
-== Related documents
+== Introduction and related documents
 
 To understand this document it may help to read 
 http://www.linuxcnc.org/docs/devel/html/remap/structure.html#_a_short_survey_of_linuxcnc_program_execution[section 17-17.5] first.
+
+To understand the problems laid out here, it may help to consider that the initial design of interpreter into - what was EMC then - did not support readahead. Readahead is a feature where the interpreter may be ahead of the actual machine in terms of program execution (in fact the interpreter might be finished before the machine starts any movement). Readahead hence requires a queue of commands between the interpreter and the execution logic.
+
+Readahead is a desirable feature for motion optimisation purposes - a good trajectory planner will _look ahead_ what is next, and might choose to combine or otherwise optimize moves, for instance for higher speed, or to reduce jerk: trajectory planner optimization requires interpreter readahead.
 
 == Problem statement
 
@@ -15,6 +19,8 @@ Interpreters in LinuxCNC are used to convert some language like RS274NGC into a 
 * the severely convoluted control flow has historically been a rich source of bugs.
 * the embedding does not support any other purposes like driving the machine proper; for instance, generating graphics commands for tool path preview, or survey the output of canon commands.
 * the embedding supports a single interpreter instance only, making it very hard to switch context (for instance, pause the machine, switch to a new interpreter context, execute a few commands, then resume the previous context - commonly called 'MDI while paused')
+* the embedding and control flow goes back to punched paper tape time, when execution was single sequence of commands with no readahead of the interpreter, and it made sense back then. It is inadaequate when readahead is desired, and 
+
 
 === What interpreters normally do
 
