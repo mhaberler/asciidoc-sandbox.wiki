@@ -2,14 +2,23 @@
 
 Michael Haberler, 4/2014
 
-== Introduction and related documents
 
-To understand this document it may help to read 
-http://www.linuxcnc.org/docs/devel/html/remap/structure.html#_a_short_survey_of_linuxcnc_program_execution[section 17-17.5] first.
+== The role of interpreter readahead
 
-To understand the problems laid out here, it may help to consider that the initial design of interpreter into - what was EMC then - did not support readahead. Readahead is a feature where the interpreter may be ahead of the actual machine in terms of program execution (in fact the interpreter might be finished before the machine starts any movement). Readahead hence requires a queue of commands between the interpreter and the execution logic.
+To understand the problems laid out here, it may help to consider first that the initial design of interpreter into - what was EMC back then - did not support readahead. Readahead is a feature where the interpreter may be ahead of the actual machine in terms of program execution (in fact the interpreter might be finished before the machine starts any movement). Readahead hence requires a queue of commands between the interpreter and the execution logic.
 
 Readahead is a desirable feature for motion optimisation purposes - a good trajectory planner will _look ahead_ what is next, and might choose to combine or otherwise optimize moves, for instance for higher speed, or to reduce jerk: trajectory planner optimization requires interpreter readahead.
+
+== Readahead breaks position predicition
+
+However, readahead also introduces a new problem which is not present in a simpler 'read an instruction, move the machine, go from current machine position to next instruction' type architecture: 
+
+* the semantics of RS274NGC requires that the current machine position is always known when executing a block, because moves are typically computed based on the current position
+* there are RS274NGC words which break position prediction: for instance, the tripping point of a probe run is not known until execution of that code. Such operations are called queue busters; see http://www.linuxcnc.org/docs/devel/html/remap/structure.html#_a_short_survey_of_linuxcnc_program_execution[section 17-17.5] for a description of what happens.
+* therefore, such 'queue busters' need to be treated specially: when one is encountered, the interpreter needs to stop, and wait until that particular code is executed. It then can proceed to re-read the machine position, after which the endpoint of the next word can safely be computed.
+
+
+
 
 == Problem statement
 
