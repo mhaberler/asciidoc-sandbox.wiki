@@ -6,6 +6,31 @@ Michael Haberler, 4/2014
 
 Interpreters in LinuxCNC are used to convert some language like RS274NGC into a sequence of machine primitives called canon(ical) commands.
 
+=== What interpreters normally do
+
+Interpreters typically have an inner http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop[read-eval-print loop]: you give the interpreter some input to work on, and the interpreter reads an expression or statement, evaluates it, and computes the output. This is repeated until the end of the input is reached; the process is driven by a loop in the interpreter code.
+
+If the interpreter needs a value - for instance the current statement means 'read a value from the terminal into a variable, and continue once the user hit the return key', then the inner loop code would call upon this read function, which blocks until the read is complete.
+
+That is true for any interpreter I know of (Python, Basic, Lisp, Tcl ..) with a single exception:
+
+=== What the LinuxCNC RS274NGC interpreter does
+
+The RS274NGC interpreter has no inner loop. What it does have is _read_ and _execute_ methods which are expected to be called from outside on a line-by-line basis. First there is a number of interpreter return codes:
+
+ #define INTERP_OK 0     // statement parsed and executed OK
+ #define INTERP_EXIT 1   // interpreter exited for some reason
+ #define INTERP_EXECUTE_FINISH 2   // interpreter needs to wait, see note
+ #define INTERP_ENDFILE 3  // reached end of file
+ #define INTERP_FILE_NOT_OPEN 4 // file not found
+ #define INTERP_ERROR 5 // error in statement
+
+
+
+The inner loop must be implemented *outside* the interpreter, like so:
+
+ while (not end of input
+
 The current embedding of an interpreter within LinuxCNC has the following characteristics:
 
 1.  the control flow is as inverted
