@@ -62,7 +62,7 @@ In terms of control flow, this means the driving code for the interpreter must b
      read();
      if (execute() == INTERP_EXECUTE_FINISH) { // a queuebuster was executed
        // wait until all outstanding commands have completed
-       // synchronize the interpreter state with the current machine state
+       sync(); // synchronize the interpreter state with the current machine state
      }
   }
 
