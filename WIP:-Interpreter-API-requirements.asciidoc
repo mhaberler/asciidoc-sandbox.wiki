@@ -6,6 +6,10 @@ Michael Haberler, 4/2014
 
 This document https://github.com/mhaberler/asciidoc-sandbox/wiki/Interpreter-control-flow-explained[Interpreter control flow explained] is suggested reading before reading this document - it explains the current API and control flow.
 
+== Terminology
+
+* _Embedding_: a piece of software which supports this API to the outside world, and may host arbitrary interpreter code. An interpreter embedding entails the code calling the interpreter API (mostly as it stands now), plus an improved canon layer.
+
 == Scope
 
 This document addresses requirements for interpreter embedding, as well as for future canon support.
@@ -47,79 +51,25 @@ This document addresses requirements for interpreter embedding, as well as for f
 
 * An interpreter instance MUST be able to publish its current state to an arbitrary number of state subscribers.
 
-=== Interpreter state reporting
+=== Interpreter command interface
 
-* An instance MUST be able to report state to an arbitrary number of state subscriber entities.
+* The API to send commands to the interpreter shall in the minimum encompass:
+** send a string for execution
+** send a file for execution
+** abort an interpreter run
+** select a canon output type and channel
 
-
-* At 
+=== Interface between interpreter and embedding
+ 
 * It MUST be possible to integrate an interpreter which has an existing read-eval-print loop.
 * The interpreter MUST run in its own thread (or process).
-* There MUST be an API which supports blocking external interaction (e.g. asking a UI for values).
+* There MUST be an API which supports blocking external interaction (e.g. asking a UI for values), with the interpreter being the active part.
 * The canon layer SHOULD be switchable between several output formats and channels (for purposes of driving the machine, preview display, or debug output)
 
+=== Source coordinates
+
+* There SHOULD be an interpreter- and language agnostic way to denote a source context (file/string/line number/offset).
+* A source context MUST be uniquely denoted by a single scalar value (ie a 64bit quantity).
+* There SHOULD be a way to 'run from line', i.e. start output generation only once a certain source context is reached.
 
 
-=== What interpreters normally do
-
-Interpreters typically have an inner http://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop[read-eval-print loop]: you give the interpreter some input to work on, and the interpreter reads an expression or statement, evaluates it, and computes the output. This is repeated until the end of the input is reached; the process is driven by the inner loop in the interpreter code.
-
-If the interpreter needs a value - for instance the current statement means 'read a value from the terminal into a variable, and continue once the user hit the return key', then the inner loop code would call upon this read function, which blocks until the read is complete.
-
-That is true for any interpreter I know of (Python, Basic, Lisp, Tcl ..) with a single exception:
-
-=== What the LinuxCNC RS274NGC interpreter does
-
-The RS274NGC interpreter has no inner loop. What it does have is _read_ and _execute_ methods which are expected to be called from using code on a line-by-line basis (this again goes back to paper tape time). 
-
-There is a number of interpreter return codes which _read_ and _execute_ may return to the caller:
-
- #define INTERP_OK 0     // statement parsed and executed OK
- #define INTERP_EXIT 1   // interpreter exited for some reason
- #define INTERP_EXECUTE_FINISH 2   // interpreter needs to wait, see note
- #define INTERP_ENDFILE 3  // reached end of file
- #define INTERP_FILE_NOT_OPEN 4 // file not found
- #define INTERP_ERROR 5 // error in statement
-
-The curious one is INTERP_EXECUTE_FINISH - it is returned by the _execute_ method if the current block contains a queuebuster operation, i.e. the position of the machine after this block cannot be determined by the interpreter without outside help. This is at least true for the following operations: toolchange, probe, reading an input pin. The way this return code is dealt with is:
-
-* the using code stops calling read/execute
-* the using code monitors the queue of outstanding commands 
-* once this queue is empty, the using code calls the interpreter _sync_ method, which retrieves the current  machine state (including position), and synchronizes interpreter state to match it.
-* the using code is expected to call _execute()_ again, to finish the operation.
-* from here on using code continues to call read/execute in turn.
-
-In terms of control flow, this means the driving code for the interpreter must be structured like so:
-
-  while (not end of input) {
-     read();
-     if (execute() == INTERP_EXECUTE_FINISH) { // a queuebuster was executed
-       // wait until all outstanding commands have completed
-       sync(); // synchronize the interpreter state with the current machine state
-     }
-  }
-
-The current embedding of an interpreter within LinuxCNC has the following characteristics:
-
-1.  the control flow is as inverted
-
-control flow 
-
-statically linked canon
-single binary 
-
-
-selectable
-multiple interps
-block/ restart
-control structure
-embedding existing languages
-preview
-line numbers, RFL
-
-== Requirements
-
-* Any interpreter 
-
-multiple canons
-multiple output channels
