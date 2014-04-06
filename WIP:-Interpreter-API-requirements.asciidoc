@@ -4,11 +4,55 @@ Michael Haberler, 4/2014
 
 == Preliminary 
 
-This document https://github.com/mhaberler/asciidoc-sandbox/wiki/Interpreter-control-flow-explained[Interpreter control flow explained] is suggested reading before reading this document - it explains the current API and control flow, 
+This document https://github.com/mhaberler/asciidoc-sandbox/wiki/Interpreter-control-flow-explained[Interpreter control flow explained] is suggested reading before reading this document - it explains the current API and control flow.
 
-= Interpreter API requirements
+== Scope
 
-* The using code MUST be able to start several interpreter instances, and switch between them.
+This document addresses requirements for interpreter embedding, as well as for future canon support.
+
+== Interpreter API requirements
+
+=== Remote Operation
+
+* Any operation sent to, and any output, status or error result MUST be accessible remotely (i.e. without assuming shared memory or the same host).
+
+=== Multiple instance support
+
+* Using code MUST be able to start several interpreter instances, and switch between them.
+* Switching between instances means deactivating the current instance, and activating another instance. Deactivating means: no output on canon, state is frozen as is.
+* There MUST be the notion of a currently active interpreter instance.
+* Interpreters MUST have a unique ID (eg a string).
+* It MUST be possible to run, pause, abort, and step the  currently active instance.
+* It MUST be possible to sync any instance from the current machine state.
+* It SHOULD be possible to sync any instance from another instance.
+
+=== Selectable canon output type
+
+* It MUST be possible to runtime-select on of several possible canon output types, which are:
+** canon commands to drive a machine
+** canon commands to generate a stream of graphics primitives for preview
+** canon output for informational/debugging purposes (like the current saicanon output).
+
+=== Selectable canon output channels
+
+* It MUST be possible to send output of different canon types through different channels.
+* Canon output channels SHOULD support several consuming entities in parallel.
+
+=== Canon output flow control
+
+* Canon output channels MUST support flow control.
+* If an output queue reaches a highwater mark, the interpreter instance MUST suspend until some low water mark has been reached.
+
+=== Interpreter state reporting
+
+* An interpreter instance MUST be able to publish its current state to an arbitrary number of state subscribers.
+
+=== Interpreter state reporting
+
+* An instance MUST be able to report state to an arbitrary number of state subscriber entities.
+
+
+* At 
 * It MUST be possible to integrate an interpreter which has an existing read-eval-print loop.
 * The interpreter MUST run in its own thread (or process).
 * There MUST be an API which supports blocking external interaction (e.g. asking a UI for values).
