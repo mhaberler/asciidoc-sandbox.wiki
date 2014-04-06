@@ -3,7 +3,9 @@
 Michael Haberler, 4/2014
 
 
-== Preliminaries:  The role of interpreter readahead
+== Preliminaries:  Interpreters, and the role of interpreter readahead
+
+Interpreters in LinuxCNC are used to convert some language like RS274NGC into a sequence of machine primitives called _canon_(ical) commands. 
 
 To understand the problems laid out here, it may help to consider first that the initial design of interpreter into - what was EMC back then - did not support readahead. Readahead is a feature where the interpreter may be ahead of the actual machine in terms of program execution (in fact the interpreter might be finished before the machine starts any movement). Readahead hence requires a queue of commands between the interpreter and the execution logic.
 
@@ -17,17 +19,15 @@ However, readahead also introduces a new problem which is not present in a simpl
 * there are RS274NGC words which break position prediction: for instance, the tripping point of a probe run is not known until execution of that code. Such operations are called queue busters; see http://www.linuxcnc.org/docs/devel/html/remap/structure.html#_a_short_survey_of_linuxcnc_program_execution[section 17-17.5 of the Remapping manual] for a description of what happens.
 * therefore, such 'queue busters' need to be treated specially: when one is encountered, the interpreter needs to stop, and wait until that particular code is executed. It then can proceed to re-read the machine position, after which the endpoint of the next word can safely be computed.
 
-
-
 == Problem statement
 
-Interpreters in LinuxCNC are used to convert some language like RS274NGC into a sequence of machine primitives called canon(ical) commands. The way how interpreters are embedded in LinuxCNC is very cumbersome, with dire side effects:
+The way how interpreters are embedded in LinuxCNC is very cumbersome, with dire side effects:
 
-* it is next to impossible to integrate any other stock interpreter into LinuxCNC.
+* the embedding and control flow goes back to punched paper tape time, when execution was single sequence of commands with no readahead of the interpreter, and it made sense back then. It is inadaequate when readahead is desired, and languages with control flow constructs are used (if-then-else, loops, subroutines).
+* it is next to impossible to integrate any other stock interpreter into LinuxCNC (like Python, go, APT..)
 * the severely convoluted control flow has historically been a rich source of bugs.
 * the embedding does not support any other purposes like driving the machine proper; for instance, generating graphics commands for tool path preview, or survey the output of canon commands.
 * the embedding supports a single interpreter instance only, making it very hard to switch context (for instance, pause the machine, switch to a new interpreter context, execute a few commands, then resume the previous context - commonly called 'MDI while paused')
-* the embedding and control flow goes back to punched paper tape time, when execution was single sequence of commands with no readahead of the interpreter, and it made sense back then. It is inadaequate when readahead is desired, and languages with control flow constructs are used (if-then-else, loops, subroutines).
 
 
 === What interpreters normally do
@@ -40,7 +40,9 @@ That is true for any interpreter I know of (Python, Basic, Lisp, Tcl ..) with a 
 
 === What the LinuxCNC RS274NGC interpreter does
 
-The RS274NGC interpreter has no inner loop. What it does have is _read_ and _execute_ methods which are expected to be called from outside on a line-by-line basis. First there is a number of interpreter return codes which _read_ and _execute_ may return to the caller:
+The RS274NGC interpreter has no inner loop. What it does have is _read_ and _execute_ methods which are expected to be called from using code on a line-by-line basis (this again goes back to paper tape time). 
+
+There is a number of interpreter return codes which _read_ and _execute_ may return to the caller:
 
  #define INTERP_OK 0     // statement parsed and executed OK
  #define INTERP_EXIT 1   // interpreter exited for some reason
@@ -49,7 +51,7 @@ The RS274NGC interpreter has no inner loop. What it does have is _read_ and _exe
  #define INTERP_FILE_NOT_OPEN 4 // file not found
  #define INTERP_ERROR 5 // error in statement
 
-The curious one is INTERP_EXECUTE_FINISH - it is returned by the _execute_ method if the current block contains a queuebuster operation, i.e. the position of the machine after this block cannot be determined by the interpreter without outside help. This is at least true for the following oeprations: toolchange, probe, reading an input pin. The way this return code is dealt with is:
+The curious one is INTERP_EXECUTE_FINISH - it is returned by the _execute_ method if the current block contains a queuebuster operation, i.e. the position of the machine after this block cannot be determined by the interpreter without outside help. This is at least true for the following operations: toolchange, probe, reading an input pin. The way this return code is dealt with is:
 
 * the using code stops calling read/execute
 * the using code monitors the queue of outstanding commands 
