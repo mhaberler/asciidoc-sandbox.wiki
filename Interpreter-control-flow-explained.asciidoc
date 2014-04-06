@@ -57,6 +57,8 @@ In terms of control flow, this means the driving code for the interpreter must b
      }
   }
 
+Note the interpreter cannot currently do this itself; code using the interpreter must do so.
+
 == The consequences of the current embedding and control flow
 
 The way how an interpreter is currently embedded in LinuxCNC is very cumbersome, with dire side effects:
