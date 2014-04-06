@@ -7,7 +7,7 @@ Michael Haberler, 4/2014
 
 Interpreters in LinuxCNC are used to convert some language like RS274NGC into a sequence of machine primitives called _canon_(ical) commands. 
 
-To understand the problems laid out here, it may help to consider first that the initial design of interpreter into - what was EMC back then - did not support readahead. Readahead is a feature where the interpreter may be ahead of the actual machine in terms of program execution (in fact the interpreter might be finished before the machine starts any movement). Readahead hence requires a queue of commands between the interpreter and the execution logic.
+To understand the problems laid out here, it may help to consider first that the initial design of the interpreter into - what was EMC back then - did not support readahead. Readahead is a feature where the interpreter may be ahead of the actual machine in terms of program execution (in fact the interpreter might be finished before the machine starts any movement). Readahead hence requires a queue of commands between the interpreter and the execution logic.
 
 Readahead is needed for motion optimization - a good trajectory planner will _look ahead_ what is next, and might choose to combine or otherwise optimize moves, for instance for higher speed, or to reduce jerk: trajectory planner optimization requires interpreter readahead.
 
