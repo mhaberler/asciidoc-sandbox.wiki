@@ -70,7 +70,7 @@ The way how an interpreter is currently embedded in LinuxCNC is very cumbersome,
 * the embedding supports a single interpreter instance only, making it very hard to switch context (for instance, pause the machine, switch to a new interpreter context, execute a few commands, then resume the previous context - commonly called 'MDI while paused')
 * the current control flow makes it next to impossible to make the interpreter interact with blocking UI, for instance to ask for parameters; _if the interpreter blocks to ask for a parameter, task execution blocks completely_.
 
-== Why this is as it is: a conjecture
+== Why this is so: a conjecture
 
 I have no explanation other than history, and since I was not around I can only conjecture.
 
