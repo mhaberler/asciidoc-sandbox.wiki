@@ -4,7 +4,7 @@ Michael Haberler, 4/2014
 
 == Preliminary 
 
-This document explains the current API and control flow, and is suggested reading for understanding this document: https://github.com/mhaberler/asciidoc-sandbox/wiki/Interpreter-control-flow-explained[Interpreter control flow explained]
+This document https://github.com/mhaberler/asciidoc-sandbox/wiki/Interpreter-control-flow-explained[Interpreter control flow explained] is suggested reading before reading this document - it explains the current API and control flow, 
 
 = Interpreter API requirements
 
