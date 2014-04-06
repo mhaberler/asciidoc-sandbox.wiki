@@ -8,7 +8,7 @@ This document https://github.com/mhaberler/asciidoc-sandbox/wiki/Interpreter-con
 
 == Terminology
 
-* _Embedding_: a piece of software which supports this API to the outside world, and may host arbitrary interpreter code. An interpreter embedding entails the code calling the interpreter API (mostly as it stands now), plus an improved canon layer. Technically this will be a demon supporting several remote interfaces, and a standard interface to a contained interpreter.
+* _Embedding_: a piece of software which supports this API to the outside world, and may host arbitrary interpreter code. An interpreter embedding entails the code calling the interpreter API (mostly as it stands now), plus an improved canon layer. Technically this will be a demon supporting several remote interfaces, an enhanced canon layer, and a standard interface to a contained interpreter.
 
 == Scope
 
