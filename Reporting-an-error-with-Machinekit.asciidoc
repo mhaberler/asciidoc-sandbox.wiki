@@ -24,6 +24,8 @@ on the https://github.com/machinekit/machinekit/issues?labels=bug&page=1&state=o
 
 The reason why gists are a better idea than pastebin and friends: pastebin etc usually expire uploads, meaning after a while the paste is deleted - this is bad if you attach the links to a issue, which should refer to this information permanently.
 
+Note you can attach images to an issue in the github tracker directly (you can't add an image to a gist AFAICT).
+
 
 
 
