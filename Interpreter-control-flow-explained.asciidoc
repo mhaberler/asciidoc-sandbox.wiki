@@ -68,7 +68,7 @@ The way how an interpreter is currently embedded in LinuxCNC is very cumbersome,
 * the severely convoluted control flow has historically been a rich source of bugs.
 * the embedding does not support any other purposes like driving the machine proper; for instance, generating graphics commands for tool path preview, or survey the output of canon commands.
 * the embedding supports a single interpreter instance only, making it very hard to switch context (for instance, pause the machine, switch to a new interpreter context, execute a few commands, then resume the previous context - commonly called 'MDI while paused')
-* the current control flow makes it next to impossible to make the interpreter interact with blocking UI, for instance to ask for parameters; _if the interpreter blocks to ask for a parameter, task execution blocks completely_.
+* the current control flow makes it next to impossible to make the interpreter interact with blocking UI, for instance to ask for parameters; _if the interpreter blocks to ask for a parameter, task execution blocks completely_. And the machine just stops.
 * the move from the 'paper tape abstraction' to an interpreter supporting control flow structures, and multiple source files has not been backed up by code to correlate source lines and commands under execution. The current identifier (the 'motion id') is just an integer which historically denoted a command or line number, but cannot carry source file information.
 
 == Why this is so: a conjecture
