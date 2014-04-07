@@ -11,7 +11,7 @@ To make an effective error report for machinekit, please follow these steps:
 
 . cause the error to happen if its not startup-related.
 
-. post as a _gist_ to https://gist.github.com :
+. post as a _gist_ to https://gist.github.com (a gist may contain several files):
 .. *your configuration*, in particular the .hal and the ini file(s)
 .. describe the platform: paste the output of 'uname -a'
 .. the linuxcnc output you just saved into '/tmp/log' above
