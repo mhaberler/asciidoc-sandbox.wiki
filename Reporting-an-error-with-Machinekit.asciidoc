@@ -22,7 +22,7 @@ To make an effective error report for machinekit, please follow these steps:
 If this is verified to be a bug, and you want it fixed, we require you to file an issue 
 on the https://github.com/machinekit/machinekit/issues?labels=bug&page=1&state=open[github issue tracker], labeled as 'bug' (red label). 
 
-The reason why gists are a better idea than pastebin and friends: pastebin etc usually expire uploads, meaning after a while the paste is deleted - this is bad if you attach the links to a issue, which should refer to this information permanently.
+The reason why gists are a better idea than pastebin and friends: pastebin etc usually expire uploads, meaning after a while the paste is deleted - this is bad if you attach the links to an issue, which should refer to this information permanently (bugs dont go away by expiration ;-) they need work eventually).
 
 Note you can attach images to an issue in the github tracker directly (you can't add an image to a gist AFAICT).
 
