@@ -2,6 +2,8 @@ Logging has changed a bit since the unified build code was introduced; the good 
 
 To make an effective error report for machinekit, please follow these steps:
 
+. If you just built from git, make sure you do the 'sudo make setuid' step.
+
 . make sure you have logging set up like https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems#preparing-linux-logging[outlined here]. Verify that the logfile exists, is written to when you start linuxcnc; for instance, open another window, run 'tail -f /var/log/linuxcnc.log', start linuxcnc to see that it is written to.
 . next, run your linuxcnc config like so:
 
