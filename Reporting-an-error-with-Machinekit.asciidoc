@@ -1,0 +1,24 @@
+Logging has changed a bit since the unified build code was introduced; the good news: it is much more detailed. The bad news is: some of the methods used so far wont help much anymore. For instance, the output of 'dmesg' only helps when you run on RTAI, and the files linuxcnc_debug.txt and linuxcnc_print.txt have no information value.
+
+To make an effective error report for machinekit, please follow these steps:
+
+. make sure you have logging set up like https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems#preparing-linux-logging[outlined here]. Verify that the logfile exists, is written to when you start linuxcnc; for instance, open another window, run 'tail -f /var/log/linuxcnc.log', start linuxcnc to see that it is written to.
+. next, run your linuxcnc config like so:
+
+   DEBUG=5 linuxcnc <your-config-file-here> |& tee /tmp/log
+
+. cause the error to happen if its not startup-related.
+
+. post to say pastebin.com:
+.. your *complete configuration*
+.. the log file you just created above (e.g. '/tmp/log')
+.. the log file /var/log/linuxcnc.log (you might want to edit it to contain only the log of the last run, which always starts with a line like '... msgd:0: startup instance=inst0 ....'
+. post links to all of the above to the mailing list.
+
+If this is verified to be a bug, and you want it fixed, we require you to file an issue 
+on the https://github.com/machinekit/machinekit/issues?labels=bug&page=1&state=open[github issue tracker], labeled as 'bug' (red label). 
+
+
+
+
+
