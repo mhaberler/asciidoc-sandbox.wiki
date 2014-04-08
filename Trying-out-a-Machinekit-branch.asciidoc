@@ -1,0 +1,11 @@
+Assume this:
+
+* you're used to using LinuxCNC/Machinekit from packages, but never tried git, or building from source
+* now some fellow announces a feature which sounds interesting, and asks on the list to 'go try it out, the branch is foo in git repository bar'
+* instant 'deer in the headlights' time - how do I go about all this git mumbo-jumbo? will I loose my configuration?
+
+This note covers this common case.
+
+
+git clone -b mk-circular-blend-arc-rc3 --depth 1 git://github.com/mhaberler/linuxcnc.git mytestrepo
+
