@@ -81,3 +81,10 @@ It seems to me the interpreter API was designed to be nonblocking because it was
 
 The issues above suggest a future revision drop this - in my opinion - design error, and switch to a simpler, API based interface between the task coordinator, and _any_ interpreter. Not only would that make it much easier to integrate arbitrary interpreters, it would also make it easier to use different interpreter contexts as laid out above (e.g. MDI like paused). Also, making the interpreter interact externally, for instance with a UI to ask for parameters, would become possible.
 
+== Related literature
+
+Kent kindly provided the following links:
+
+* http://www.nist.gov/customcf/get_pdf.cfm?pub_id=823374[The latest NIST document on the RS274NGC interpreter (August 2000)]
+
+* http://www.nist.gov/customcf/get_pdf.cfm?pub_id=820487["The NIST RS274/NGC Interpreter - Version 1", NISTIR 5672, April 1994]
