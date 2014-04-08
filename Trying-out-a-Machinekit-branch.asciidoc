@@ -9,3 +9,15 @@ This note covers this common case.
 
 git clone -b mk-circular-blend-arc-rc3 --depth 1 git://github.com/mhaberler/linuxcnc.git mytestrepo
 
+linuxcnc@arm:/src$ git clone -b mk-circular-blend-arc-rc3 --depth 1 git://github.com/mhaberler/linuxcnc.git mytestrepo
+Cloning into 'mytestrepo'...
+remote: Counting objects: 17173, done.
+remote: Compressing objects: 100% (11394/11394), done.
+remote: Total 17173 (delta 10182), reused 10736 (delta 5224)
+Receiving objects: 100% (17173/17173), 45.17 MiB | 343 KiB/s, done.
+Resolving deltas: 100% (10182/10182), done.
+Checking out files: 100% (4537/4537), done.
+linuxcnc@arm:/src$ du -sh mytestrepo/
+119M	mytestrepo/
+linuxcnc@arm:/src$ du -sh linuxcnc
+309M	linuxcnc
