@@ -1,8 +1,4 @@
-= Jog-while-pause changes to motion =
-
-== what it is == 
-
-An enhancement to the motion pause handling to:
+== This feature is an enhancement to the motion pause handling to:
 
 * enable jog moves during auto pause (in coordinated mode, that is axes, not joints)
 * un-pausing will return to the position where 'pause' was hit, then continue the auto run
@@ -10,49 +6,35 @@ An enhancement to the motion pause handling to:
 * otherwise, 'pause' and 'step' should behave as before
 * inputting jog offsets and feeds happens through HAL pins
 * feed override keeps working during jog moves in pause mode as usual.
-* automatic return moves cane be paused or 'feed held' just alike.
+* automatic return moves can be paused or 'feed held' just alike.
 * provide the primitives to record a jog history during pause, and replay it for return (could be done in HAL or Python)
 
-the intent is to provide a stopgap solution to the 'pause, jog away, clean
-swarf, continue' issue
-to provide the basis for other scenarios
+The intent is to provide a stopgap solution to the 'pause, jog away, clean swarf, continue' issue, and to provide the basis for other scenarios.
 
 
-== what it doesnt provide: == 
+== What this feature does not provide:
 
-* a complete 'jog solution' including keyboard jog, MPG support, your daughter's kinect etc. All it does is provide the HAL hooks to provide these features, but it doesnt do so by itself. This is experimental, and needs some shakeout. Until then, some HAL plumbing is needed, it isnt yet clear to me  how jogging in coordinated mode fits in the overall picture.
+* a complete 'jog solution' including keyboard jog, MPG support etc. All it does is provide the HAL hooks to provide these features, but it does not do so by itself. This is a first step on which more complete jog support can be based. Until then, some HAL plumbing is needed, it is not yet clear how jogging in coordinated mode fits in the overall picture before the joins-axes work is merged.
 
 * touchoff during pause. This is a fundamental restriction in current linuxcnc and forcing the issue would have some serious side effects.
 
-* MDI during pause. As far as the rest of linuxcnc is concerned, jog-while-paused is not visible - it all looks like a loooong pause. This modification assures that at resume happens at the  point where  where 'pause' was hit.
+* MDI during pause. As far as the rest of linuxcnc is concerned, jog-while-paused is not visible - it all looks like a very long pause. This modification assures that at resume happens at the  point where  where 'pause' was hit.
 
-* jog moves during spindle-synced moves. These changes rely on   the current 'pause' capabilities. 
+* jog moves during spindle-synced moves. These changes rely on  the current 'pause' capabilities. 
 
 
-== How to try it out ==
-
-Pull
-
- http://git.mah.priv.at/gitweb?p=emc2-dev.git;a=shortlog;h=refs/heads/jog-while-paused-preview2-rebase-onto-master
-
-and build
+== To run the example 
 
  cd configs/sim/axis 
  linuxcnc jog-while-pause9.ini
 
-execute, hit pause somewhere
-
-set feed to some realistic value in the glade panel
-
-press 'pause-offset-enable'
-
-change some offset 
-
-press 'pause-offset-enable' again
-
-press 'step' to return to pause point
-
-press 'pause' again to continue
+* execute, hit pause somewhere
+* set feed to some realistic value in the glade panel
+* press 'pause-offset-enable'
+* change some offset 
+* press 'pause-offset-enable' again
+* press 'step' to return to pause point
+* press 'pause' again to continue
 
 
 == Integration notes ==
@@ -118,6 +100,7 @@ Some example supporting code can be found in configs/sim/axis/gladevcp-jwp.py .
 
 
 == Changes in behaviour: ==
+
 The DRO values for velocity, and distance-to-go are set to zero during
 a pause, and thereafter reflect velocity and DTG of the jog moves. On
 resume the velocity and DTG values of the initial paused move are restored.
