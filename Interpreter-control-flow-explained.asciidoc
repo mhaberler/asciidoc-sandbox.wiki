@@ -83,7 +83,7 @@ The issues above suggest a future revision drop this - in my opinion - design er
 
 == Related literature
 
-Kent kindly provided the following links:
+Kent kindly provided the following links which might help understand the history of the LinuxCNC RS274NGC interpreter:
 
 * http://www.nist.gov/customcf/get_pdf.cfm?pub_id=823374[The NIST RS274NGC Interpreter - Version 3 (August 2000)]
 
