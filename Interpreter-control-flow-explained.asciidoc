@@ -85,6 +85,6 @@ The issues above suggest a future revision drop this - in my opinion - design er
 
 Kent kindly provided the following links:
 
-* http://www.nist.gov/customcf/get_pdf.cfm?pub_id=823374[The latest NIST document on the RS274NGC interpreter (August 2000)]
+* http://www.nist.gov/customcf/get_pdf.cfm?pub_id=823374[The NIST RS274NGC Interpreter - Version 3 (August 2000)]
 
-* http://www.nist.gov/customcf/get_pdf.cfm?pub_id=820487["The NIST RS274/NGC Interpreter - Version 1", NISTIR 5672, April 1994]
+* http://www.nist.gov/customcf/get_pdf.cfm?pub_id=820487[The NIST RS274/NGC Interpreter - Version 1, NISTIR 5416, April 1994]
