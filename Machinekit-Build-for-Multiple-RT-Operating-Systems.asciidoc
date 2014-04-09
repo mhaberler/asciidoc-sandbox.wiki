@@ -634,6 +634,12 @@ Once done, you can watch the logfile like so:
  
  $  tail -f /var/log/linuxcnc.log
 
+Verify this works by executing
+
+ $ logger -p local1.notice testing logging
+
+This text should show up in  /var/log/linuxcnc.log.
+
 === Packages required
 
 Install the following packages:
