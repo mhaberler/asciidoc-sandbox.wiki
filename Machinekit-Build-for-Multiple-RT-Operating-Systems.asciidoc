@@ -643,7 +643,11 @@ and tell rsyslogd to reload the configuration:
 
    $ sudo service rsyslog restart
 
-Once done, you can watch the logfile like so:
+Once done, make sure the logfile is readable:
+
+  $ chmod 644 /var/log/linuxcnc.log
+
+Then you can watch the logfile like so:
  
  $  tail -f /var/log/linuxcnc.log
 
