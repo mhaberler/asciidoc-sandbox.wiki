@@ -639,13 +639,14 @@ In this case, just run:
 
    $ sudo cp rtapi/rsyslogd-linuxcnc.conf /etc/rsyslog.d/
 
+Make sure the logfile exists and is readable (the rsyslog documentation says a restart will create non-existent logfiles - does not work for me):
+
+  $ sudo touch  /var/log/linuxcnc.log
+  $ sudo chmod 644 /var/log/linuxcnc.log
+
 and tell rsyslogd to reload the configuration:
 
    $ sudo service rsyslog restart
-
-Once done, make sure the logfile is readable:
-
-  $ chmod 644 /var/log/linuxcnc.log
 
 Then you can watch the logfile like so:
  
