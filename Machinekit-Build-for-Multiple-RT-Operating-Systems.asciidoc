@@ -662,7 +662,7 @@ This text should show up in  /var/log/linuxcnc.log.
 
 Install the following packages:
 
- $ sudo apt-get install  libudev-dev libmodbus-dev libboost-python-dev
+ $ sudo apt-get install  libudev-dev libmodbus-dev libboost-python-dev  libusb-1.0-0-dev
 
 If you want to build the emcweb Web UI (--enable-emcweb), you also need these:
 
