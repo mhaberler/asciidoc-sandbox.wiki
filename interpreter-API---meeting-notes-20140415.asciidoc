@@ -56,6 +56,7 @@ We considered various approaches to speeding up canon/preview display.
 ** Alex idea: preview-display only every 10th or 20th plane when 3d printing
 
 * G-code/CAM unaware methods (backend/canon side): for instance, the Naive CAM Detector in emccanon.cc could be brought to bear for preview simplification/speedup.
+* batching: protobuf repeated submessages for preview primitives; this will cut down on per-packet overhead.
 * choice between speed and quality would be desirable. 
 ** Option1: use Douglas-Peucker algorithm in canon if NCD unusable for the purpose.
 ** Option1: investigate if parametric representation and NURBS drawing can help reduce output (Ernesto?)
