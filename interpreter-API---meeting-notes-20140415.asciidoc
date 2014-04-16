@@ -52,12 +52,32 @@ We considered various approaches to speeding up canon/preview display.
 
 * "CAM-aware" optimizations:
 ** example: Frank Tkalcevic's http://wiki.linuxcnc.org/cgi-bin/wiki.pl?LinesToArcs[LinesToArcs]
-** example: Charles's suggestion to consider a CAM-specific form
+** example: Charles's suggestion to consider a CAM-specific form of preview
 ** Alex idea: preview-display only every 10th or 20th plane when 3d printing
 
 * G-code/CAM unaware methods (backend/canon side): for instance, the Naive CAM Detector in emccanon.cc could be brought to bear for preview simplification/speedup.
 * choice between speed and quality would be desirable. 
 ** Option1: use Douglas-Peucker algorithm in canon if NCD unusable for the purpose.
 ** Option1: investigate if parametric representation and NURBS drawing can help reduce output (Ernesto?)
+
+== Preview technology 
+
+Right now we have gremlin.py which uses OpenGL to paint on a gtk canvas. Downstream we'd like to keep the route open for web-based UI's, suggesting WebGL as medium.
+
+In a remote UI scenario, we found basically two ways of doing preview:
+
+* replicate the OpenGL drawing locally in the UI application, and have that driven by a stream of preview canon commands, encoded as protobufs
+* use a webkit-based UI component, and run a Javascript-based preview app in there; for instance using threejs.org[three.js]; in this case the natural choice would be a websockets connection with JSON to describe the preview wireframe, and any later progress updates.
+
+We're still unclear what the best route is here. All we have right now is a set of starting points:
+
+* Joseph's openscam.org[OpenSCAM] - Qt-based, uses OpenGL; local operations
+* the openscad.org[openSCAD] viewer, based on Qt as well
+* the https://github.com/MachineryScience/Rockhopper[rockhopper] based viewer; uses Javascript/JSON and http://www.x3dom.org/
+* the Nicholas Reynaud https://github.com/nraynaud/webgcode[webcode] viewer, http://nraynaud.github.io/webgcode/[example output]
+* Dan Falck played with the latter and came up with this: https://github.com/danielfalck/webgcode/tree/dan
+* a 3dprinter software component called https://github.com/daid/Cura[cura]
+
+
 
 
