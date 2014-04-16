@@ -68,7 +68,7 @@ Right now we have gremlin.py which uses OpenGL to paint on a gtk canvas. Downstr
 In a remote UI scenario, we found basically two ways of doing preview:
 
 * replicate the OpenGL drawing locally in the UI application, and have that driven by a stream of preview canon commands, encoded as protobufs
-* use a webkit-based UI component, and run a Javascript-based preview app in there; for instance using threejs.org[three.js]; in this case the natural choice would be a websockets connection with JSON to describe the preview wireframe, and any later progress updates.
+* use a webkit-based UI component, and run a Javascript-based preview app in there; for instance using http:///threejs.org[three.js]; in this case the natural choice would be a websockets connection with JSON to describe the preview wireframe, and any later progress updates.
 
 We're still unclear what the best route is here. All we have right now is a set of starting points:
 
