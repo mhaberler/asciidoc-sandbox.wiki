@@ -21,8 +21,18 @@ Our overall approach to this now looks like so:
 . Preview: chosen 'to go first' because it 
 ** enables parallel work on the UI support of same (Qt5, maybe WebGL)
 ** because it is much more performance critical than the actual machining execution path
-.. once we work out the basics of interfacing/API work can then progress in parallel
-.. we have something to show beyond vaporware ;)
+** once we work out the basics of interfacing/API work can then progress in parallel
+** we have something to show beyond vaporware
+** this is a good testbed to work out the flow control problem: consumer->producer queue backpressure will be needed, and is immediately visible if it fails
+. milestone #1 is: standalone interpreter is fed an NGC file, preview display appears. mhaberler: does interpreter and canon rework, alex: comes up with a preview method which plugs into the API defined 'between us' (either zmq/protobuf or JSON/websockets, depending on UI preview technology).
+** this verifies the new canon layer works. From here performance optimization becomes possible (see below).
+. next step: hook the interpreter with the protobuf/zeromq 'driver' directly into messagebus (task is being left out for the moment). Motion needs to be adapted to hook into messagebus, and Pavel's multiframe code for RT messaging must be ready and integrated by then.
+** this step 'does move motors' but not in a fashion one is used to with machine modes, states, estop and all the features task brings in.
+** it validates the decision to go protobuf end-to-end, and the messagebus concept
+. step #3: re-insert task between interpreter output and messagebus. This will likely result in a significant simplification of task since interpreter control issues, as well as the task/motion interface transcoding support (translate NML messages into something an RT component can digest) can go.
+
+
+
 
 
 
