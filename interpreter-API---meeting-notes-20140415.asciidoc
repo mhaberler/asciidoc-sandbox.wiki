@@ -37,9 +37,7 @@ Our overall approach to this now looks like so:
 . step #4: revamp select UI's to use the new API's and preview/progress display interface.
 
 
+== topics discussed == 
 
+* **motion and context ID's**: already noted here: https://github.com/machinekit/machinekit/issues/106#issuecomment-40447313
 
-
-
-
-== topics: ==
