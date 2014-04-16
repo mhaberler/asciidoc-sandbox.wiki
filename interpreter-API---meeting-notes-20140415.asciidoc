@@ -31,13 +31,29 @@ Our overall approach to this now looks like so:
 ** this step 'does move motors' but not in a fashion one is used to with machine modes, states, estop and all the features task brings in.
 ** progress display can be tacked on relatively easily now by using haltalk and a HAL group reporting current position and related attributes
 ** it validates the decision to go protobuf end-to-end, and the messagebus concept
+** the result of this step also requires work on back-reporting from RT, in particular completion reporting of motion commands and associated ID's.
 . step #3: re-insert task between interpreter output and messagebus.
 ** This will likely result in a significant simplification of task since interpreter control issues, as well as the task/motion interface transcoding support (translate NML messages into something an RT component can digest) can go.
 ** this step will include revamping the task API (mostly along the lines of src/emc/usr_intf/shcom.hh) into a remote capable zeromq/protobuf API.
 . step #4: revamp select UI's to use the new API's and preview/progress display interface.
 
-
 == topics discussed == 
 
-* **motion and context ID's**: already noted here: https://github.com/machinekit/machinekit/issues/106#issuecomment-40447313
+* **motion and context ID's**: already noted here: https://github.com/machinekit/machinekit/issues/106#issuecomment-40447313 ; the natural place to do this is to tack these ID's onto protobuf messages, hence the point in time to do this is once we progress towards milestone #2.
+* **canon rewrite**: the current canon layers are all free functions, not C++ classes, and tied to a particular output method (generate NML; generate Python callbacks for preview). The goal is to have an identical canon functionality for all output formats and purposes (if only for regression testing which currently isnt possible). Also, the canon layer should support runtime-switchable output formats and channels (protobuf/zeromq - maybe with a simplified output option for preview; sai; maybe NML; JSON/websockets). It is unclear how the Python callback will fit in here, this requires more thought.
+** Strategy: make canon a proper C++ abstract base class, base the semantic (i.e. non-output) layer for canon on emccanon.cc; add class parameters and switching methods to funnel canon output to different outputs as needed, and described above.
+** hook Alex's UI work into this, and benchmark on huge NGC files like slicer3 output. Consider optimizations once the basic path works.
+** work out flow control here: once the UI stops (eg pause function, or not responding), the interpreter must stop producing output, otherwise it would overrun the output queue.
+
+
+== possible optimization approaches ==
+
+We considered various approaches to speeding up canon/preview display.
+
+* "CAM-aware" optimizations:
+** example: Frank Tkalcevic's http://wiki.linuxcnc.org/cgi-bin/wiki.pl?LinesToArcs[LinesToArcs]
+** example: Charles's suggestion to consider a CAM-specific form
+
+* G-code/CAM unaware methods (backend/canon side): for instance, the Naive CAM Detector in emccanon.cc could be brought to bear for preview simplification/speedup.
+* choice between speed and quality would be desirable
 
