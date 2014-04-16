@@ -78,6 +78,7 @@ We're still unclear what the best route is here. All we have right now is a set 
 * the Nicholas Reynaud https://github.com/nraynaud/webgcode[webcode] viewer, http://nraynaud.github.io/webgcode/[example output]
 * Dan Falck played with the latter and came up with this: https://github.com/danielfalck/webgcode/tree/dan
 * a 3dprinter software component called https://github.com/daid/Cura[cura]
+* the KDE project is migrating towards Qt. Some graphics programs like http://marble.kde.org/[Marble] might be a starting point.
 
 
 
