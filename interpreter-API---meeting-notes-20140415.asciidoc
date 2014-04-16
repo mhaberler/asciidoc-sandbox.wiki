@@ -71,13 +71,12 @@ In a remote UI scenario, we found basically two ways of doing preview:
 
 We're still unclear what the best route is here. All we have right now is a set of starting points:
 
-* Joseph's openscam.org[OpenSCAM] - Qt-based, uses OpenGL; local operations
-* the openscad.org[openSCAD] viewer, based on Qt as well
+* Joseph's http://openscam.org[OpenSCAM] - Qt-based, uses OpenGL; local operations
+* the http://openscad.org[openSCAD] viewer, based on Qt as well
 * the https://github.com/MachineryScience/Rockhopper[rockhopper] based viewer; uses Javascript/JSON and http://www.x3dom.org/
 * the Nicholas Reynaud https://github.com/nraynaud/webgcode[webcode] viewer, http://nraynaud.github.io/webgcode/[example output]
 * Dan Falck played with the latter and came up with this: https://github.com/danielfalck/webgcode/tree/dan
 * a 3dprinter software component called https://github.com/daid/Cura[cura]
-
 
 
 
