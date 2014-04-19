@@ -47,6 +47,7 @@ get libsodium - authentication & encryption prerequisite for zeromq:
 
  git clone https://github.com/jedisct1/libsodium.git
  cd libsodium
+ git checkout -b 0.4.5  # master can be flaky
  sh autogen.sh
  ./configure --prefix=/usr
  make
