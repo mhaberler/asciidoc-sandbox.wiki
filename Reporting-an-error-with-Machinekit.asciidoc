@@ -10,12 +10,15 @@ To make an effective error report for machinekit, please follow these steps:
 
 . cause the error to happen if its not startup-related.
 
+. Try to narrow down the error to a minimal example.
+
 . post as a _gist_ to https://gist.github.com (a gist may contain several files):
 .. *your configuration*, in particular the .hal and the ini file(s)
 .. describe the platform: paste the output of 'uname -a'
 .. the linuxcnc output you just saved into '/tmp/log' above
 .. the log file /var/log/linuxcnc.log (you might want to edit it to contain only the log of the last run, which always starts with a line like '... msgd:0: startup instance=inst0 ....'
 .. if the error is visible in a screenshot or photo only, use http://imagebin.org/ to share it.
+.. any other files pertaining to the problem, for instance NGC input files.
 . post links to all of the above to the mailing list.
 
 If this is verified to be a bug, and you want it fixed, we require you to file an issue 
