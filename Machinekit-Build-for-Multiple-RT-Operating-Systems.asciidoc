@@ -729,7 +729,7 @@ Resolve this by:
 
 Resolve this by:
 
- $ sudo cp rtapi/shmdrv/shmdrv.rules 50-LINUXCNC-shmdrv.rules
+ $ sudo cp rtapi/shmdrv/shmdrv.rules /etc/udev/rules.d/50-LINUXCNC-shmdrv.rules
 
 You should reboot after these steps.
 
