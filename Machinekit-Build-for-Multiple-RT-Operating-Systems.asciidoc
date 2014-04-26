@@ -727,6 +727,8 @@ Resolve this by:
          Hint:  see src/rtapi/shmdrv/shmdrv.rules for a
          reasonable default.
 
+Resolve this by:
+
  $ sudo cp rtapi/shmdrv/shmdrv.rules 50-LINUXCNC-shmdrv.rules
 
 You should reboot after these steps.
