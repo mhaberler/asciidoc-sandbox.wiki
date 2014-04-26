@@ -2,7 +2,7 @@ Logging has changed a bit since the unified build code was introduced; the good 
 
 To make an effective error report for machinekit, please follow these steps:
 
-. Make sure you have followed all the steps https://github.com/mhaberler/asciidoc-sandbox/wiki/_preview#installation[outlined here].
+. Make sure you have followed all the steps https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems#installation[outlined here].
 
 . If you just built from git, make sure you do the 'sudo make setuid' step.
 
