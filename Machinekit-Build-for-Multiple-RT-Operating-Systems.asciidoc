@@ -684,7 +684,7 @@ not, you will get a message like this:
 
 In this case, just run:
 
-   $ sudo cp rtapi/rsyslogd-linuxcnc.conf /etc/rsyslog.d/
+   $ sudo cp rtapi/rsyslogd-linuxcnc.conf /etc/rsyslog.d/linuxcnc.conf
 
 Make sure the logfile exists and is readable (the rsyslog documentation says a restart will create non-existent logfiles - does not work for me):
 
