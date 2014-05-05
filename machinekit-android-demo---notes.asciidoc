@@ -93,7 +93,7 @@ get libwebsockets:
  cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr
  make
  sudo make install
- cd ..
+ cd ../..
 
 
 likely not necessary: get libjansson 2.5 (JSON C library):
