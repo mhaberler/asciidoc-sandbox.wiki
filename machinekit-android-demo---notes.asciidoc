@@ -36,7 +36,7 @@ speed looks good now:
 
 = Install prerequisites
 
- sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon cython 
+ sudo apt-get install libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon cython libprotobuf-dev protobuf-compiler python-protobuf
 
 Packages needed from source - everything goes into /usr for minimum surprise:
 
@@ -69,6 +69,10 @@ get libzmq 4.0.4 stable:
  sudo ldconfig
  cd ..
 
+get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
+
+ sudo easy_install pyzmq
+
 get czmq master:
 
  git clone git://github.com/zeromq/czmq.git
@@ -90,7 +94,8 @@ get libwebsockets:
  sudo make install
  cd ..
 
-get libjansson 2.5 (JSON C library):
+
+likely not necessary: get libjansson 2.5 (JSON C library):
 
  git clone https://github.com/akheron/jansson.git
  cd jansson/
@@ -101,15 +106,7 @@ get libjansson 2.5 (JSON C library):
  make check
  sudo make install
 
-get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
-
- sudo easy_install pyzmq
-
-either use stock protobuf (recommended):
-
-   apt-get install libprotobuf-dev protobuf-compiler python-protobuf
-
-or get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
+likely not necessary: get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
 
  svn checkout http://protobuf.googlecode.com/svn/trunk/ protobuf-read-only
  cd protobuf-read-only
