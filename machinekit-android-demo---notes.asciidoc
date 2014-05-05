@@ -105,7 +105,11 @@ get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
 
  sudo easy_install pyzmq
 
-get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
+either use stock protobuf (recommended):
+
+   apt-get install libprotobuf-dev protobuf-compiler python-protobuf
+
+or get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
 
  svn checkout http://protobuf.googlecode.com/svn/trunk/ protobuf-read-only
  cd protobuf-read-only
@@ -120,4 +124,3 @@ get protobuf bleeding edge: we do this because a patch from a dropbox fellow whi
  python setup.py test
  sudo python setup.py install
  cd ../..
-
