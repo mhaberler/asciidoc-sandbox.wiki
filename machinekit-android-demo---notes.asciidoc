@@ -36,7 +36,7 @@ speed looks good now:
 
 = Install prerequisites
 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon cython libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev 
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon cython libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev 
 
 Packages needed from source - everything goes into /usr for minimum surprise:
 
@@ -95,8 +95,11 @@ get libwebsockets:
  sudo make install
  cd ../..
 
+Jansson JSON C Library: the version in wheezy stable is too old (2.3.1); verify the version in your package stream with
 
-likely not necessary: get libjansson 2.5 (JSON C library):
+ apt-cache showpkg libjansson-dev
+
+if the version is lower than 2.4, install like so:
 
  git clone https://github.com/akheron/jansson.git
  cd jansson/
@@ -106,6 +109,8 @@ likely not necessary: get libjansson 2.5 (JSON C library):
  make
  make check
  sudo make install
+
+
 
 likely not necessary: get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
 
