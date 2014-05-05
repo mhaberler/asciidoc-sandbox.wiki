@@ -110,23 +110,7 @@ if the version is lower than 2.4, install like so:
  make check
  sudo make install
 
-cython: the version in wheezy is too old (0.15.1). Either install cython from unstable or apt-get remove cython, configure and build.
 
+cython: Only needed if you want to modify the src/hal/cython/machinekit bindings.
 
-
-
-likely not necessary: get protobuf bleeding edge: we do this because a patch from a dropbox fellow which will be forthcoming shortly, and which will substantially improve performance of the Python bindings; all it needs then is a svn update; make; sudo make install (see https://code.google.com/p/protobuf/issues/detail?id=611&colspec=ID%20Type%20Status%20Priority%20FixedIn%20Owner%20Summary&start=200)
-
- svn checkout http://protobuf.googlecode.com/svn/trunk/ protobuf-read-only
- cd protobuf-read-only
- sh autogen.sh
- ./conigure --prefix=/usr
- make
- make check  # this takes a loooong time on the BB (>15min)
- sudo make install
- sudo ldconfig
- cd python/
- python setup.py build
- python setup.py test
- sudo python setup.py install
- cd ../..
+If so, the version in wheezy is too old (0.15.1). Installing cython from testing/jessie works fine.
