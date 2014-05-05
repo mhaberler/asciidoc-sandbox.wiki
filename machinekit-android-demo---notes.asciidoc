@@ -36,7 +36,7 @@ speed looks good now:
 
 = Install prerequisites
 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon cython libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev libjansson-dev subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon cython libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev 
 
 Packages needed from source - everything goes into /usr for minimum surprise:
 
