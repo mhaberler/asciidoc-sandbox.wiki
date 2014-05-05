@@ -73,10 +73,11 @@ get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
 
  sudo easy_install pyzmq
 
-get czmq master:
+get czmq v2.2.0:
 
  git clone git://github.com/zeromq/czmq.git
  cd czmq
+ git checkout -b v2.2.0 v2.2.0
  ./autogen.sh
  ./configure --prefix=/usr && make check
  sudo make install
