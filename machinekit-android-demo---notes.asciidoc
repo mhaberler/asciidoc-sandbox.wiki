@@ -69,9 +69,10 @@ get libzmq 4.0.4 stable:
  sudo ldconfig
  cd ..
 
-get pyzmq Python zeromq bindings (do this AFTER installing libzmq!)
+get pyzmq Python zeromq bindings (do this AFTER installing libzmq!), and pybonjour
 
  sudo easy_install pyzmq
+ sudo easy_install pybonjour
 
 get czmq v2.2.0:
 
