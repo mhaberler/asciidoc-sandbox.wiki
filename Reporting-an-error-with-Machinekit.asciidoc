@@ -4,6 +4,8 @@ To make an effective error report for machinekit, please follow these steps:
 
 . Make sure you have followed all the steps https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems#installation[outlined here].
 
+. If you got an error during running ./configure, please post the content of config.log .
+
 . If you just built from git, make sure you do the 'sudo make setuid' step.
 
 . *Make sure you resolved any warnings you get during 'sudo make setuid'*. Follow the instructions https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems#preparing-linux-logging[here] and https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinekit-Build-for-Multiple-RT-Operating-Systems#resolving-other-warnings-during-sudo-make-setuid[here] to do so.
