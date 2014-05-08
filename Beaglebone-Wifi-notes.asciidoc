@@ -36,7 +36,7 @@ To build and install the 8188eu.ko module, I found this to work:
 
 For the 8192cu.ko module, I followed instructions from: http://www.codealpha.net/864/how-to-set-up-a-rtl8192cu-on-the-beaglebone-black-bbb/ and adapted the Makefile for a native build, so use my fork instead:
 
- linuxcnc@arm:/src$ git clone git@github.com:mhaberler/rtl8192cu_beaglebone.git
+ linuxcnc@arm:/src$ git clone git://github.com/mhaberler/rtl8192cu_beaglebone.git
  linuxcnc@arm:/src$ cd rtl8192cu_beaglebone/
  linuxcnc@arm:/src/rtl8192cu_beaglebone$ make
  make ARCH=arm CROSS_COMPILE= -C /lib/modules/3.8.13xenomai-bone43/build M=/src/rtl8192cu_beaglebone  modules
