@@ -10,9 +10,9 @@ image::http://static.machinekit.io/img/realtek-wifi-usb-bestiary.jpg[Realtek Wif
 
 The stock kernel drivers are useless, so we need to build our own drivers.
 
-The prerequisite is a kernel package which supports out-of-tree kernel module builds; the kernel which currently comes with the SD card image does NOT support this. You need to upgrade the kernel first, see this https://github.com/mhaberler/asciidoc-sandbox/wiki/Beaglebone-native-kernel-build-notes[note] . (For the drive-by visitor: this is Xenomai realtime kernel. Be sure this is what you want.)
+The prerequisite is a kernel package which supports out-of-tree kernel module builds; the kernel on Charles's latest test image supports this already.
 
-the TL-WN725N needs a 8188eu.ko module, whereas the other two need a 8192cu.ko module. 
+The TL-WN725N needs a 8188eu.ko module, whereas the other two need a 8192cu.ko module. 
 
 To build and install the 8188eu.ko module, I found this to work: 
 
