@@ -42,7 +42,7 @@ Wheezy needs some work; Jessie has almost everything needed.
 
 
  sudo apt-get update 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi
 
 Packages needed from source - everything goes into /usr for minimum surprise:
 
