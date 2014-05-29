@@ -42,9 +42,9 @@ Wheezy needs some work; Jessie has almost everything needed.
 
 
  sudo apt-get update 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi
 
- sudo pip install netifaces
+ sudo pip install netifaces # or easy_install netifaces
 
 
 Packages needed from source - everything goes into /usr for minimum surprise:
@@ -81,10 +81,10 @@ get libzmq 4.0.4 stable:
 get pyzmq Python zeromq bindings (do this AFTER installing libzmq!), and pybonjour
 
  sudo easy_install pyzmq
- sudo easy_install pybonjour
 
 get czmq v2.2.0:
 
+ # czmq has libzmq as a dependency, and hence libsodium too
  git clone git://github.com/zeromq/czmq.git
  cd czmq
  git checkout -b v2.2.0 v2.2.0
