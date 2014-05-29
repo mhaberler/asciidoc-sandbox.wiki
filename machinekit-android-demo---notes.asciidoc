@@ -71,7 +71,7 @@ get libzmq 4.0.4 stable:
  cd zeromq4-x/
  git checkout -b v4.0.4 v4.0.4
  sh autogen.sh 
- ./configure --prefix=/usr --with-pgm
+ ./configure --prefix=/usr --with-pgm --with-libsodium
  make
  make check # ca 40sec
  sudo make install
