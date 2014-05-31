@@ -38,15 +38,16 @@ speed looks good now:
 
 Platforms: Ubuntu 10.04 is hopeless - do not waste time with it.
 
-Wheezy needs some work; Jessie has almost everything needed.
+These instructions are targeted for Debian wheezy, the recommended build platform.
 
+First, install prerequisite packages:
 
  sudo apt-get update 
  sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi
 
+Several packages are not available in sufficiently current form in the wheezy package stream, and must be compiled from source until we have those in the deb.machinekit.net debian repo. Once these become available, the below steps should not be needed anymore, the above package list just becomes a bit longer.
 
-
-Packages needed from source - everything goes into /usr for minimum surprise:
+Building packages from source - everything built gets installed into /usr/local/ (so they are easy to remove once the debian packages become available):
 
  mkdir src
  cd src
@@ -57,20 +58,20 @@ get libsodium - authentication & encryption prerequisite for zeromq:
  cd libsodium
  git checkout -b 0.4.5  # master can be flaky
  sh autogen.sh
- ./configure --prefix=/usr
+ ./configure --prefix=/usr/local
  make
  make check  # optional - takes 10+ minutes
  sudo make install
  sudo ldconfig
  cd ..
 
-get libzmq 4.0.4 stable:
+get libzmq 4.0.4 stable - you can do this only after installing libsodium:
 
  git clone https://github.com/zeromq/zeromq4-x.git
  cd zeromq4-x/
  git checkout -b v4.0.4 v4.0.4
  sh autogen.sh 
- ./configure --prefix=/usr --with-pgm --with-libsodium
+ ./configure --prefix=/usr/local --with-pgm --with-libsodium
  make
  make check # ca 40sec
  sudo make install
@@ -81,14 +82,13 @@ get pyzmq Python zeromq bindings (do this AFTER installing libzmq!); while at it
 
  sudo easy_install pyzmq netifaces websocket-client
 
-get czmq v2.2.0:
-
- # czmq has libzmq as a dependency, and hence libsodium too
+get czmq v2.2.0 -  czmq has libzmq as a dependency, and hence implicitly libsodium too
+ 
  git clone git://github.com/zeromq/czmq.git
  cd czmq
  git checkout -b v2.2.0 v2.2.0
  ./autogen.sh
- ./configure --prefix=/usr && make check
+ ./configure --prefix=/usr/local && make check
  sudo make install
  sudo ldconfig
  cd ..
@@ -99,27 +99,22 @@ get libwebsockets:
  cd libwebsockets/
  mkdir build
  cd build/
- cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr
+ cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr/local
  make
  sudo make install
  cd ../..
 
-Jansson JSON C Library: the version in wheezy stable is too old (2.3.1); verify the version in your package stream with
-
- apt-cache showpkg libjansson-dev
-
-if the version is lower than 2.4, install like so:
+Jansson JSON C Library, minimum version 2.4:
 
  git clone https://github.com/akheron/jansson.git
  cd jansson/
  git checkout -b 2.5 origin/2.5
  autoreconf -i
- ./configure --prefix=/usr
+ ./configure --prefix=/usr/local
  make
  make check
  sudo make install
 
-
-cython: Only needed if you want to modify the src/hal/cython/machinekit bindings.
+cython: Only needed if you want to work on the src/hal/cython/machinekit bindings.
 
 If so, the version in wheezy is too old (0.15.1). Installing cython from testing/jessie works fine.
