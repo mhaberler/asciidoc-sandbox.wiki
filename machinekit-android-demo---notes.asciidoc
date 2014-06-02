@@ -43,7 +43,7 @@ These instructions are targeted for Debian wheezy, the recommended build platfor
 First, install prerequisite packages:
 
  sudo apt-get update 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces
 
 Several packages are not available in sufficiently current form in the wheezy package stream, and must be compiled from source until we have those in the deb.machinekit.net debian repo. Once these become available, the below steps should not be needed anymore, the above package list just becomes a bit longer.
 
@@ -80,7 +80,7 @@ get libzmq 4.0.4 stable - you can do this only after installing libsodium:
 
 get pyzmq Python zeromq bindings (do this AFTER installing libzmq!); while at it, get some other needed support packages:
 
- sudo easy_install pyzmq netifaces websocket-client
+ sudo easy_install pyzmq websocket-client
 
 get czmq v2.2.0 -  czmq has libzmq as a dependency, and hence implicitly libsodium too
  
