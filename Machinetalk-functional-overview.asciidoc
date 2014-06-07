@@ -19,6 +19,8 @@ Michael Haberler, 06/2014
 - https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#configuration-changes[Configuration changes]
 - https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#building-this-branch[Building this branch]
 
+Running the motorctrl demo, and QtQuickVCP
+
 == Background
 
 Splitting the realtime environment from everything else - interpreter,
@@ -478,3 +480,10 @@ If so, the version in wheezy is too old (0.15.1). Installing cython from wheezy-
 - apt-get install -t wheezy-backports cython
 
 This should get you cython 0.19 .
+
+
+== Running the motorctrl demo, and QtQuickVCP
+
+Have a look at machinetalk/demos/motorctrl and the README therein.
+
+A provisional Android ARM7 binary can be downloaded from http://static.mah.priv.at/public/QtApp-debug.apk - just download on your phone/tablet, install and run it; it should find the running motorctrl HAL instance and show it as a menu option.
