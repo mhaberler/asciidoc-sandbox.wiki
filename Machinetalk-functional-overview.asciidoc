@@ -1,5 +1,24 @@
 Michael Haberler, 06/2014
 
+== Index
+
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#background[background]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#intended-audience-and-expectations[intended audience and expectations]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#reference-architecture[Reference Architecture]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#new-hal-concepts-and-apis[new HAL concepts and API's ]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#hal-remote-components[HAL Remote Components]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#hal-groups[HAL Groups]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#hal-named-ringbuffers[HAL: named ringbuffers]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#hal-api-epsilon-values[Epsilon values]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#new-messaging-concepts-and-apis[Messaging concepts and API's]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#message-formats-the-protobuf-infrastructure[The protobuf infrastructure]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#the-libmtalk-support-library[The libmtalk library]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#functionality-available-to-developers[Functionality available to developers]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#other-changes[Other changes]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#status-of-the-code-base[Status of the code base]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#configuration-changes[Configuration changes]
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#building-this-branch[Building this branch]
+
 == Background
 
 Splitting the realtime environment from everything else - interpreter,
