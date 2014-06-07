@@ -12,26 +12,25 @@ the realtime environment.
 
 The current communications middleware, NML, is not used outside
 LinuxCNC and is - in my opinion - hopeless as a basis for future remote operations. For
-a discussion of the drawbacks, see this thread: 
-"https://www.mail-archive.com/emc-developers@lists.sourceforge.net/msg11466.html"[THIS] .
+a discussion of the drawbacks, see  
+http://permalink.gmane.org/gmane.linux.distributions.emc.devel/11526[this thread] .
 
 This merge brings in the key building blocks for future remote
 operations on the realtime-to-userprocess as well as the
 user/userprocess level. I call this sum of all new building blocks
-'machinetalk', so that the child has a name.
+__machinetalk__, so that the child has a name.
 
 As such, this is an enabling step, not a feature branch. While work
 has progressed considerable towards a remote HAL API, work for a
 remote interface to the interpreter, task, and task/motion interaction
 still remains to be done. However, this work will use the building
 blocks introduced in this merge, and will not be realistically
-possible without it.
+possible without it. It brings together all prerequisites, and build support, while not breaking existing functionality (hopefully).
 
 
 == Intended audience and expectations
 
-This document, and the features this merge brings,  is intended for developers which are familiar with C/C++
-and Python. There are few end-user visible enhancements which come with this merge.
+This document, and the features this merge brings,  is intended as an orientation for developers which are familiar with C/C++ and Python. There are few end-user visible enhancements which come with this merge.
 
 == Reference Architecture
 
@@ -69,13 +68,13 @@ component. Once this succeeds, haltalk and the remote UI exchange
 update messages to notify about pin changes in both directions.
 
 Support for remote components has been added at the HAL C API, HAL
-Python API, and halcmd levels, as well as the new server process  `haltalk`.
+Python API, and halcmd levels, as well as the new server process  __haltalk__.
 
 Remote components can be used to bridge different HAL instances via
 pins. The code for this feature is currently incomplete.
 
 Remote components are not limited to UI applications - they can serve
-as a general remote API into HAL.
+as a general remote read/write API into HAL.
 
 === HAL groups
 
@@ -89,7 +88,7 @@ The concepts for HAL groups are described in the
 https://github.com/mhaberler/asciidoc-sandbox/wiki/The-Status-Tracking-Protocol[Status Tracking Protocol] document. It also gives a usage example for a 
 https://github.com/mhaberler/asciidoc-sandbox/wiki/The-Status-Tracking-Protocol#stp-updaters-and-hal-groups[HAL Group].
 
-HAL group support in haltalk and halcmd is feature complete. There is
+HAL group support in __haltalk__ and __halcmd__ is feature complete. There is
 currently no using code; the first one will likely be remote
 progress display support.
 
@@ -115,9 +114,9 @@ RT/RT and RT/userland.
 
 HAL named ringbuffers provide a generalized messaging API to/from RT.
 
-For the API, see hal/lib/hal_ring.h .
-Usage examples are in machinetalk/msgcomponents - see ringload.comp,
-ringread.comp and ringwrite.comp.
+For the API, see `hal/lib/hal_ring.h` .
+Usage examples are in machinetalk/msgcomponents - see `ringload.comp`,
+`ringread.comp` and `ringwrite.comp`.
 
 There is a rudimentary Python API to HAL named ringbuffers, see the
 Pythone examples in this directory. This API needs to be moved to cython.
@@ -180,7 +179,7 @@ replacement messaging stack was introduced, consisting of:
   eases the plumbing of diverse processes to provide a common service,
   and signifcantly reduces the configuration effort required
 
-- uuid's (unique user ID's) are used in several places to designate a
+- http://linux.die.net/man/3/uuid's (unique user ID's) are used in several places to designate a
   set of distributed process as belonging to a particular machinekit
   'instance'
 
@@ -202,13 +201,14 @@ All messages used in userland and RT communications are defined in
 protobuf definitions. Those live in machinetalk/proto/proto/*.proto.
 
 The build support does for all .proto files:
-- create Python bindings - these go into lib/python/Message_pb2.py
+
+- create Python bindings - these go into  `lib/python/Message_pb2.py`
 - a C++ library with all protobuf descriptors in the Google C++
-format: lib/liblinuxcnc-pb2++.so
+format: `lib/liblinuxcnc-pb2++.so.0`
 - a C library with all protobuf descriptors in Nanopb format:
-liblinuxcnc-npb.so.0
+`liblinuxcnc-npb.so.0`
 - a realtime component exporting the Nanopb descriptors to RT
-components: machinetalk/msgcomponents/pbmsgs.c - this needs to be
+components: machinetalk/msgcomponents/pbmsgs.c - this component needs to be
 loaded if RT components are to generate/parse protobuf messages
 
 All protobuf definitions actually live in a separate repository,
@@ -222,7 +222,7 @@ convenient licensing boundary.
 
 Several functions are used throughout the code and do not fit into the
 linuxcnchal library since they may be used on a host which does not
-run HAL. These functions have been collapsed into lib/libmtalk.so and
+run HAL. These functions have been collapsed into `lib/libmtalk.so` and
 the source lives in machinetalk/lib and machinetalk/include.
 
 == Functionality available to developers
@@ -232,12 +232,12 @@ the source lives in machinetalk/lib and machinetalk/include.
 The new capabilites of the HAL C API are described in the header
 files:
 
-- Remote components:  hal/lib/hal_rcomp.h
-- Groups:  hal/lib/hal_group.h
-- named rings: hal/lib/hal_ring.h
+- Remote components:  `hal/lib/hal_rcomp.h`
+- Groups:  `hal/lib/hal_group.h`
+- named rings: `hal/lib/hal_ring.h`
 
 To use the frame- or character oriented functions of ringbuffers,
-include rtapi/ringbuffer.h. The multiframe ring operations are in rtapi/multiframe.h.
+include `rtapi/ringbuffer.h`. The multiframe ring operations are in `rtapi/multiframe.h`.
 
 === GladeVCP
 
