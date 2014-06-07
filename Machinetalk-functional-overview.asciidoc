@@ -249,6 +249,8 @@ include `rtapi/ringbuffer.h`. The multiframe ring operations are in `rtapi/multi
 
 - GladeVCP has been extended for remote operations (HAL only; the linuxcnc module and Stat/Action widets are not supported yet). Again, this can be explored with the motorctrl demo.
 
+- https://github.com/mhaberler/messagebus/wiki/Message-Bus-Overview[messagebus] is in proof-of-concept stage and not production-ready. It lives at machinetalk/messagebus. 
+
 == Other changes
 
 Some work which should have gone under the 'new RTOS' label comes in only now, because only now the infrastructure to do so is available:
@@ -261,13 +263,13 @@ rtapi_app exports a zeroMQ/protobuf interface over IPC sockets (local only for n
 
 === Direct RT thread creation
 
-Since rtapi_app, the RT demon, is available for all flavors, the creation of threads has now become a rtapi_app primitive which is used by halcmd. This will eventually deprecate the threads RT module since it is not needed any  more.
+Since rtapi_app, the RT demon, is available for all flavors, the creation of threads has now become a rtapi_app primitive which is used by halcmd. This will eventually deprecate the threads RT module since it is not needed any  more, and its 'three threads only' limit is gone.
 
 === halcmd
 
 halcmd has considerable extensions for supporting the new HAL C API functions, like remote components, groups, and ringbuffers.
 
-Example for the thread create and delete in halcmd:
+Example for the abovementioned thread create and delete primitive in halcmd:
 
 ```
 # syntax: newthread <name> <periodns> [fp|nofp] [cpu=<int>]
@@ -279,8 +281,6 @@ newthread servo-thread 1000000 fp
 delthread servo-thread
 ```
 
-
-(messagbus) --enable-dev
 
 status of included code
 
