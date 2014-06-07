@@ -1,0 +1,278 @@
+
+Michael Haberler, 06/2014
+
+== Background
+
+Splitting the realtime environment from everything else - interpreter,
+task, UI - is my top priority for the machinekit effort. Machinetalk -
+the new communications infrastructure - is a key step in this direction.
+
+A fundamental drawback of HAL is the complete lack of a remote API. This
+forces the complete LinuxCNC application to run on the same host as
+the realtime environment.
+
+The current communications middleware, NML, is not used outside
+LinuxCNC and is - in my opinion - hopeless as a basis for future remote operations. For
+a discussion of the drawbacks, see this thread:
+https://www.mail-archive.com/emc-developers@lists.sourceforge.net/msg11466.html .
+
+This merge brings in the key building blocks for future remote
+operations on the realtime-to-userprocess as well as the
+user/userprocess level. I call this sum of all new building blocks
+'machinetalk', so the child has a name.
+
+As such, this is an enabling step, not a feature branch. While work
+has progressed considerable towards a remote HAL API, work for a
+remote interface to the interpreter, task, and task/motion interaction
+still remains to be done. However, this work will use the building
+blocks introduced in this merge, and will not be realistically
+possible without it.
+
+
+== Intended audience and expectations
+
+This document, and the features this merge brings,  is intended for developers which are familiar with C/C++
+and Python. There are few end-user visible enhancements which come with this merge.
+
+== Reference Architecture
+
+To understand the new concepts and API's introduced here, see
+https://github.com/mhaberler/asciidoc-sandbox/wiki/statusupdate-032014#overview-what-is-in-place-and-what-is-missing
+first .
+
+== New HAL Concepts and API's
+
+This merge adds several new concepts and API's. These are discussed in turn.
+
+The motorctrl example in the machinetalk/demos/motorctrl directory
+helps to explain some of the concepts explained here.
+
+=== HAL: remote components
+
+UI's like gladevcp or pyVCP are HAL components proper and
+create/change/monitor pins in the HAL shared memory space. To support such
+components in a remote scenario, HAL remote components have been
+introduced. This article lays out the concepts behind HAL remote
+components:
+https://github.com/mhaberler/asciidoc-sandbox/wiki/Remote-HAL-Components
+.
+
+In a nutshell, it is a HAL object which looks and feels like a
+normal component, but it has no thread function - so it does not do anything by
+itself unless it is serviced by a userland process which 'adopts' this
+pro-forma component. They differ from normal components insofar as the
+phase of defining name and pins is decoupled from the actual execution
+of the thread function which happens in the server process once that
+starts. One can define a remote component at the halcmd level, define
+its pins, and make it ready; then link other pins to it and commence
+thread operation.
+
+In the case of remote UI's, the UI process connects to the haltalk
+server and asks it to adopt, and 'bind' a matching remote
+component. Once this succeeds, haltalk and the remote UI exchange
+update messages to notify about pin changes in both directions.
+
+Support for remote components has been added at the HAL C API, HAL
+Python API, and halcmd levels, as well as the new server process  `haltalk`.
+
+Remote components can be used to bridge different HAL instances via
+pins. The code for this feature is currently incomplete.
+
+Remote components are not limited to UI applications - they can serve
+as a general remote API into HAL.
+
+=== HAL groups
+
+Some applications require the monitoring of sets of HAL values
+belonging together as a group. An example for this is progress
+display: The preview window will paint the tool at the current machine
+position. To do so, the UI needs a stream of updates for that current
+machine position.
+
+The concepts for HAL groups are described in the status tracking
+protocol document:
+https://github.com/mhaberler/asciidoc-sandbox/wiki/The-Status-Tracking-Protocol
+. It also gives a usage example for a HAL group:
+https://github.com/mhaberler/asciidoc-sandbox/wiki/The-Status-Tracking-Protocol#stp-updaters-and-hal-groups
+
+HAL group support in haltalk and halcmd is feature complete. There is
+currently no using code; the first one will likely be remote
+progress display support.
+
+=== HAL: named ringbuffers
+
+Besides interaction with HAL scalars, there is a requirement for
+queued command/response interaction between user processes and
+realtime environment. This interactions work on aggregate commands - for
+example, typical motion commands like 'move to position', 'arc to
+position' etc. Those commands consist of several scalars collapsed into a
+struct, and must be transmitted to and from the realtime environemnt
+in an atomic fashion - piecemal transmission via individual HAL
+scalars is not useful abstraction for this purpose.
+
+The legacy code base has a special-purpose, single use solution for
+transmitting commands from task to motion and vice versa. The lack of
+an API has led to the motion component becoming the kitching sink of
+everything required queued commands, making it next to unmaintaiable.
+
+The current machinekit code base already contais code for lock-free queues
+handling message streams, and character-based interaction between
+RT/RT and RT/userland.
+
+HAL named ringbuffers provide a generalized messaging API to/from RT.
+
+For the API, see hal/lib/hal_ring.h .
+Usage examples are in machinetalk/msgcomponents - see ringload.comp,
+ringread.comp and ringwrite.comp.
+
+There is a rudimentary Python API to HAL named ringbuffers, see the
+Pythone examples in this directory. This API needs to be moved to cython.
+
+To make end-to-end communication via zeromq and ringbuffers seamless,
+the multiframe ringbuffer code was added. This matches the zeroMQ
+messaging model - a multipart message may consist of several frames,
+each one with a freely usable flag word, typically used to tag the
+meaning of the frame contents.
+
+This multiframe code introduces the capability to route messages
+between userland and RT components, a key feature completely absent
+from the task/motion API which is only bilateral. This is the basis
+for the messagebus routing server, see below.
+
+=== HAL API: epsilon values
+
+Both the remote component and group support code in the HAL library
+support automatic change detection for a set of pin (remote comp) or
+signal (group) values. While this is easy with integral types
+(bool, signed, unsigned), for float values an epsilon value is needed to
+determine when a float is considered 'changed'.
+
+To generalize this, epsilon values have been introduced at the halcmd
+and HAL C API level. The idea is to provide a limited set of numbered epsilon
+values which can be set at the halcmd level (currently 5). A float pin in a remote
+component, or a float member in a HAL group is tagged with an epsilon
+index.
+
+See machinetalk/demos/motorctrl/motorctrl.hal for a usage example -
+the float pins in the `motorctrl` component are considered changed if
+their value changes by more than 0.001 from the last detected change.
+
+Setting different epsilon values can have a significant impact on
+update message rate, and hence performance. There is a tradeoff
+between accuracy of tracking, and load.
+
+
+== New Messaging Concepts and API's
+
+So far, NML was the only game in town. To get rid of NML, a
+replacement messaging stack was introduced, consisting of:
+
+- the zeroMQ messaging library which makes it very easy to implement
+  command/response and publish/subscribe patterns (see
+  http://zguide.zeromq.org/page:all). Machinetalk uses the czmq (C
+  API) bindings to zeroMQ, which has turned out the most productive
+  interface. Cryptographic support for authentication and encryption
+  (libsodium) is available at the library level but currently not used
+  in the code.
+
+- the Google protobuf serialisation library and tools, to describe,
+  encode and decode messages in an architecture independent way (this
+  supports C++ and Python bindings, see https://code.google.com/p/protobuf/)
+
+- the Nanop protobuf binding - a protobuf support library which is
+  compatible with realtime and kernel environments
+  (https://code.google.com/p/nanopb/) - this makes RT components
+  understand, and generate protobuf messages as needed without the
+  need for translation at the RT/userland boundary
+
+- 'zeroconf' discovery based on avahi (technically multicast DNS),
+  eases the plumbing of diverse processes to provide a common service,
+  and signifcantly reduces the configuration effort required
+
+- uuid's (unique user ID's) are used in several places to designate a
+  set of distributed process as belonging to a particular machinekit
+  'instance'
+
+These provide the core connection framework, and will be used to
+replace NML.
+
+To include options for Web-based interaction, the following features
+have been added in the form of an optional server process (webtalk):
+
+- a websockets/JSON based service fully compatible with the messaging
+  stack described above
+
+- optionally, a minimal web server to support loading of a few basic
+  html pages and Javascript libraries.
+
+== Message formats: the Protobuf infrastructure
+
+All messages used in userland and RT communications are defined in
+protobuf definitions. Those live in machinetalk/proto/proto/*.proto.
+
+The build support does for all .proto files:
+- create Python bindings - these go into lib/python/Message_pb2.py
+- a C++ library with all protobuf descriptors in the Google C++
+format: lib/liblinuxcnc-pb2++.so
+- a C library with all protobuf descriptors in Nanopb format:
+liblinuxcnc-npb.so.0
+- a realtime component exporting the Nanopb descriptors to RT
+components: machinetalk/msgcomponents/pbmsgs.c - this needs to be
+loaded if RT components are to generate/parse protobuf messages
+
+All protobuf definitions actually live in a separate repository,
+currently https://github.com/mhaberler/machinetalk-protobuf/ . This
+repo is merged in with 'git subtree'; the reason for this is -
+external projects like QtQuickVCP just need the protobuf message
+formats, but do not share code. The protobuf repository is also a
+convenient licensing boundary.
+
+== The libmtalk support library
+
+Several functions are used throughout the code and do not fit into the
+linuxcnchal library since they may be used on a host which does not
+run HAL. These functions have been collapsed into lib/libmtalk.so and
+the source lives in machinetalk/lib and machinetalk/include.
+
+== Functionality available to developers
+
+=== HAL C API
+
+The new capabilites of the HAL C API are described in the header
+files:
+
+- Remote components:  hal/lib/hal_rcomp.h
+- Groups:  hal/lib/hal_group.h
+- named rings: hal/lib/hal_ring.h
+
+To use the frame- or character oriented functions of ringbuffers,
+include rtapi/ringbuffer.h. The multiframe ring operations are in rtapi/multiframe.h.
+
+=== GladeVCP
+
+=== Webtalk
+
+
+
+=== Startup and shutdown: the common RT demon, rtapi_app
+
+rtapi common rt demon
+
+msgd 
+
+
+
+
+
+end-user visible functionality
+haltalk
+gladevcp
+webtalk
+(messagbus) --enable-dev
+
+status of included code
+
+missing parts
+
+configuration changes
+
