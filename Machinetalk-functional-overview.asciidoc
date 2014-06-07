@@ -61,7 +61,7 @@ https://github.com/mhaberler/asciidoc-sandbox/wiki/statusupdate-032014#overview-
 This merge adds several new concepts and API's. These are discussed in turn.
 
 The motorctrl example in the machinetalk/demos/motorctrl directory
-helps to explain some of the concepts explained here.
+helps to explain some of the concepts discussed here.
 
 === HAL: remote components
 
