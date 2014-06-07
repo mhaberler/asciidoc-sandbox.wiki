@@ -377,6 +377,7 @@ INTERFACES = eth wlan usb
 
 - The examples are in bad shape. I plan to improve those once the initial pull request is out.
 - the HAL bindings are incomplete and need work.
+- some of the commit messages need way more detail.
 - Manpages for the HAL C API's are lacking.
 - The work-in-progress code towards replacing NML is not included here yet, this will be a second step.
 
