@@ -247,7 +247,7 @@ include `rtapi/ringbuffer.h`. The multiframe ring operations are in `rtapi/multi
 
 - webtalk, the JSON/websockets bridge into zeroMQ/protobuf services. There is currently no good example beyond sending log messages to a Web browser, as my Javascript fu is extremely low.
 
-- GladeVCP has been extended for remote operations (HAL only; the linuxcnc module and Stat/Action widets are not supported yet). Again, this can be explored with the motorctrl demo.
+- GladeVCP has been extended for remote operations (HAL only; the linuxcnc module and Stat/Action widets are not supported yet). Again, this can be explored with the motorctrl demo. Local operation is as before.
 
 - https://github.com/mhaberler/messagebus/wiki/Message-Bus-Overview[messagebus] is in proof-of-concept stage and not production-ready. It lives at machinetalk/messagebus. 
 
@@ -269,7 +269,7 @@ Since rtapi_app, the RT demon, is available for all flavors, the creation of thr
 
 halcmd has considerable extensions for supporting the new HAL C API functions, like remote components, groups, and ringbuffers.
 
-Example for the abovementioned thread create and delete primitive in halcmd:
+Example for the abovementioned thread create and delete primitive in halcmd (see also machinetalk/demos/motorctrl/motorctrl.hal):
 
 ```
 # syntax: newthread <name> <periodns> [fp|nofp] [cpu=<int>]
@@ -281,9 +281,175 @@ newthread servo-thread 1000000 fp
 delthread servo-thread
 ```
 
+== status of the code base
 
-status of included code
+This branch builds and runs all regression tests, except two for xenomai-kernel which are of known cause and harmless.
 
-missing parts
+It should NOT break any existing application. If it does, please file a bug.
 
-configuration changes
+
+== shakeout phase
+
+I plan to handle the preview and merge phase like so:
+
+- I will post an initial pull request against the machinekit repository, to exercise buildbot builds, but to be merged only after shakeout.
+- as improvements are made, I will rebase this branch as needed, resulting in a revised pull request.
+- once we are confident the result will not sink the ship, we can go ahead with a merge.
+
+
+
+== Configuration changes
+
+There is now a global INI file, /etc/linuxcnc/machinekit.ini which carries several important parameters which apply to all programs using machinetalk. 
+
+This file comes with reasonable defaults, but local operations only enabled. Eventually the unique UUID will be set by a package postinstall script.
+
+It is reproduced in full here since it's key:
+
+```
+# this file specifies options which apply globally to several programs, and all services
+
+# having these options in one place avoids repeated ini file changes.
+# it sits at a well-known place ($EMC2_HOME//etc/linuxcnc/machinekit.ini), thus
+# is accessible to all programs.
+
+[MACHINEKIT]
+
+# -------------- Unique UUID of a Machinekit instance  -----------------
+# All network-accessible services of a running Machinekit instance are
+# identified by a unique id; see 'man uuidgen'
+# Clients browsing zeroconf for services belonging to a particular instance
+# use this MKUUID value as a unique key.
+#
+# All MKUUID's must be different, so if there are several Machinekit instances
+# running on a LAN, there might be collisions
+# hence,  change this UUID by using the output of 'uuidgen':
+MKUUID=a42c8c6b-4025-4f83-ba28-dad21114744a
+
+# -------------- enabling remote operation -----------------
+
+# enable remote service access - defaults to local; set to 1 for enabling remote operation
+# regardless of INTERFACES section below
+# REMOTE=1 means: zeroMQ sockets will use TCP on the preferred interface as per INTERFACES
+# REMOTE=0 means: zeroMQ will use IPC sockets in RUNDIR/<rtapi_instance>.<service>.<uuid>
+#
+# REMOTE=0 also means that zeroconf announcements are be disabled
+REMOTE=0
+
+# -------------- network setup -----------------
+
+# by default, services are bound to Unix IPC sockets, meaning the service cannot
+# be reached from outside.
+
+# if services should be remotely accessible, a primary interface can be chosen
+# by giving a list of preferred interfaces or interface prefices:
+# the first IPv4 address of the first matching interface is used to bind(2):
+
+# bind to the first Ethernet interface
+# prefer to bind to ethX; then wlanX if eth* is not present; then usbX:
+
+INTERFACES = eth wlan usb
+
+# localhost only - for testing TCP, but within a single machine
+#INTERFACES = lo
+```
+
+== What is missing
+
+- The examples are in bad shape. I plan to improve those once the initial pull request is out.
+- the HAL bindings are incomplete and need work.
+- Manpages for the HAL C API's are lacking.
+- The work-in-progress code towards replacing NML is not included here yet, this will be a second step.
+
+== Building this branch
+
+Platforms: Ubuntu 10.04 is hopeless - do not waste time with it.
+
+These instructions are targeted for Debian wheezy, the recommended build platform.
+
+First, install prerequisite packages:
+
+```
+ sudo apt-get update 
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces avahi-discover
+```
+
+Several packages are not available in sufficiently current form in the wheezy package stream, and must be compiled from source until we have those in the deb.machinekit.net debian repo. Once these become available, the below steps should not be needed anymore, the above package list just becomes a bit longer.
+
+Building packages from source - everything built gets installed into /usr/local/ (so they are easy to remove once the debian packages become available):
+
+ mkdir src
+ cd src
+
+get libsodium - authentication & encryption prerequisite for zeromq:
+
+ git clone https://github.com/jedisct1/libsodium.git
+ cd libsodium
+ git checkout -b 0.5.0 0.5.0  # master can be flaky
+ sh autogen.sh
+ ./configure --prefix=/usr/local
+ make
+ make check  # optional - takes 10+ minutes
+ sudo make install
+ sudo ldconfig
+ cd ..
+
+get libzmq 4.0.4 stable - you can do this only after installing libsodium:
+
+ git clone https://github.com/zeromq/zeromq4-x.git
+ cd zeromq4-x/
+ git checkout -b v4.0.4 v4.0.4
+ sh autogen.sh 
+ ./configure --prefix=/usr/local --with-pgm --with-libsodium
+ make
+ make check # ca 40sec
+ sudo make install
+ sudo ldconfig
+ cd ..
+
+get pyzmq Python zeromq bindings (do this AFTER installing libzmq!); while at it, get some other needed support packages:
+
+ sudo easy_install pyzmq websocket-client
+
+get czmq v2.2.0 -  czmq has libzmq as a dependency, and hence implicitly libsodium too
+ 
+ git clone git://github.com/zeromq/czmq.git
+ cd czmq
+ git checkout -b v2.2.0 v2.2.0
+ ./autogen.sh
+ ./configure --prefix=/usr/local && make check
+ sudo make install
+ sudo ldconfig
+ cd ..
+
+get libwebsockets:
+
+ git clone https://github.com/warmcat/libwebsockets.git
+ cd libwebsockets/
+ mkdir build
+ cd build/
+ cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr/local
+ make
+ sudo make install
+ cd ../..
+
+Jansson JSON C Library, minimum version 2.4:
+
+ git clone https://github.com/akheron/jansson.git
+ cd jansson/
+ git checkout -b 2.5 origin/2.5
+ autoreconf -i
+ ./configure --prefix=/usr/local
+ make
+ make check
+ sudo make install
+
+cython: Only needed if you want to work on the src/hal/cython/machinekit bindings.
+
+If so, the version in wheezy is too old (0.15.1). Installing cython from wheezy-backports works fine, to do so:
+
+- add `deb http://ftp.at.debian.org/debian wheezy-backports main` to /etc/apt/sources.list
+- apt-get update
+- apt-get install -t wheezy-backports cython
+
+This should get you cython 0.19 .
