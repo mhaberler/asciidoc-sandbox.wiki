@@ -387,11 +387,16 @@ Platforms: Ubuntu 10.04 is hopeless - do not waste time with it.
 
 These instructions are targeted for Debian wheezy, the recommended build platform.
 
-First, install prerequisite packages:
+First, install build prerequisite packages:
 
 ```
  sudo apt-get update 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl subversion python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces avahi-discover
+ sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces 
+```
+Recommended for viewing zeroconf service announcements (not needed for build):
+
+```
+ sudo apt-get install avahi-discover
 ```
 
 Several packages are not available in sufficiently current form in the wheezy package stream, and must be compiled from source until we have those in the deb.machinekit.net debian repo. Once these become available, the below steps should not be needed anymore, the above package list just becomes a bit longer.
