@@ -257,7 +257,7 @@ Some work which should have gone under the 'new RTOS' label comes in only now, b
 
 The rtapi_app application is now used throughout all thread flavors. This has the advantage of simplifying halcmd, and eventually remote interaction with RTAPI. In the case of userland threads, rtapi_app acts pretty much as before; with kernel thread flavors, rtapi_app takes on the task of module loading and unloading.
 
-rtapi_app exports a zeroMQ/protobuf interface over IPC sockets (local only for now), which is used by halcmd to load and unload RT modules.
+rtapi_app exports a zeroMQ/protobuf interface over IPC sockets (local only for now), which is used by halcmd to load and unload RT modules. This replaces the arcane character-based method used before.
 
 === Direct RT thread creation
 
@@ -267,21 +267,19 @@ Since rtapi_app, the RT demon, is available for all flavors, the creation of thr
 
 halcmd has considerable extensions for supporting the new HAL C API functions, like remote components, groups, and ringbuffers.
 
-Example for the thread creation command:
+Example for the thread create and delete in halcmd:
 
-halcmd: newthread foo 
+```
+# syntax: newthread <name> <periodns> [fp|nofp] [cpu=<int>]
+# default is nofp
+newthread servo-thread 1000000 fp
 
- Startup and shutdown: the common RT demon, rtapi_app
+....
 
-rtapi common rt demon
+delthread servo-thread
+```
 
 
-
-
-end-user visible functionality
-haltalk
-gladevcp
-webtalk
 (messagbus) --enable-dev
 
 status of included code
