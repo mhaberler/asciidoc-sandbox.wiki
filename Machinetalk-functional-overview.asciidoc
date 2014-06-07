@@ -12,7 +12,7 @@ the realtime environment.
 
 The current communications middleware, NML, is not used outside
 LinuxCNC and is - in my opinion - hopeless as a basis for future remote operations. For
-a discussion of the drawbacks, see 
+a discussion of the drawbacks, see https://www.mail-archive.com/emc-developers@lists.sourceforge.net/msg11466.html[THIS]
 https://www.mail-archive.com/emc-developers@lists.sourceforge.net/msg11466.html[this thread] .
 
 This merge brings in the key building blocks for future remote
