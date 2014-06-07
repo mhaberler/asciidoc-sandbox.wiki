@@ -125,8 +125,8 @@ scalars is not useful abstraction for this purpose.
 
 The legacy code base has a special-purpose, single use solution for
 transmitting commands from task to motion and vice versa. The lack of
-an API has led to the motion component becoming the kitching sink of
-everything required queued commands, making it next to unmaintaiable.
+an API has led to the motion component becoming the kitchrn sink of
+everything required queued commands, making it next to unmaintainable.
 
 The current machinekit code base already contais code for lock-free queues
 handling message streams, and character-based interaction between
@@ -150,7 +150,7 @@ meaning of the frame contents.
 This multiframe code introduces the capability to route messages
 between userland and RT components, a key feature completely absent
 from the task/motion API which is only bilateral. This is the basis
-for the messagebus routing server, see below.
+for the https://github.com/mhaberler/messagebus/wiki/Message-Bus-Overview[messagebus routing server].
 
 === HAL API: epsilon values
 
