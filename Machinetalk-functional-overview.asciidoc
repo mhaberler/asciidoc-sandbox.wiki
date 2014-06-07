@@ -18,8 +18,7 @@ Michael Haberler, 06/2014
 - https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#status-of-the-code-base[Status of the code base]
 - https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#configuration-changes[Configuration changes]
 - https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#building-this-branch[Building this branch]
-
-Running the motorctrl demo, and QtQuickVCP
+- https://github.com/mhaberler/asciidoc-sandbox/wiki/Machinetalk-functional-overview#running-the-motorctrl-demo-and-qtquickvcp[Running the motorctrl demo, and QtQuickVCP]
 
 == Background
 
