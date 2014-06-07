@@ -175,7 +175,7 @@ replacement messaging stack was introduced, consisting of:
   understand, and generate protobuf messages as needed without the
   need for translation at the RT/userland boundary (note that C++ is incompatible with the RT environment)
 
-- 'zeroconf' discovery based on http://en.wikipedia.org/wiki/Avahi_(software)[avahi] (technically multicast DNS),
+- http://en.wikipedia.org/wiki/Zero-configuration_networking[zeroconf] - based discovery based on http://en.wikipedia.org/wiki/Avahi_(software)[avahi] (technically multicast DNS),
   eases the plumbing of diverse processes to provide a common service,
   and signifcantly reduces the configuration effort required
 
@@ -203,7 +203,7 @@ protobuf definitions. Those live in machinetalk/proto/proto/*.proto.
 The build support does for all .proto files:
 
 - create Python bindings - these go into  `lib/python/Message_pb2.py`
-- a C++ library with all protobuf descriptors in the Google C++
+- a `C++` library with all protobuf descriptors in the Google `C++`
 format: `lib/liblinuxcnc-pb2++.so.0`
 - a C library with all protobuf descriptors in Nanopb format:
 `liblinuxcnc-npb.so.0`
@@ -239,18 +239,41 @@ files:
 To use the frame- or character oriented functions of ringbuffers,
 include `rtapi/ringbuffer.h`. The multiframe ring operations are in `rtapi/multiframe.h`.
 
-=== GladeVCP
+== zeroMQ-based services:
 
-=== Webtalk
+- rtapi_msgd, the logger, now distributes log messages in protobuf format, using a publish socket. This gets rid of the 'missing log message' defect in LinuxCNC, as log messages are published to all subscribers, not just the first consumer.
 
+- haltalk serves HAL remote components, and HAL groups. See the code at machinetalk/haltalk, and the motorctrl demo application. This is the counterpart for any remote HAL interaction, including Alex's https://github.com/strahlex/QtQuickVcp[QtQuickVCP].
 
+- webtalk, the JSON/websockets bridge into zeroMQ/protobuf services. There is currently no good example beyond sending log messages to a Web browser, as my Javascript fu is extremely low.
 
-=== Startup and shutdown: the common RT demon, rtapi_app
+- GladeVCP has been extended for remote operations (HAL only; the linuxcnc module and Stat/Action widets are not supported yet). Again, this can be explored with the motorctrl demo.
+
+== Other changes
+
+Some work which should have gone under the 'new RTOS' label comes in only now, because only now the infrastructure to do so is available:
+
+=== RT Demon
+
+The rtapi_app application is now used throughout all thread flavors. This has the advantage of simplifying halcmd, and eventually remote interaction with RTAPI. In the case of userland threads, rtapi_app acts pretty much as before; with kernel thread flavors, rtapi_app takes on the task of module loading and unloading.
+
+rtapi_app exports a zeroMQ/protobuf interface over IPC sockets (local only for now), which is used by halcmd to load and unload RT modules.
+
+=== Direct RT thread creation
+
+Since rtapi_app, the RT demon, is available for all flavors, the creation of threads has now become a rtapi_app primitive which is used by halcmd. This will eventually deprecate the threads RT module since it is not needed any  more.
+
+=== halcmd
+
+halcmd has considerable extensions for supporting the new HAL C API functions, like remote components, groups, and ringbuffers.
+
+Example for the thread creation command:
+
+halcmd: newthread foo 
+
+ Startup and shutdown: the common RT demon, rtapi_app
 
 rtapi common rt demon
-
-msgd 
-
 
 
 
