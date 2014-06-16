@@ -403,6 +403,8 @@ Second, install build prerequisite packages:
  sudo apt-get update 
  sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces 
 
+ sudo apt-get install libmodbus-dev libsodium-dev libzmq4-dev libczmq-dev  libjansson-dev  libwebsockets-dev python-zmq liburiparser-dev libudev-dev uuid-dev uuid-runtime libprotobuf-dev protobuf-compiler  python-protobuf  libprotoc-dev python-avahi python-netifaces
+
  apt-get install -t wheezy-backports cython
 
 ```
