@@ -474,9 +474,11 @@ cython: Only needed if you want to work on the src/hal/cython/machinekit binding
 
 If so, the version in wheezy is too old (0.15.1). Installing cython from wheezy-backports works fine, to do so:
 
-- add `deb http://ftp.at.debian.org/debian wheezy-backports main` to /etc/apt/sources.list
-- apt-get update
-- apt-get install -t wheezy-backports cython
+```
+ sudo sh -c "echo 'deb http://ftp.us.debian.org/debian wheezy-backports main' >> /etc/apt/sources.list"
+ apt-get update
+ apt-get install -t wheezy-backports cython
+```
 
 This should get you cython 0.19 .
 
