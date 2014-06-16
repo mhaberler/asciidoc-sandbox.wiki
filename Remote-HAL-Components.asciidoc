@@ -247,8 +247,8 @@ HAL pin value will cause the next update to reflect the new value.
 ...
 # 1. declare a remote component
 newcomp gladevcp
-newpin  gladevcp gladevcp.hal_button1 bit in eps=0.01 flags=4
-newpin  gladevcp gladevcp.hal_label1  float out
+newpin  gladevcp gladevcp.hal_led1 bit out
+newpin  gladevcp gladevcp.hal_button1  bit in
 ready   gladevcp
 
 # 2. at this stage, the component and its pins exist
@@ -260,7 +260,7 @@ net range  gladevcp.hal_label1
 # 3. the rcomp is still lacking a remote actor.
 # start the halserver process, which will acquire any dormant
 # remote components at this stage (in this case 'gladevcp')
-loadusr -W halserver
+loadusr  haltalk
 
 # at this stage the gladevcp component will have the acquisition state 'aquired by
 # the halserver process'. The UI is assumed to eventually start up and
