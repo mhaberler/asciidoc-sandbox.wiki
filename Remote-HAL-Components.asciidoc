@@ -247,8 +247,8 @@ HAL pin value will cause the next update to reflect the new value.
 ...
 # 1. declare a remote component
 newcomp gladevcp
-newpin  gladevcp gladevcp.hal_led1 bit out
-newpin  gladevcp gladevcp.hal_button1  bit in
+newpin  gladevcp gladevcp.hal_led1 bit in
+newpin  gladevcp gladevcp.hal_button1  bit out
 ready   gladevcp
 
 # 2. at this stage, the component and its pins exist
