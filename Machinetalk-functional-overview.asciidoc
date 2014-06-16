@@ -424,7 +424,7 @@ Now verify all package prerequisites are in place - cd to the 'machinetalk' topl
 ```
   debian/configure -x -p -r 
   dpkg-checkbuilddeps
-````
+```
 
 If there's no output from this command, you're all set to build as usual:
 
@@ -435,6 +435,8 @@ If there's no output from this command, you're all set to build as usual:
   ./configure
   # on beaglebone:
   ../configure --with-platform=bb --with-posix --with-xenomai --with-rt-preempt
+  # on raspberry:
+  ../configure --with-platform=rpi --with-posix --with-xenomai --with-rt-preempt
   make
   sudo make setuid
 ```
