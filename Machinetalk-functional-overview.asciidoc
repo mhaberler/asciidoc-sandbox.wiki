@@ -401,7 +401,7 @@ Second, install build prerequisite packages:
 
 ```
  sudo apt-get update 
- sudo apt-get install automake1.11 libtool liburiparser-dev cmake libssl-dev  openssl python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces 
+ sudo apt-get install automake1.11 libtool liburiparser-dev libssl-dev  openssl python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces 
 
  sudo apt-get install libmodbus-dev libsodium-dev libzmq4-dev libczmq-dev  libjansson-dev  libwebsockets-dev python-zmq liburiparser-dev libudev-dev uuid-dev uuid-runtime libprotobuf-dev protobuf-compiler  python-protobuf  libprotoc-dev python-avahi python-netifaces
 
@@ -417,6 +417,26 @@ Recommended for viewing zeroconf service announcements (not needed for build):
 For playing with machinetalk/webtalk, this helps to run the Python websockets test script; not needed otherwise:
 ```
  sudo easy_install websocket-client
+```
+
+Now verify all package prerequisites are in place - cd to the 'machinetalk' toplevel directory (not the 'src' subdirectory!) and do:
+
+```
+  debian/configure -x -p -r 
+  dpkg-checkbuilddeps
+````
+
+If there's no output from this command, you're all set to build as usual:
+
+```
+  cd src
+  sh autogen.sh
+  # on amd64/i386:
+  ./configure
+  # on beaglebone:
+  ../configure --with-platform=bb --with-posix --with-xenomai --with-rt-preempt
+  make
+  sudo make setuid
 ```
 
 == Running the motorctrl demo, and QtQuickVCP
