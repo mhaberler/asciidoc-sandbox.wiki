@@ -432,9 +432,9 @@ If there's no output from this command, you're all set to build as usual:
   # on amd64/i386:
   ./configure
   # on beaglebone:
-  ../configure --with-platform=bb --with-posix --with-xenomai --with-rt-preempt
+  ./configure --with-platform=bb --with-posix --with-xenomai --with-rt-preempt
   # on raspberry:
-  ../configure --with-platform=rpi --with-posix --with-xenomai --with-rt-preempt
+  ./configure --with-platform=rpi --with-posix --with-xenomai --with-rt-preempt
   make
   sudo make setuid
 ```
