@@ -414,10 +414,10 @@ Recommended for viewing zeroconf service announcements (not needed for build):
 
 For playing with machinetalk/webtalk, this helps to run the Python websockets test script; not needed otherwise:
 ```
- sudo easy_install websocket-client
+ sudo pip install websocket-client
 ```
 
-Now verify all package prerequisites are in place - cd to the 'machinetalk' toplevel directory (not the 'src' subdirectory!) and do:
+Now verify all package prerequisites are in place - cd to the 'machinekit' toplevel directory (not the 'src' subdirectory!) and do:
 
 ```
   debian/configure -x -p -r 
