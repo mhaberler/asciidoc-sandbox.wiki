@@ -19,6 +19,7 @@ To make an effective error report for machinekit, please follow these steps:
 .. describe the platform: paste the output of 'uname -a'
 .. the linuxcnc output from the terminal window
 .. the log file /var/log/linuxcnc.log (you might want to edit it to contain only the log of the last run, which always starts with a line like '... msgd:0: startup instance=inst0 ....'
+.. the output of 'dmesg'
 .. if the error is visible in a screenshot or photo only, use http://imagebin.org/ to share it.
 .. any other files pertaining to the problem, for instance NGC input files.
 . post links to all of the above to the mailing list.
