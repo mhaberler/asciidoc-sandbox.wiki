@@ -402,6 +402,7 @@ Second, install build prerequisite packages:
 ```
  sudo apt-get update 
  sudo apt-get install automake1.11 libtool liburiparser-dev libssl-dev  openssl python-setuptools  libusb-1.0-0-dev libudev-dev  uuid-dev uuid-runtime libavahi-client-dev libavahi-compat-libdnssd-dev  avahi-daemon libprotobuf-dev protobuf-compiler python-protobuf libprotoc-dev uuid-runtime python-avahi python-netifaces libxenomai-dev
+ sudo apt-get install git build-essential libglib2.0-dev libgtk2.0-dev tcl8.5-dev tk8.5-dev bwidget libreadline6-dev python-tk libboost-python-dev mesa-common-dev libglu1-mesa-dev libxmu-headers libxaw7-dev
  sudo apt-get install libmodbus-dev libsodium-dev libzmq4-dev libczmq-dev  libjansson-dev  libwebsockets-dev python-zmq liburiparser-dev
  sudo apt-get install -t wheezy-backports cython
 
