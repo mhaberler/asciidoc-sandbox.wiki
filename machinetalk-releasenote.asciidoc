@@ -1,0 +1,243 @@
+= Notes on the machinetalk merge
+
+Michael Haberler, 08/2014
+
+== Intended audience and expectations
+
+This document, and the features this merge brings,  is intended for developers which are
+familiar with C/C++/Python and optionall Javascript for web clients.
+
+== Impact
+
+This merge should not break existing configurations.
+There are very few immediately end-user visible enhancements.
+
+This merge brings in the key building blocks for remote
+operations on the realtime-to-userprocess as well as the
+user/userprocess level. I call this sum of all new building blocks
+'machinetalk', so the child has a name.
+
+As such, this is an enabling step, not a feature branch. While work
+has progressed considerable towards a remote HAL API, work for a
+remote interface to the interpreter, task, and task/motion interaction
+still is being worked on. However, this work will use the building
+blocks introduced in this merge, and will not be realistically
+possible without it.
+
+== Backwards-incompatible changes: a new must-have config file
+
+A running machinekit instance must be uniquely identifed so one knows whom one's talking to. For this purpose, each instance is identified by a UUID (see http://en.wikipedia.org/wiki/Universally_unique_identifier). This variable - MKUUID - enables clients find their respective servers; even halcmd uses it, so it is key this is set up and visible.
+
+A second key config decision is whether remote operations are enabled. Since there is currently no authentication/encryption on zeroMQ TCP sockets, currently it is only safe to run in a protected network with TCP enabled.
+
+These config items need to go somewhere. Instead of littering every INI file with those items, they are now set in a global ini file, which using code can access through getenv("MACHINEKIT_INI"); the default pathname added to the enviroment is /etc/linuxcnc/machinekit.ini .
+
+To enable remote operations, edit this file, and set REMOTE=1 .
+
+If you use several machinekit installations in a network, replace MKUUID by the output of 'mkuuid'.
+
+== Overview by concept
+
+The next workitem is a Machinekit API reference manual. It does not yet exist.
+
+For now, here's a walkthrough by concept, with pointers to examples.
+
+=== RTAPI structural changes
+
+==== Unified RTAPI command interface
+
+So far kernel and userland threads were handled very differently, in particular module insertion/unloading and thread creation. This has been unified into an "RT demon" - meaning rtapi_app is used for all flavors. In the case of kernel threads, rtapi_app will run the module insertion/unloading through modulehelper as needed.
+
+This enables a uniform API to RT operations, which is now handled through a zeroMQ IPC socket and a protobuf-based RPC interface; halcmd now just uses this API. See src/hal/utils/halcmd_rtapiapp.* . The corresponding message definition is in src/machinetalk/proto/proto/rtapicommand.proto.
+
+==== Thread API
+
+Since rtapi_app handles all RT related jobs, it can also now directly support thread creation and deletion; so far this has been the job of the somewhat clunky 'threads' component. See the halcmd 'newthread' and 'delthread' commands.
+
+==== rtapi_msgd log publisher
+
+rtapi_msgd (the msgd:0 process) has the primary job of exporting and initialising the global shared memory segment, which contains the log ringbuffer. So far this was only logged to syslog.
+
+Now, msgd also publishes log messages on a PUB zeromq socket, and annnounces the socket URI through the 'log' service key with zeroconf. This enables log reception by remote clients. Eventually I'll add a log submission socket too so remote clients can integrate their logs here too.
+
+=== RTAPI API extensions
+
+==== Multiframe Ringbuffers
+
+The master codebase already has code for character- and record-oriented ringbuffers (the latter is used for logging, for example).
+
+This merge adds a new variation, the multiframe ringbuffer - a message sent may consist of several individual frames which are length/buffer notation, and bracketed as a single multipart message, The reason for this addition is - this is the native message format of zeroMQ. Retaining the end-to-end principle suggests transport should be possible without mutilating content structure. This significantly eases interworking of zeromq and realtime components as they share the same datastructure.
+
+Thanks to Pavel Shramov for this code!
+
+==== Shared memory malloc/free support: the rtapi_heap API
+
+So far memory allocation in HAL is trivial - there's no way to free allocated memory.
+
+As the future config architecture suggest config items be held RT-visible, and config items will see more volatility than HAL items, I added malloc/free support. The code is straight from Kernighan & Ritchie The C Programming Language, Edition 2, pages 185-189, so old and proven, and simple enough to adapt for shared memory operation.
+
+The basic idea is: objects are held in a heap which lives in shared memory segment. Objects references can be passed as offsets relative to the start of the heap,
+
+See src/rtapi/rtapi_heap.* for the API. It isnt used yet, but the global segment already has a heap defined, for now 256kB. See src/rtapi/rtapi_global.h and src/rtapi/rtapi_msgd.cc .
+
+
+=== Core HAL library
+
+The HAL library already was a tad unwieldy at 3600 LOC, so extensions wenti into several new files. Consequently I moved all HAL library related files to their own subdirectory src/hal/lib instead of littering src/hal even more.
+
+==== HAL API extensions
+
+The core API has not changed. However, due to a component having now more intelligence (it can be RT, userland or remote, and in the latter case have several different states: orphan/adopted and unbound/bound) the hal_init_mode() APi has been introduced to cover this case.
+
+With all of Remote component, Groups and Members, and named Rings the principle is the same: HAL is used to store descriptors for named objects, but those descriptors are interpreted by using code, primarily in haltalk and halcmd, and the new Python HAL bindings. There is next to no code directly interacting with these objects in the HAL library per se.
+
+===== Remote Components
+
+These are added through hal_rcomp.c. The API calls are documented in hal_rcomp.h.
+
+===== Groups and Members
+
+These are added through hal_group.c. The API calls are documented in hal_group.h.
+
+===== Rings
+
+RTAPI supports ringbuffers. However those are unnamed shared memory structures.
+
+hal_ring.c adds a layer of named HAL ringbuffers, which can also be inspeced in halcmd and the new Python bindings.
+
+Examples for using named HAL ringbuffers can be found in machinetalk/msgcomponents, including support for
+reading/ writing protobuf messages through same.
+
+===== Iterators
+
+Traditionally iterating over HAL object collections was a very low-level and somewhat intricate affair. I have added some basic iterator functions in src/hal/lib/hal_iter.c, the API is expored in hal_iter.h.
+
+===== protobuf encodings for key HAL objects
+
+Encoding HAL objects for transmission is a basic function needed in many places, incldung client's introspection into the current HAL setup. That code is collected in src/hal/lib/halpb.cc ; the corresponding include file is in machinetalk/include/halpb.hh since it requires the C++ protobuf includes to use.
+
+==== Cython-based HAL bindings
+
+The new HAL facilities need Python bindings. Instead of using the existing Python hal module - which uses an outdated API - I've started using Cython to provide Python bindings to pretty much all of HAL (only params are currently missing). Cython is a superb tool - very easy to create stable bindings with it, which used to be a bit of a black art.
+
+While I was at it, I added bindings for some of RTAPI (which never had Python bindings), including much of the halcmd functionality and RTAPI low level module and shared memory interfaces.
+
+The bindings live in src/hal/cython/machinetalk.
+
+There is no documentation yet, but there are working usage examples in the regression tests, see the nosetests directory and the Python code therein.
+
+=== Protobuf infrastructure
+
+The protobuf message definitions play a key role in machinetalk; all using code refers to them.
+
+The basic process is this:
+
+- a message is described in a .proto file.
+- the proto files are translated automatically into bindings for various languages.
+- using code includes these includes/libraries/Python modules.
+- for C and C++, support libraries are build which contain 'protobuf descriptors' - essentially runtime versions of the proto files.
+- for Python and Javscript, equivalent Python modules and JSON definitions are built.
+
+The Submakefile doing all this lives in src/machinetalk/Submakefile.
+
+The autogenerated C and C++ files go into src/machinetalk/generated (build time).
+The Python modules go to lib/python/<protofile basename>_pb2.py .
+
+==== The machinetalk-protobuf subtree: machinetalk/proto
+
+The protobuf definitions are NOT part of the repo for licensing reasons - they consititue a license boundary and therefore live in https://github.com/machinekit/machinetalk-protobuf. So compatible applications can be built with any licensing scheme, regardless of the license of the machinekit code. QtQuickVCP is built in such a way, and downstream web clients might use this as well since much of the code in web land is using Apache licensing.
+
+This repo is brought in with the 'git subtree' command. Since any changes to proto definitions go to the machinetalk-protobuf repo, occasionally the changes must be merged into machinekit.
+
+==== C++ bindings (userland only)
+
+Those are compiled into the lib/liblinuxcnc-pb2++.so library; for instance haltalk and webtalk use it.
+
+==== C nanopb bindings (RT & userland)
+
+The nanopb C bindings are compiled into lib/liblinuxcnc-npb.so (userland).
+
+For RT, the descriptor "library" is not permanently linked into the HAL library, but rather as an RT module "pbmsgs".
+So to use nanopb protobuf in RT components, do a 'loadrt pbmsgs' first. This component lives in machinetalk/msgcomponents.
+The advantage of this scheme is - through the loadrt arbitrary bindings can be used for other purposes - a HAL user isnt "married" to the machinetalk protobuf bindings.
+
+==== Python bindings
+
+Currently the stock results of the google protobuf converter is used. While not terribly fast it's stable; there's a pending 2.6 protobuf release around fall which should replace these Python based bindings with faster C extensions.
+
+Since google uses some 50000 or so proto definitions internally, it can be assumed to remain a stable API though.
+
+==== examples & cheatsheet code: machinetalk/support
+
+This directory has some examples for coding and decoding protobuf messages in C++ and Python, see encdec.cc and encdec.py .
+
+=== the haltalk component (src/machinetalk/haltalk)
+
+Haltalk is the core server connecting HAL objects to remote clients through the zeromq/protobuf. It is stable.
+
+Right now it supports remote components and groups. Eventually it will be able to bridge HAL instances.
+
+It is very likely remote config access will go through haltalk too since the job is so similar to rcomps/groups.
+
+=== gladevcp and lib/python/hal_glib.py
+
+Gladevcp and the HAL widgets support library, hal_glib.py, have been made "machinetalk-aware". To see it in action remotely, play with the machinetalk/tutorials/motorctr demo (rundemo script therein).
+
+Hal_glib.py is a good example to learn how machinetalk applications will work - it does find its peer through zeroconf, and talks to haltalk through the Python bindings mentioned above. It relies on the pyzmq component, which is a Python binding to zeromq. See also the tutorial examples in machinetalk/tutorials/zeromq for pyzmq basic use.
+
+=== the webtalk server (src/machinetalk/webtalk)
+
+Web applications talk websockets, but not zeromq. webtalk is a bridge from websockets applications into zeromq.
+
+You can see it in action with the motorctrl demo too - start that, then connect to http://127.0.0.1:4711/index.html . This is the demo I made the youtube video with.
+
+The demo works with automatic JSON/protobuf conversion in webtalk.
+
+However, recently I discovered an excellent protobuf implementation for Javascript (https://github.com/dcodeIO/ProtoBuf.js) which will take out this - somewhat problematic - conversion step and will make web clients talk native protobuf end-to-end; webtalk will only convert websockets to zeromq framing but stay out of content conversion.
+
+The bindings generation for ProtoBuf.js is already integrated (--enable-proto-js argument to configure) but there is no using code yet; I am working on examples.
+
+=== Service Discovery: zeroconf
+
+All endpoints in the machinetalk architecture are identified by zeromq URI's (example tcp://1.2.3.4:4711). It is next to impossible to pre-configure those manually, which is why zeroconf is used to distribute such volatile URI's. zeroconf on linux is usually relaized by the avahi demon, which is why avahi is a prerequisite.
+
+zeroconf might be unfamiliar to many, so before programming zeroconf it might make sense to familiarize oneself with zeroconf.
+
+I recommend the avahi-utils and avahi-discover packages; run avahi-discover (a UI showing what is being announced) and in a separate window play with avahi-register and see what changes in avahi-discover.
+
+Everything machinekit can be found under the _machinekit._tcp category in avahi-browse/avahi-discover. The only exception is webtalk, which announces _http._tcp or _https._tcp as needed so zeroconf-aware browsers find it automatically.
+
+==== How zeroconf, service names, URI's and the UUID play together
+
+First, several service keys are used to denote certain service functions: "log", "halrcomp", "halrcmd", "halgroup" and more to come - these stand for zeromq endpoints an client can talk to. Such endpoints are identified by URI's like the above example.
+
+A client knows it needs certain services, for instance "halgroup". Now there may be any number of machinekit instances announcing "halgroup" (besides others). To identify the "right one", the client matches announcements on the uuid TXT key. See avahi-discover for examples when running motorctrl.
+
+A server (eg haltalk or msgd) announces the service key and its URI (the service=halgroup and dsn=<uri> values), plus the instance UUID as uuid=<uuid> (the value from MKUUID, see above) in a TXT record.
+
+This enables the client to filter out all URI's for a particular machinekit instance (by uuid matching), and retrieve the URI's to connect to. This means the port and IP address of services are irrelevant to share between client and server, by means of the zeroconf discovery layer, and makes configuration MUCH easier. It also works very stable.
+
+==== zeroconf use in machinetalk code
+
+There are C++ library routines for zeroconf announcement and resolution, see machinetalk/lib/zeroconf_resolve.cc and mk_zeroconf.cc for resolution and announcement respecitively.
+
+See machinetalk/config-service for a Python example of announcing machinekit services. Resolution is integrated in lib/python/hal_glib.py. See also the machinetalk/tutorial/zeroconf directoy.
+
+By and large those are blackbox routines - plug in uuid, service, URI and have that announced; or given an key and a uuid, find the matching URI to connect to.
+
+=== Experimental & work in progress parts
+
+Some parts are not yet usable or in progress. To build those, give the --enable-dev argument to configure.
+
+Among those are messagebus (unfinished), and emc/rs274/previewmodule.cc which is the vehicle Alex uses for remote preview.
+
+
+=== Regression tests: a start with nosetests
+
+The legacy regression test scheme - 'runtests' - is utterly inadaequate and should eventually be replaced.
+
+I have started using nosetests, a framework for Python regression tests (see https://nose.readthedocs.org/en/latest/). The Ctyhon bindings use these (see above under "Cython HAL bindings"). Nosetests is very good, but primarily oriented on Python code. It remains to be seen if this is sufficient to replace runtests.
+
+=== Tutorial examples
+
+See machinetalk/tutorial.
