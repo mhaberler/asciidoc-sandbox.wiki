@@ -29,19 +29,25 @@ Compilation is faster than gcc, especially the code using C++ templates (interpr
 
 === Runtests: 
 
-i386: one failure in tests/interp/oword-bug315-p2 - a failure in the interpreter which looks lik a compiler bug. Since gdb doesnt work yet in a useful way with clang (at least with the versions I tried), this is left open. Does not happen on arm7vl.
+i386: one failure in tests/interp/oword-bug315-p2 - a failure in the interpreter which looks like a compiler bug. Since gdb doesnt work yet in a useful way with clang (at least with the versions I tried), this is left open. Does not happen on arm7vl.
 
-One arcane failure with inlines and visibility: 3f2a5d05 - looks like a compiler bug too.
+One arcane failure with inlines and visibility: 3f2a5d05 - resolved, looks like a compiler bug too.
+
+Kernel threads still fail. This is likely just being compilation flags for kernel threads having become a hobby for "optimizers". Probably can be made to work.
 
 === Diagnostics
 
 Those are stunning. If you ever wrote C and compiled it with gcc - try to compile with 'clang -Weverything' (the 'militant' option if you will). You'll learn something about C/C++ standards.
+
+Warning about potential buffer overflows or unsafe usage of format strings are excellent. Sloppy use of int vs unsigned is flagged reliably, some of it dating back a decade or longer.
 
 Note machinekit does NOT build with -Weverything (yet). This has to do with some gcc extensions used which are flagged as errors; that just needs flags twisting.
 
 == Summary
 
 Almost production ready. Give it a few month and better gdb integration (or me understanding lldb, the clang debugger) and there is an alternative for building.
+
+I'll add it to my build tests on my platforms, basically as a regression test and to piecemeal work out warts in the codebase.
 
 For developers, I can only recommend doing a clang build as well, maybe twisting the clang flags to higher paranoia level (see http://nshipster.com/clang-diagnostics/).
 
