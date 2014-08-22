@@ -39,13 +39,15 @@ One arcane failure with inlines and visibility: 3f2a5d05 - resolved, looks like 
 
 Kernel threads still fail to build. This is just being compilation flags for kernel threads having been optimized for gcc. Probably can be made to work with some determination.
 
+armv7l, amd64: all runtests passed
+
 === make nosetest
 
 the test for the Cython HAL bindings using the nosetests package: passes fine on all platforms.
 
 === Diagnostics
 
-Those are stunning. If you ever wrote C and compiled it with gcc - try to compile with 'clang -Weverything' (the 'militant' option if you will). You'll learn something about C/C++ standards.
+Those are pretty godd. If you ever wrote C and compiled it with gcc - try to compile with 'clang -Weverything' (the 'militant' option if you will). You'll learn something about C/C++ standards.
 
 Warning about potential buffer overflows or unsafe usage of format strings are excellent. Sloppy use of int vs unsigned is flagged reliably, some of it dating back a decade or longer.
 
