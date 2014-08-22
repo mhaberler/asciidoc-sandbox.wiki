@@ -1,0 +1,50 @@
+
+I looked into using clang for machinekit - a compiler monoculture isnt a good idea and there are several reasons to consider clang - one of them being super diagnostics. 
+
+Another one is possible help with the HAL atomicity issue; the technique I'm looking at is clang-based refactoring (http://eli.thegreenplace.net/2014/07/29/ast-matchers-and-clang-refactoring-tools/).
+
+== Building machinekit with clang
+
+Overall I used http://llvm.org/apt/ as guideline.
+
+In jessie there's clang 3.5 available, also for arm7vl:  apt-get install clang-3.5 lldb-3.5
+
+For wheezy:
+
+cat /etc/apt/sources.list.d/llvm.list
+
+   deb http://llvm.org/apt/wheezy/ llvm-toolchain-wheezy main
+   deb-src http://llvm.org/apt/wheezy/ llvm-toolchain-wheezy main
+
+then apt-get install clang-3.5 lldb-3.5 .
+
+No clang for arm7 in wheezy as far as I'm aware. The jessie clang works fine on my cubox-i.
+
+== Experiences
+
+I had to add some minor build support and touchups to get machinekit to compile; see https://github.com/mhaberler/machinekit/tree/clang-support .
+
+The result builds fine on i386,amd64,and arm7vl(jessie only). 
+
+Compilation is faster than gcc, especially the code using C++ templates (interpreter mostly).
+
+=== Runtests: 
+
+i386: one failure in tests/interp/oword-bug315-p2 - a failure in the interpreter which looks lik a compiler bug. Since gdb doesnt work yet in a useful way with clang (at least with the versions I tried), this is left open. Does not happen on arm7vl.
+
+One arcane failure with inlines and visibility: 3f2a5d05 - looks like a compiler bug too.
+
+=== Diagnostics
+
+Those are stunning. If you ever wrote C and compiled it with gcc - try to compile with 'clang -Weverything' (the 'militant' option if you will). You'll learn something about C/C++ standards.
+
+Note machinekit does NOT build with -Weverything (yet). This has to do with some gcc extensions used which are flagged as errors; that just needs flags twisting.
+
+== Summary
+
+Almost production ready. Give it a few month and better gdb integration (or me understanding lldb, the clang debugger) and there is an alternative for building.
+
+For developers, I can only recommend doing a clang build as well, maybe twisting the clang flags to higher paranoia level (see http://nshipster.com/clang-diagnostics/).
+
+
+
