@@ -1,4 +1,3 @@
-
 I looked into using clang for machinekit - a compiler monoculture isnt a good idea and there are several reasons to consider clang - one of them being super diagnostics. 
 
 Another one is possible help with the HAL atomicity issue; the technique I'm looking at is clang-based refactoring (http://eli.thegreenplace.net/2014/07/29/ast-matchers-and-clang-refactoring-tools/).
@@ -7,7 +6,7 @@ Another one is possible help with the HAL atomicity issue; the technique I'm loo
 
 Overall I used http://llvm.org/apt/ as guideline.
 
-In jessie there's clang 3.5 available, also for arm7vl:  apt-get install clang-3.5 lldb-3.5
+In jessie there's clang 3.5 available. My cubox-i (armv7l) runs jessie, so:  apt-get install clang-3.5 lldb-3.5
 
 For wheezy:
 
