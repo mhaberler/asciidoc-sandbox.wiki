@@ -42,7 +42,7 @@ Note that rtapi_app (which is rtapi:0 in ps) logged its current directory; thats
 
 === Debugging strategy
 
-Ideally you narrow down the problem to for example loading a single component. It is best to do this without the "linuxcnc" script, but a halcmd script which leads up to the error. 
+Ideally you narrow down the problem to for example loading a single component. It is best to do this without the "linuxcnc" script, but a minimal halcmd script which leads up to the error. 
 
 In this case, we can trap an error as it happens. If this is not possible, inspecting the core dump is needed.
 
@@ -78,9 +78,11 @@ EXTRA_SETUP() {
 }
 ```
 
-We can trip RT by doing a 'halcmd loadrt die' which will cause a null pointer dereference during setup by default.
+Build and install this with 'comp --install die.comp'.
 
-If loaded with 'halcmd loadrt die inthread=1' it will do the same in the RT thread it is executing:
+We can now trip RT by doing a 'halcmd loadrt die' which will cause a null pointer dereference during setup by default.
+
+If loaded with 'halcmd loadrt die inthread=1' it will do the same but in the RT thread it is executing:
 
 ```
 loadrt die inthread=1
@@ -89,5 +91,44 @@ addf die thread1
 # starting the thread will create a segfault  of rtapi_app:
 start
 ```
+
+=== Trapping an error live
+
+Assume you've narrowed down the issue to a few halcmd lines. In this case, the steps are:
+
+- start realtime with highest logging: "DEBUG=5 realtime start"
+- identify the rtapi_app process: by "pidof rtapi:0" or looking into the log as above
+- attach gdb to the running rtapi_app, this must be done as root: 'sudo gdb -p <rtapi_app PID>'
+- gdb will attach to the running process, and stop it. Tell gdb to continue by typing 'continue'.
+- in a separate window, run the halcmd script which will trip the error (in the example below it was 'halcmd loadrt die')
+- if rtapi_app catches a fault, gdb should respond and showing a command prompt and give an indication where the error occurred:
+
+```
+root@nwheezy:/home/mah/machinekit-tutorial/src# pidof rtapi:0
+7492
+root@nwheezy:/home/mah/machinekit-tutorial/src# gdb -p 7492
+GNU gdb (GDB) 7.4.1-debian
+... lots of gibberish about loading and symbols...
+Loaded symbols for /lib/i386-linux-gnu/i686/cmov/libnss_files.so.2
+0xb76f9424 in __kernel_vsyscall ()
+(gdb) directory tests/                       # optional - tell gdb where to look for source files
+Source directories searched: /home/mah/machinekit-tutorial/src/tests:$cdir:$cwd
+(gdb) c
+Continuing.
+
+Program received signal SIGSEGV, Segmentation fault.
+0xb756cabd in extra_setup (__comp_inst=0xb6de9118, prefix=0xb756cafc "die", extra_arg=0) at die.comp:23
+23		*foo = 'm';
+(gdb) p foo   # where was foo pointing to?
+$1 = 0x0      # no wonder.
+(gdb) 
+
+
+
+
+
+
+
+
 
 
