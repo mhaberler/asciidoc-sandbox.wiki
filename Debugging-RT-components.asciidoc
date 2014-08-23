@@ -85,6 +85,7 @@ We can now trip RT by doing a 'halcmd loadrt die' which will cause a null pointe
 If loaded with 'halcmd loadrt die inthread=1' it will do the same but in the RT thread it is executing:
 
 ```
+# in src/tests/segfault-rt-thread.hal
 loadrt die inthread=1
 loadrt threads
 addf die thread1
@@ -123,11 +124,35 @@ Program received signal SIGSEGV, Segmentation fault.
 $1 = 0x0      # no wonder.
 (gdb) 
 
+=== Analyzing a core dump
 
+If rtapi_app dropped a core, it's still possible to do a post mortem, but it's a bit more involved due to the multithreaded nature of rtapi_app.
 
+Assuming the logfile indicated a core was dropped, run gdb as root like so:
 
+ gdb <install path>/libexec/rtapi_app_<flavor> <path-to-coredumpe>
 
+An example using the "die" component above, and the script to cause a segfault in RT:
 
+```
+mah@nwheezy:~/machinekit-tutorial/src/tests$ DEBUG=5 realtime restart
+mah@nwheezy:~/machinekit-tutorial/src/tests$ halcmd -f segfault-rt-thread.hal
+segfault-rt-thread.hal:1: Realtime module 'die' loaded
+segfault-rt-thread.hal:2: Realtime module 'threads' loaded
+segfault-rt-thread.hal:3: Function 'die' added to thread 'thread1'
+segfault-rt-thread.hal:6: Realtime threads started
+```
+
+The the log says something like this:
+
+```
+Aug 23 23:52:06 nwheezy msgd:0: rtapi_app:7852:user signal 11 - 'Segmentation fault' received, dumping core (current dir=/home/mah/machinekit-tutorial/src/tests)
+```
+
+In fact there's a core dump:
+
+  mah@nwheezy:~/machinekit-tutorial/src/tests$ ls -l core
+  -rw------- 1 root mah 49106944 Aug 23 23:52 core
 
 
 
