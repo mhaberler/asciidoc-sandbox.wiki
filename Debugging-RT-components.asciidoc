@@ -204,6 +204,89 @@ That's not very helpful because it doesnt point to the error, but rather some co
 * 1    Thread 0xb6ff0710 (LWP 7852) 0xb7748424 in __kernel_vsyscall ()
 (gdb) 
 ```
-What where these threads doing?
+What where these threads doing? Hard to tell. So let's look at the call stack of these threads, maybe this gives an indication:
+
+(gdb)  thread apply all where 4
+
+Thread 4 (Thread 0xb6e37b70 (LWP 7861)):
+#0  0xb7748424 in __kernel_vsyscall ()
+#1  0xb715c106 in nanosleep () at ../sysdeps/unix/syscall-template.S:82
+#2  0xb715bf30 in __sleep (seconds=0) at ../sysdeps/unix/sysv/linux/sleep.c:138
+#3  0x0804e58f in sigaction_handler (sig=11, si=0xb6e36e8c, uctx=0xb6e36f0c)
+    at rtapi/xenomai/rtapi_app.cc:714
+(More stack frames follow...)
+
+Thread 3 (Thread 0xb6612b70 (LWP 7854)):
+#0  0xb7748424 in __kernel_vsyscall ()
+#1  0xb7192886 in epoll_wait () at ../sysdeps/unix/syscall-template.S:82
+#2  0xb738fb1b in ?? () from /usr/lib/i386-linux-gnu/libzmq.so.3
+#3  0xb73ba23c in ?? () from /usr/lib/i386-linux-gnu/libzmq.so.3
+(More stack frames follow...)
+
+Thread 2 (Thread 0xb6e13b70 (LWP 7853)):
+#0  0xb7748424 in __kernel_vsyscall ()
+#1  0xb7192886 in epoll_wait () at ../sysdeps/unix/syscall-template.S:82
+#2  0xb738fb1b in ?? () from /usr/lib/i386-linux-gnu/libzmq.so.3
+#3  0xb73ba23c in ?? () from /usr/lib/i386-linux-gnu/libzmq.so.3
+(More stack frames follow...)
+
+Thread 1 (Thread 0xb6ff0710 (LWP 7852)):
+#0  0xb7748424 in __kernel_vsyscall ()
+#1  0xb7184426 in *__GI___poll (fds=0xb721aff4, nfds=2, timeout=1000)
+    at ../sysdeps/unix/sysv/linux/poll.c:87
+#2  0xb73c39f2 in zmq_poll () from /usr/lib/i386-linux-gnu/libzmq.so.3
+#3  0xb743de16 in zloop_start () from /usr/lib/i386-linux-gnu/libczmq.so.1
+(More stack frames follow...)
+(gdb) 
+```
+
+Aha! thread #4 was the one which caught the signal (it was executing "sigaction_handler", the signal handler function in rtapi_app), so let's zoom in on #4:
+
+```
+(gdb) thread 4
+[Switching to thread 4 (Thread 0xb6e37b70 (LWP 7861))]
+#0  0xb7748424 in __kernel_vsyscall ()
+```
+
+and backtrace in more detail:
+
+```
+(gdb) backtrace 
+#0  0xb7748424 in __kernel_vsyscall ()
+#1  0xb715c106 in nanosleep () at ../sysdeps/unix/syscall-template.S:82
+#2  0xb715bf30 in __sleep (seconds=0) at ../sysdeps/unix/sysv/linux/sleep.c:138
+#3  0x0804e58f in sigaction_handler (sig=11, si=0xb6e36e8c, uctx=0xb6e36f0c)
+    at rtapi/xenomai/rtapi_app.cc:714
+#4  <signal handler called>
+#5  0xb75bba9a in _ (__comp_inst=0xb6e38118, period=1000000) at die.comp:18
+#6  0xb6f51630 in thread_task (arg=0xb6eb4d48) at hal/lib/hal_lib.c:2824
+#7  0xb6f635e0 in _rtapi_task_wrapper (task_id_hack=0x1) at rtapi/xenomai.c:261
+#8  0xb75b2e59 in ?? () from /usr/lib/libnative.so.3
+#9  0xb7593c39 in start_thread (arg=0xb6e37b70) at pthread_create.c:304
+#10 0xb7191e1e in clone () at ../sysdeps/unix/sysv/linux/i386/clone.S:130
+(gdb) 
+```
+
+So in frame #5 we have the faulty RT function, which caught a signal - source line and all. Let's see:
+
+(gdb) up 5
+#5  0xb75bba9a in _ (__comp_inst=0xb6e38118, period=1000000) at die.comp:18
+18		*foo = 't';
+(gdb) list
+13	
+14	static char *foo;  // deliberate NULL pointer
+15	
+16	FUNCTION(_) {
+17	    if (inthread)
+18		*foo = 't';                 // <<--- here!
+19	}
+20	
+21	EXTRA_SETUP() {
+22	    if (!inthread)
+(gdb) 
+
+Identified!
+
+
 
 
