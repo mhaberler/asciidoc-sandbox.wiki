@@ -1,0 +1,44 @@
+Issues in RT components are harder to debug than normal user programs, but with the user thread styles it is in fact much easier than with RTAI. This note explains how to debug fatal errors in RT space, either "live" or "post-mortem", provided a core dump is available. I will focus exclusively on userland thread styles (posix, xenomai and rt-preempt).
+
+=== The RT demons
+
+There are two key processes which are needed to run RT applications: "msgd" and "rtapi". 
+
+- msgd a process which starts first and prepares the RT environment, by setting up the global shared memory segment, initiating the log ringbuffer, and then retrieving any messages which might come out of RT components. msgd eventually writes these logs typically to /var/log/linuxcnc.log via syslog. So if something unusual happens, this is the first place to look for issues in RT land.
+
+- rtapi is the process which actually loads RT components, and they live as shared libraries in its process space. This process also starts and runs RT threads, which is why it needs to have higher privileges (msgd doesnt); it is setuid root. rtapi starts after msgd.
+
+Neither runs without the other; the reason why there are two: different privileges. msgd is the same binary for all thread flavors; rtapi is actually a different binary for each flavor.
+
+Both programs are directly or indirectly started by the 'realtime' script; the 'linuxcnc' script does this behind the scenes. Those are background processes which dont write to the terminal session - they write to the log file.
+
+=== Naming
+
+The RT programs live in the 'libexec' directory as 'libexec/rtapi_msgd' and 'libexec/rtapi_app_<flavor>' respectively. This becomes important when we debug a core file post-mortem.
+
+As soon as they are started, they change their name in "ps" to "msgd:0" and "rtapi:0" - might sound confusing, but this is needed because RTAPI nowadays supports multiple instances in parallel, and these need to be distinguished somehow - so the ":0" is the "rtapi instance id". For now, lets assume this will always be 0.
+
+=== Identifying rtapi and msgd in the log
+
+The log can be a bit verbose, but the key lines are:
+
+ Aug 23 22:33:03 nwheezy msgd:0: startup pid=12081 flavor=xenomai rtlevel=5 usrlevel=5 halsize=512000 shm=Posix gcc=4.7.2 version=v2.7.0~pre0~machinetalk-preview-4~eeb477e
+ ...
+ Aug 23 22:33:03 nwheezy msgd:0: rtapi_app:12087:user rtapi_app:0 ready flavor=xenomai gcc=4.7.2 git=v2.7.0~pre0~machinetalk-preview-4~eeb477e
+
+So msgd is pid 12081, and rtapi is pid 12087. 
+
+=== Diagnosing an error in RT land
+
+When somthing unusual happens, it' usually logged. For instance, a fatal error in an RT component might produce this:
+
+ Aug 23 23:10:59 nwheezy msgd:0: rtapi_app:7229:user signal 11 - 'Segmentation fault' received, dumping core (current dir=/home/mah/machinekit-tutorial/src/tests)
+ Aug 23 23:10:59 nwheezy msgd:0: rtapi_app exit detected - scheduled shutdown
+ Aug 23 23:11:01 nwheezy msgd:0: msgd shutting down
+
+As a consequence of rtapi dying, msgd also shuts down; nothing it could do any more.
+
+
+
+
+
