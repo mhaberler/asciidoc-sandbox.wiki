@@ -193,7 +193,7 @@ Program terminated with signal 11, Segmentation fault.
 (gdb) 
 ```
 
-That's not very helpful because it doesnt point to the error, but rather some code in rtapi_app. But note that gdb listed four threads ("LWP" stands for light-weight-process - it's the linux way of implementing threads). Let's see what they are:
+That's not very helpful because it doesnt point to the error, but rather some code in rtapi_app. But note that gdb listed four threads ("LWP" stands for light-weight-process - it's the linux way of implementing threads). And gdb by default just shows the backtrace of the oldest thread. So let's see what these threads are:
 
 ```
 (gdb) info thread
@@ -204,6 +204,8 @@ That's not very helpful because it doesnt point to the error, but rather some co
 * 1    Thread 0xb6ff0710 (LWP 7852) 0xb7748424 in __kernel_vsyscall ()
 (gdb) 
 ```
+
+We were looking at thread #1 (7852). But the RT thread certainly was created after all the others, so that's not the one we're looking for.
 
 What where these threads doing? Hard to tell. So let's look at the call stack of these threads, maybe this gives an indication - usually the top four frames give a clue:
 
