@@ -205,9 +205,9 @@ That's not very helpful because it doesnt point to the error, but rather some co
 (gdb) 
 ```
 
-What where these threads doing? Hard to tell. So let's look at the call stack of these threads, maybe this gives an indication:
-```
+What where these threads doing? Hard to tell. So let's look at the call stack of these threads, maybe this gives an indication - usually the top four frames give a clue:
 
+```
 (gdb)  thread apply all where 4
 
 Thread 4 (Thread 0xb6e37b70 (LWP 7861)):
@@ -271,6 +271,7 @@ and backtrace in more detail:
 
 So in frame #5 we have the faulty RT function, which caught a signal - source line and all. Let's see:
 
+```
 (gdb) up 5
 #5  0xb75bba9a in _ (__comp_inst=0xb6e38118, period=1000000) at die.comp:18
 18		*foo = 't';
