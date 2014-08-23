@@ -6,15 +6,15 @@ There are two key processes which are needed to run RT applications: "msgd" and 
 
 - msgd a process which starts first and prepares the RT environment, by setting up the global shared memory segment, initiating the log ringbuffer, and then retrieving any messages which might come out of RT components. msgd eventually writes these logs typically to /var/log/linuxcnc.log via syslog. So if something unusual happens, this is the first place to look for issues in RT land.
 
-- rtapi is the process which actually loads RT components, and they live as shared libraries in its process space. This process also starts and runs RT threads, which is why it needs to have higher privileges (msgd doesnt); it is setuid root. rtapi starts after msgd.
+- rtapi_app is the process which actually loads RT components, and they live as shared libraries in its process space. This process also starts and runs RT threads, which is why it needs to have higher privileges (msgd doesnt); it is setuid root. rtapi_app starts after msgd.
 
-Neither runs without the other; the reason why there are two: different privileges. msgd is the same binary for all thread flavors; rtapi is actually a different binary for each flavor.
+Neither runs without the other; the reason why there are two: different privileges. msgd is the same binary for all thread flavors; rtapi_app is actually a different binary for each flavor.
 
 Both programs are directly or indirectly started by the 'realtime' script; the 'linuxcnc' script does this behind the scenes. Those are background processes which dont write to the terminal session - they write to the log file.
 
 === Naming
 
-The RT programs live in the 'libexec' directory as 'libexec/rtapi_msgd' and 'libexec/rtapi_app_<flavor>' respectively. This becomes important when we debug a core file post-mortem.
+The RT programs live in the 'libexec' directory as 'libexec/rtapi_msgd' and 'libexec/rtapi_app_<flavor>' respectively. This becomes important when we debug a core file post-mortem. So for example for xenomai, the rtapi pathname is libexec/rtapi_app_xenomai.
 
 As soon as they are started, they change their name in "ps" to "msgd:0" and "rtapi:0" - might sound confusing, but this is needed because RTAPI nowadays supports multiple instances in parallel, and these need to be distinguished somehow - so the ":0" is the "rtapi instance id". For now, lets assume this will always be 0.
 
@@ -38,7 +38,56 @@ When somthing unusual happens, it' usually logged. For instance, a fatal error i
 
 As a consequence of rtapi dying, msgd also shuts down; nothing it could do any more.
 
+Note that rtapi_app (which is rtapi:0 in ps) logged its current directory; thats where it would write a core dump to by default). 
 
+=== Debugging strategy
 
+Ideally you narrow down the problem to for example loading a single component. It is best to do this without the "linuxcnc" script, but a halcmd script which leads up to the error. 
+
+In this case, we can trap an error as it happens. If this is not possible, inspecting the core dump is needed.
+
+=== A faulty test component
+
+To demonstrate debugging, we'll use a component whose only purpose is to create a fault during loading, or in an RT function as needed:
+
+```
+component die;
+pin out u32 dummy   "to keep comp happy";
+
+function _;
+option extra_setup;
+option singleton yes;
+license "GPLv2 or later";
+
+;;
+
+static int inthread = 0;
+RTAPI_MP_INT(inthread, "if 0, segfault in rtapi_app_main(); if nozero, segfault in thread function");
+
+static char *foo;  // deliberate NULL pointer
+
+FUNCTION(_) {
+    if (inthread)
+	*foo = 't';
+}
+
+EXTRA_SETUP() {
+    if (!inthread)
+	*foo = 'm';
+    return 0;
+}
+```
+
+We can trip RT by doing a 'halcmd loadrt die' which will cause a null pointer dereference during setup by default.
+
+If loaded with 'halcmd loadrt die inthread=1' it will do the same in the RT thread it is executing:
+
+```
+loadrt die inthread=1
+loadrt threads
+addf die thread1
+# starting the thread will create a segfault  of rtapi_app:
+start
+```
 
 
