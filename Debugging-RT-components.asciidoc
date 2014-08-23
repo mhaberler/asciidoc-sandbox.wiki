@@ -206,6 +206,7 @@ That's not very helpful because it doesnt point to the error, but rather some co
 ```
 
 What where these threads doing? Hard to tell. So let's look at the call stack of these threads, maybe this gives an indication:
+```
 
 (gdb)  thread apply all where 4
 
