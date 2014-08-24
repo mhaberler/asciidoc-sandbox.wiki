@@ -293,9 +293,27 @@ So in frame #5 we have the faulty RT function, which caught a signal - source li
 
 Identified!
 
+
+=== Preparing for debugging
+
+As a rule of thumb when chasing down bugs, build the source tree with 'make clean; make OPT=-O0'. This disables optimization and makes it easier to step through code as programmed, not as the optimizer decided to rearrange or optimize out alltogether.
+
 === Where's my core dump?
 
-If no core dump is created, this document might help: http://techvolve.blogspot.co.at/2014/05/gdb-debugging-core-dump-of-user-space.html
+If a core file is written - and where - depends on several factors. The gory details are in 'man core' and this document might help: http://techvolve.blogspot.co.at/2014/05/gdb-debugging-core-dump-of-user-space.html.
+
+I find it helpful to have coredumps written to a directory under /tmp, and have them tagged with command name and process id so they are easier to tell apart. Also, a reboot will clean them up.
+
+I go about it like so:
+
+  ulimit -S -c unlimited # no limit on core dump size
+  # make a directory in /tmp where coredumps are written
+  # run this as root
+  mkdir /tmp/coredump
+  chmod q+w /tmp/coredump
+  echo "/tmp/coredump/core.%e.%p" > /proc/sys/kernel/core_pattern,
+
+
 
 
 
