@@ -311,7 +311,7 @@ I go about it like so:
   # run this as root
   mkdir /tmp/coredump
   chmod q+w /tmp/coredump
-  echo "/tmp/coredump/core.%e.%p" > /proc/sys/kernel/core_pattern,
+  echo "/tmp/coredump/core.%e.%p" > /proc/sys/kernel/core_pattern
 
 
 
