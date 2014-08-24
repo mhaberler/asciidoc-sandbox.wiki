@@ -302,7 +302,7 @@ As a rule of thumb when chasing down bugs, build the source tree with 'make clea
 
 If a core file is written - and where - depends on several factors. The gory details are in 'man core' and this document might help: http://techvolve.blogspot.co.at/2014/05/gdb-debugging-core-dump-of-user-space.html.
 
-I find it helpful to have coredumps written to a directory under /tmp, and have them tagged with command name and process id so they are easier to tell apart. Also, a reboot will clean them up.
+I find it helpful to have coredumps written to a directory under /tmp, and have them tagged with command name and process id so they are easier to tell apart. Also, a reboot will clean them up. Note there's a chance of filling /tmp with many core files, since /tmp is usually a RAM-based filesystem of limited size.
 
 I go about it like so:
 
