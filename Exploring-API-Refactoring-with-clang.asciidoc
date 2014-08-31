@@ -156,7 +156,7 @@ void foo( )
     *pip = pi = 3.1415;
 }
 ```
-==== Job2 results:
+==== refactoring the test program:
 
 ```
 mah@nwheezy:~/tests/clang$ ~/src/llvm-clang-samples/build/mpass hf4.c --  -I$MK -I$MK/hal/lib -I$MK/rtapi -DRTAPI -D_GCC_LIMITS_H_ -I$MK/machinetalk/include  -DTHREAD_FLAVOR_ID=1 
@@ -184,6 +184,13 @@ void foo( )
     *pip = pi = 3.1415;
 }
 ```
+==== Results
+
+- type detection works - note double ops untouched, hal_float_t ops rewritten
+- simple assignment statements are fine
+- recursive expansion (like needed for 'var1 = var2 = value') is flawed but can possibly fixed (Rewriter is challenged on recursive rewrites, or maybe just me)
+- overall the approach looks feasible, but needs an accurate rulebook what to transform how.
+
 
 
 
