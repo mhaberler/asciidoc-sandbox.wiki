@@ -1,6 +1,6 @@
 == Using clang to refactor code
 
-clang exposes an API to the abstract syntax tree (AST) as used by the compiler, as well as an AST Visitor and Rewriter APIs. This is a pretty good start on the subject: http://eli.thegreenplace.net/2012/06/08/basic-source-to-source-transformation-with-clang/[Eli Bendersky's intro into clang refactoring] .
+clang exposes an API to the abstract syntax tree (AST) as used by the compiler, as well as an AST Visitor and Rewriter APIs. This is a pretty good start on the subject: http://eli.thegreenplace.net/2012/06/08/basic-source-to-source-transformation-with-clang/[Eli Bendersky's intro into refactoring using clang] .
 
 This summarizes my experiences attempting to apply this tool refactoring parts of the HAL API. The experimental code is https://github.com/mhaberler/llvm-clang-samples/blob/halfloat-refactor/src_clang/mpass.cpp[here] .
 
