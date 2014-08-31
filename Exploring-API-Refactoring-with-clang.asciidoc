@@ -1,4 +1,4 @@
-=== Using clang to refactor code
+== Using clang to refactor code
 
 clang exposes an API to the abstract syntax tree (AST) as used by the compiler, as well as an AST Visitor and Rewriter APIs. This is a pretty good start on the subject: http://eli.thegreenplace.net/2012/06/08/basic-source-to-source-transformation-with-clang/[Eli Bendersky's intro into clang refactoring] .
 
@@ -26,7 +26,7 @@ Many thread functions rely on the 'period' parameter, so refactoring the signatu
 
 Also, for any source file containing a thread function, both declarations and definition signatures need to be adapted.
 
-=== Strategy:
+==== Strategy:
 
 - parse the source file into an AST
 - use a https://github.com/mhaberler/llvm-clang-samples/blob/halfloat-refactor/src_clang/mpass.cpp#L192-L200[AST Matcher] to collect calls to 'hal_export_funct' and extract the name of the thread function (second argument)
@@ -35,7 +35,7 @@ Also, for any source file containing a thread function, both declarations and de
 - use the http://clang.llvm.org/doxygen/classclang_1_1Rewriter.html[Rewriter] to modify, delete or change code as needed
 - by default the resulting output matches the input (proper comments, includes etc)
 
-=== Job 1 results:
+==== Job 1 results:
 
 Sample program using the legacy API:
 
@@ -57,7 +57,7 @@ void foo()
 }
 ```
 
-running the refactor step:
+running the refactor step, using a current machinekit/src directory in $MK:
 
 ```
  mpass he.c --  -I$MK -I$MK/hal/lib -I$MK/rtapi -DRTAPI -D_GCC_LIMITS_H_ -I$MK/machinetalk/include  -DTHREAD_FLAVOR_ID=1
@@ -91,6 +91,102 @@ void foo()
 }
 ```
 
+diff:
+
+```
+mah@nwheezy:~/tests/clang$ diff he.c he.o
+2c2
+< static void efunct(void * arg, long period);
+---
+> static void efunct(void * arg, const struct threadargs * ta);
+4c4,5
+< void efunct(void * arg, long period) {
+---
+> void efunct(void * arg, const struct threadargs * ta) {
+>     long period = ta->_period;
+8c9
+< void efunct2(void * arg, long period) {};
+---
+> void efunct2(void * arg, const struct threadargs * ta) {};
+
+```
 That's flawless, no unexpected source mutilations, and compilable as is. Effort: the hal_export_funct refactoring code is about 100 lines of C++ - compares nicely to manually editing 100+ source files.
 
 
+=== Refactor Job 2: wrapping HAL object operations into setters/getters
+
+This is unfinished, and was just to explore the basic feasibility. The idea is:
+
+- investigate assignment statements
+- select those which have an "interesting" result type, e.g. "hal_float_t" (doubles are not atomic on ARM < arm6)
+- wrap assignments into a setter function of the appropriate type (I skipped getters because the technique is the same, but we better specify exactly what to wrap how before going about it)
+
+Example:
+```
+  hal_float_t f, *fp;
+  *fp = 3.14;
+  f = 47.11;
+```
+would become
+
+```
+  set_hal_float(fp, 3.14);
+  set_hal_float(&f, 47.11);
+```
+
+==== Job2 test program:
+
+```
+#include "stdio.h"
+typedef double hal_float_t;  // a comment
+
+void foo( )
+{
+    hal_float_t f, *fp;
+    double pi, *pip;
+
+    f = 123.0;
+    *fp = f;
+
+    *fp = f = 47.0;
+
+    pi = 3.1415;
+    *pip = pi;
+
+    *pip = pi = 3.1415;
+}
+```
+==== Job2 results:
+
+```
+mah@nwheezy:~/tests/clang$ ~/src/llvm-clang-samples/build/mpass hf4.c --  -I$MK -I$MK/hal/lib -I$MK/rtapi -DRTAPI -D_GCC_LIMITS_H_ -I$MK/machinetalk/include  -DTHREAD_FLAVOR_ID=1 
+/home/mah/tests/clang/hf4.c:9: refactored: 'f = 123.' to 'set_hal_float_t(&f, 123.)'
+/home/mah/tests/clang/hf4.c:10: refactored: '*fp = f' to 'set_hal_float_t(fp, f)'
+/home/mah/tests/clang/hf4.c:12: refactored: '*fp = f = 47.' to 'set_hal_float_t(fp, f = 47.)'
+/home/mah/tests/clang/hf4.c:12: refactored: 'f = 47.' to 'set_hal_float_t(&f, 47.)'
+
+#include "stdio.h"
+typedef double hal_float_t;  // a comment
+
+void foo( )
+{
+    hal_float_t f, *fp;
+    double pi, *pip;
+
+    set_hal_float_t(&f, 123.);
+    set_hal_float_t(fp, f);
+
+    set_hal_float_t(fp, set_hal_float_t(&f, 47.);  // note missing rparen
+
+    pi = 3.1415;
+    *pip = pi;
+
+    *pip = pi = 3.1415;
+}
+```
+
+
+
+
+
+ 
