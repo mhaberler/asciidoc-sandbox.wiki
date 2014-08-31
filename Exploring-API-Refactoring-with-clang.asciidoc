@@ -1,0 +1,37 @@
+=== Using clang to refactor code
+
+clang exposes an API to the abstract syntax tree (AST) as used by the compiler, as well as an AST Visitor and Rewriter APIs. This is a pretty good start on the subject: http://eli.thegreenplace.net/2012/06/08/basic-source-to-source-transformation-with-clang/[Eli Bendersky's intro into clang refactoring] .
+
+This summarizes my experiences attempting to apply this tool refactoring parts of the HAL API. The experimental code is https://github.com/mhaberler/llvm-clang-samples/blob/halfloat-refactor/src_clang/mpass.cpp[here] .
+
+=== Refactor job 1: rewrite function declarations for a new signature
+
+The idea is laid out in https://github.com/machinekit/machinekit/issues/284[issue 284] : change the thread function API from
+
+ typedef void(*hal_funct_t)(void * arg, long period);
+
+to 
+
+ struct threadargs {
+     long _period;
+     // other stuff potentially interesting to a thread function
+ };
+ typedef void(*hal_funct_t)(void * arg, const struct threadargs *ta);
+
+A 'grep -r hal_export_funct hal|wc -l' yields 102 hits, so a manual reedit is a signifcant job.
+
+Many thread functions rely on the 'period' parameter, so refactoring the signature needs to take this into account and inject the parameter at the beginning of the function body, eg like so:
+
+ long period = ta->_period;
+
+Also, for any source file containing a thread function, both declarations and definition signatures need to be adapted.
+
+=== Strategy:
+
+- parse the source file into an AST
+- use a https://github.com/mhaberler/llvm-clang-samples/blob/halfloat-refactor/src_clang/mpass.cpp#L192-L200[AST Matcher] to collect calls to 'hal_export_funct' and extract the name of the thread function (second argument)
+- collect those names in a map
+- do a second recursive pass over the AST with an http://clang.llvm.org/docs/RAVFrontendAction.html[recursive AST visitor] visiting "interesting" nodes, in this case function declarations and definitions 
+
+
+
