@@ -192,9 +192,9 @@ void foo( )
 - recursive expansion (like needed for 'var1 = var2 = value') is flawed but can possibly fixed (Rewriter is challenged on recursive rewrites, or maybe just me)
 - overall the approach looks feasible, but needs an accurate rulebook what to transform how.
 
+=== Further reading:
 
-
-
-
+- http://kevinaboos.wordpress.com/2013/07/23/clang-tutorial-part-i-introduction[clang API intro]
+- http://kevinaboos.wordpress.com/2013/07/23/clang-tutorial-part-ii-libtooling-example/[intro on clang Libtooling and basic transformations]
 
  
