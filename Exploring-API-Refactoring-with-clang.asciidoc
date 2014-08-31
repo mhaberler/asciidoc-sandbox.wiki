@@ -117,7 +117,7 @@ That's flawless, no unexpected source mutilations, and compilable as is. Effort:
 
 This is unfinished, and was just to explore the basic feasibility. The idea is:
 
-- investigate assignment statements
+- investigate assignment statements in a recursive AST visit
 - select those which have an "interesting" result type, e.g. "hal_float_t" (doubles are not atomic on ARM < arm6)
 - wrap assignments into a setter function of the appropriate type (I skipped getters because the technique is the same, but we better specify exactly what to wrap how before going about it)
 
