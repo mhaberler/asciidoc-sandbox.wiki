@@ -32,6 +32,65 @@ Also, for any source file containing a thread function, both declarations and de
 - use a https://github.com/mhaberler/llvm-clang-samples/blob/halfloat-refactor/src_clang/mpass.cpp#L192-L200[AST Matcher] to collect calls to 'hal_export_funct' and extract the name of the thread function (second argument)
 - collect those names in a map
 - do a second recursive pass over the AST with an http://clang.llvm.org/docs/RAVFrontendAction.html[recursive AST visitor] visiting "interesting" nodes, in this case function declarations and definitions 
+- use the http://clang.llvm.org/doxygen/classclang_1_1Rewriter.html[Rewriter] to modify, delete or change code as needed
+- by default the resulting output matches the input (proper comments, includes etc)
 
+=== Job 1 results:
+
+Sample program using the legacy API:
+
+```
+#include "hal.h"
+static void efunct(void * arg, long period);
+
+void efunct(void * arg, long period) {
+    int foo = period;
+};
+
+void efunct2(void * arg, long period) {};
+
+void foo()
+{
+    int rc;
+    rc = hal_export_funct("efunct", efunct, 0, 0,0,42);
+    rc = hal_export_funct("efunct2", efunct2, 0, 0,0,4711);
+}
+```
+
+running the refactor step:
+
+```
+ mpass he.c --  -I$MK -I$MK/hal/lib -I$MK/rtapi -DRTAPI -D_GCC_LIMITS_H_ -I$MK/machinetalk/include  -DTHREAD_FLAVOR_ID=1
+/home/mah/tests/clang/he.c:5: detect hal_export_funct() of: efunct
+/home/mah/tests/clang/he.c:9: detect hal_export_funct() of: efunct2
+/home/mah/tests/clang/he.c:3: refactored 'efunct'
+/home/mah/tests/clang/he.c:5: refactored 'efunct'
+/home/mah/tests/clang/he.c:9: refactored 'efunct2'
+```
+Result:
+
+```
+
+#include "hal.h"
+
+static void efunct(void * arg, const struct threadargs * ta);
+
+void efunct(void * arg, const struct threadargs * ta) {
+    long period = ta->_period;
+    int foo = period;
+};
+
+void efunct2(void * arg, const struct threadargs * ta) {};
+
+
+void foo()
+{
+    int rc;
+    rc = hal_export_funct("efunct", efunct, 0, 0,0,42);
+    rc = hal_export_funct("efunct2", efunct2, 0, 0,0,4711);
+}
+```
+
+That's flawless, no unexpected source mutilations, and compilable as is. Effort: the hal_export_funct refactoring code is about 100 lines of C++ - compares nicely to manually editing 100+ source files.
 
 
