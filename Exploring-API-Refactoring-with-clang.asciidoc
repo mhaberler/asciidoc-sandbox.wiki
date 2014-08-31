@@ -157,6 +157,7 @@ void foo( )
     *pip = pi = 3.1415;
 }
 ```
+
 ==== refactoring the test program:
 
 ```
@@ -185,6 +186,7 @@ void foo( )
     *pip = pi = 3.1415;
 }
 ```
+
 ==== Results
 
 - type detection works - note double ops untouched, hal_float_t ops rewritten
