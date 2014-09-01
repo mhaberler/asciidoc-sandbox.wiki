@@ -200,3 +200,4 @@ void foo( )
 - http://kevinaboos.wordpress.com/2013/07/23/clang-tutorial-part-ii-libtooling-example/[intro on clang Libtooling and basic transformations]
 - http://clang.llvm.org/docs/LibASTMatchersReference.html[AST Matcher usage]
 - http://clang.llvm.org/docs/LibASTMatchersTutorial.html[AST Matcher tutorial]
+- https://www.youtube.com/watch?v=mVbDzTM21BQ[using clang for code migration at google]
