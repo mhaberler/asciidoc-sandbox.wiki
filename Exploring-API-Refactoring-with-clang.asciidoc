@@ -201,4 +201,4 @@ void foo( )
 - http://clang.llvm.org/docs/LibASTMatchersReference.html[AST Matcher usage]
 - http://clang.llvm.org/docs/LibASTMatchersTutorial.html[AST Matcher tutorial]
 - https://www.youtube.com/watch?v=mVbDzTM21BQ[using clang for code migration at google]
-https://github.com/KDAB/Qt4to5[Porting Qt4 to Qt5 with clang transformation]
+- https://github.com/KDAB/Qt4to5[Porting Qt4 to Qt5 with clang transformation]
