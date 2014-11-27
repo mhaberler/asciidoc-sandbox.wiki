@@ -5,3 +5,25 @@ This outline addresses the requirements described in https://github.com/mhaberle
 == Mapping onto zeroMQ ==
 
 The recommended approach for a flow-controlled queue device with zeroMQ is a http://hintjens.com/blog:15[queue with credit-based flow control]. The mechanism described there shows a single consumer queue, which needs extending to cover several independent consumers. Also, there are no provisions to detect disconnecting consumers which would result in this particular consumer's flow control window to get "stuck", leading to a deadlock.
+
+== Implementation outline ==
+
+=== Queue identifier ===
+
+The unique identifier (and connection vehicle) for a queue are http://api.zeromq.org/4-0:zmq-connect[zeroMQ endpoints]. This covers a range of transport options, from in-process lockless queues, to Unix sockets, TCP streams and potentially other transports.
+
+In a distributed scenario, such endpoints might be announced via the zeroconf lookup mechanism - enabling runtime discovery. In a local scenario, pre-configured or even "compiled in" might be an option.
+
+=== Producer ===
+
+- A producer creates a ROUTER socket and binds a zeroMQ endpoint; optionally announcing via zeroconf.
+
+=== Consumer(s) ===
+
+- Each consumer creates a DEALER socket, and connects to the producer's endpoint (optionally looking up the endpoint via zeroconf).
+
+== Messages ==
+
+- messages flowing from producer to consumer may have arbitrary format and contents, but are assumed to be in the machinetalk protobuf format: a Container message with a required type field, and arbitrary optional fields as required by using code.
+- the only message type used by the queue device is the MT_CREDIT_PROBE message. 
+- in the consumer-to-producer direction, the only message type used by the queue device is the MT_CREDIT_UPDATE message type.
