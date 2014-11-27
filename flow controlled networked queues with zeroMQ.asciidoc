@@ -30,7 +30,7 @@ In a distributed scenario, such endpoints might be announced via the zeroconf lo
 
 === Producer state ===
 
-- For each consumer, the producer keeps a tuple _client socket identity_, _credit_, and the _last heard_ timestamp.
+- For each consumer, the producer keeps a tuple _client socket identity_, _unused_credit_, and the _last heard_ timestamp.
 - the producer maintains a message sequence number, and a current window indicator.
 
 == Single-consumer flow - simplified scenario to show the general principle ==
@@ -55,6 +55,23 @@ If the producer does not receive an  MT_CREDIT_UPDATE message within the timer p
 
 A  timely MT_CREDIT_UPDATE with credit zero is a valid situation and indicates to the producer it should continue to wait. 
 
+== Multiple-consumer flow - generalized scenario ==
 
+=== active consumers === 
 
- and no more MT_CREDIT_UPDATE messages are received, 
+Any consumer having recently sent a MT_CREDIT_UPDATE message is considered active and is added to the producer's consumer table (tuple _client socket identity_, _unused_credit_, and the _last heard_ timestamp as described under 'State').
+
+=== processing an  MT_CREDIT_UPDATE message ===
+
+. look up the consumer entry in the table
+. update its _last heard_ time stamp to 'now'
+. add the message's credit value to the _unused credit_ field.
+. determine the consumer entry with the lowest _unused credit_ value.
+. subtract this value from all other consumer's _unused credit_ value (the consumer with the lowest _unused credit_ value will now have this field set to zero).
+. add this value to the _window_ variable.
+. if the producer was blocked and the window increased, unblock it and let it proceed to the end of the window.
+
+=== processing a timeout after a MT_CREDIT_PROBE message ===
+
+. remove this consumer's entry from the table (i.e. consider it 'gone away')
+. run the previous algorithm from step 4.
