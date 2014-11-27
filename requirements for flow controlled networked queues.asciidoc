@@ -10,7 +10,7 @@ Note that the lack of a generic backpressure mechanism is already a problem in t
 - preview of program output, supporting several preview clients
 - output of an interpreter (i.e. between interpreter and task)
 - the planned "standalone interpreter" (which will get rid of many limitations of the current control flow)
-- debugging or visualizing by "tapping into" and logging the traffic in a particular queue
+- debugging or visualizing by ad-hoc "tapping into" and logging the traffic in a particular queue
 
 == Requirements for a queue device ==
 
