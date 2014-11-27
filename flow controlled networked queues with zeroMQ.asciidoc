@@ -22,8 +22,23 @@ In a distributed scenario, such endpoints might be announced via the zeroconf lo
 
 - Each consumer creates a DEALER socket, and connects to the producer's endpoint (optionally looking up the endpoint via zeroconf).
 
-== Messages ==
+=== Messages ===
 
 - messages flowing from producer to consumer may have arbitrary format and contents, but are assumed to be in the machinetalk protobuf format: a Container message with a required type field, and arbitrary optional fields as required by using code.
 - the only message type used by the queue device is the MT_CREDIT_PROBE message. 
-- in the consumer-to-producer direction, the only message type used by the queue device is the MT_CREDIT_UPDATE message type.
+- in the consumer-to-producer direction, the only message type used by the queue device is the MT_CREDIT_UPDATE message type, with the _credit_ field filled in.
+
+=== Producer state ===
+
+- For each consumer, the producer keeps a tuple _client socket identity_, _credit_, and the _last heard_ timestamp.
+- the producer maintains a message sequence number, and a current window indicator.
+
+== Single-consumer flow - simplified scenario to show the general principle ==
+
+The sequence and window indicators start at zero. The producer may send messages only if sequence is less than window, and hence starts out in a 'waiting for credit' state.
+
+A consumer connecting to a queue is expected to send a MT_CREDIT_UPDATE message to the producer, including a credit field indicating how many messages the client is prepared to accept.
+
+The producer receives the MT_CREDIT_UPDATE message and adds the credit value to its window variable.  Also, the consumer's identity (first field in multipart message) is recorded.
+
+As now the producer's window is greater than zero, the producer may go ahead and send messages, incrementing sequence with each one until the window is closed (sequence == window).
