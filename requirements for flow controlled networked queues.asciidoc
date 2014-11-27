@@ -6,10 +6,10 @@ Note that the lack of a generic backpressure mechanism is already a problem in t
 
 == Application scenarios ==
 
-- motion commands queued towards a motion component
+- motion commands queued towards a motion component (in this case the ultimate consumer might be an RT component)
 - preview of program output, supporting several preview clients
-- output of an interpreter
-- debugging by "tapping into" and logging the traffic in a particular queue
+- output of an interpreter (i.e. between interpreter and task)
+- debugging or visualizing by "tapping into" and logging the traffic in a particular queue
 
 == Requirements for a queue device ==
 
@@ -18,11 +18,14 @@ Note that the lack of a generic backpressure mechanism is already a problem in t
 . must operate within limited memory of consumer and producer (i.e. virtual memory not being available or desirable)
 . must guarantee in-sequence delivery without message loss to all active subscribers
 . must support multiple consumers connecting in arbitrary order, without overrunning any consumer
-. must be resilient to a consumer going away spontaneusly (i.e. crashing) without unduly blocking other live consumers
+. must be resilient to a consumer going away spontaneously (i.e. crashing) without unduly blocking other live consumers
 . must not prescribe any particular startup order of producer and consumers
 . the first consumer connecting must "see" all messages sent by the producer starting from the first one (iow: a producer may never send messages without a/the consumer(s) offering a guarantee to consume),
+. guarantee of progress: all consumers having free capacity, a producer must eventual receive an indication to proceed
+. the backpressure mechanism must work regardless if the ultimate consumer of messages is a userland or RT component.
 
 == Non-Requirements ==
 
 . A "late" consumer (connecting to a producer which already has a consumer attached and is sending messages to) is NOT guaranteed to see the whole sequence of messages, rather only onwards from the time of connect (iow queues need not be persistent and replayable). 
+. A 'multiple producer' scenario (e.g. several sources of command input) is trivially covered by a zeroMQ ROUTER socket and not typically a source of flow control problems.
 
