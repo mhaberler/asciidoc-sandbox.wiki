@@ -15,7 +15,7 @@ Note that the lack of a generic backpressure mechanism is already a problem in t
 
 . must support local or remote (networked) operation in a uniform way
 . must support flow control (i.e. a fast producer may not overrun a slow consumer, causing messages lost). . if all current consumers unable to process more messages this must result in a backpressure indication to the producer, causing a wait indication.
-. must operate within limited memory (i.e. virtual memory not being available or desirable)
+. must operate within limited memory of consumer and producer (i.e. virtual memory not being available or desirable)
 . must guarantee in-sequence delivery without message loss to all active subscribers
 . must support multiple consumers connecting in arbitrary order, without overrunning any consumer
 . must be resilient to a consumer going away spontaneusly (i.e. crashing) without unduly blocking other live consumers
