@@ -1,0 +1,7 @@
+= Scope =
+
+This outline addresses the requirements described in https://github.com/mhaberler/asciidoc-sandbox/wiki/requirements-for-flow-controlled-networked-queues[queue requirements].
+
+== Mapping onto zeroMQ ==
+
+The recommended approach for a flow-controlled queue device with zeroMQ is a http://hintjens.com/blog:15[queue with credit-based flow control]. The mechanism described there shows a single consumer queue, which needs extending to cover several independent consumers. Also, there are no provisions to detect disconnecting consumers which would result in this particular consumer's flow control window to get "stuck", leading to a deadlock.
