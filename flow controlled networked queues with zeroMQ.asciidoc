@@ -35,10 +35,26 @@ In a distributed scenario, such endpoints might be announced via the zeroconf lo
 
 == Single-consumer flow - simplified scenario to show the general principle ==
 
-The sequence and window indicators start at zero. The producer may send messages only if sequence is less than window, and hence starts out in a 'waiting for credit' state.
+The sequence and window indicators start at zero (these are message, not byte counters). The producer may send messages only if sequence is less than window, and hence starts out in a 'waiting for credit' state.
 
 A consumer connecting to a queue is expected to send a MT_CREDIT_UPDATE message to the producer, including a credit field indicating how many messages the client is prepared to accept.
 
 The producer receives the MT_CREDIT_UPDATE message and adds the credit value to its window variable.  Also, the consumer's identity (first field in multipart message) is recorded.
 
 As now the producer's window is greater than zero, the producer may go ahead and send messages, incrementing sequence with each one until the window is closed (sequence == window).
+
+A consumer is expected to send periodic MT_CREDIT_UPDATE messages, e.g. after processing a third or half of the offered credit, with a credit value of the number of processed messages. This will periodically 'top off' the producer's credit and assure network buffers do not run empty, while providing backpressure on the producer.
+
+The producer records the timestamp of the last MT_CREDIT_UPDATE message. 
+
+If the window closes, a timer is started for the consumer. If on timer expiry, no MT_CREDIT_UPDATE message was received by the producer, the producer sends a MT_CREDIT_PROBE message, rewinding the timer.
+
+A consumer is expected to respond to a  MT_CREDIT_PROBE message with an MT_CREDIT_UPDATE message including the current credit (which may be zero if the consumer is blocked),
+
+If the producer does not receive an  MT_CREDIT_UPDATE message within the timer period, it must consider the consumer has disappeared and may act accordingly (e.g. notify using code, for instance aborting an interpreter run).
+
+A  timely MT_CREDIT_UPDATE with credit zero is a valid situation and indicates to the producer it should continue to wait. 
+
+
+
+ and no more MT_CREDIT_UPDATE messages are received, 
