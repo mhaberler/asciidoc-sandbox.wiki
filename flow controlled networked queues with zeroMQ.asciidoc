@@ -36,14 +36,14 @@ In a distributed scenario, such endpoints might be announced via the zeroconf lo
 
 === Producer state ===
 
-- For each consumer, the producer keeps a tuple _client socket identity_, _unused_credit_, and the _last heard_ timestamp.
+- For each consumer, the producer keeps a tuple _consumer socket identity_, _unused_credit_, and the _last heard_ timestamp.
 - the producer maintains a message sequence number, and a current window indicator.
 
 == Single-consumer flow - simplified scenario to show the general principle ==
 
 The sequence and window indicators start at zero (these are message, not byte counters). The producer may send messages only if sequence is less than window, and hence starts out in a 'waiting for credit' state.
 
-A consumer connecting to a queue is expected to send a MT_CREDIT_UPDATE message to the producer, including a credit field indicating how many messages the client is prepared to accept.
+A consumer connecting to a queue is expected to send a MT_CREDIT_UPDATE message to the producer, including a credit field indicating how many messages the consumer is prepared to accept.
 
 The producer receives the MT_CREDIT_UPDATE message and adds the credit value to its window variable.  Also, the consumer's identity (first field in multipart message) is recorded.
 
@@ -65,7 +65,7 @@ A  timely MT_CREDIT_UPDATE with credit zero is a valid situation and indicates t
 
 === active consumers === 
 
-Any consumer having recently sent a MT_CREDIT_UPDATE message is considered active and is added to the producer's consumer table (tuple _client socket identity_, _unused_credit_, and the _last heard_ timestamp as described under 'State').
+Any consumer having recently sent a MT_CREDIT_UPDATE message is considered active and is added to the producer's consumer table (tuple _consumer socket identity_, _unused_credit_, and the _last heard_ timestamp as described under 'State').
 
 === processing an  MT_CREDIT_UPDATE message ===
 
