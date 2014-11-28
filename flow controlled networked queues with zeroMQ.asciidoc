@@ -91,3 +91,6 @@ A likely scenario could look like so:
 - if the proxy-RT ringbuffer runs full, the proxy sends an MT_CREDIT_UPDATE message with credit zero.
 - as the ringbuffer drains, it sends a MT_CREDIT_UPDATE message with credit greater than zero. 
 
+== TBD ==
+
+This scheme needs integration with the https://github.com/mhaberler/messagebus[Messagebus] idea.
