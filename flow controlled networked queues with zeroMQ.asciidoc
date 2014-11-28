@@ -6,6 +6,12 @@ This outline addresses the requirements described in https://github.com/mhaberle
 
 The recommended approach for a flow-controlled queue device with zeroMQ is a http://hintjens.com/blog:15[queue with credit-based flow control]. The mechanism described there shows a single consumer queue, which needs extending to cover several independent consumers. Also, there are no provisions to detect disconnecting consumers which would result in this particular consumer's flow control window to get "stuck", leading to a deadlock.
 
+== the basic idea in a few steps ==
+
+- consumers register by announcing periodically how many messages they are willing to accept
+- the producer records announcements, and uses the smallest announcement as the current send window.
+- unresponsive consumers are removed from the consumer table, resulting in unblocking the producer.
+
 == Implementation outline ==
 
 === Queue identifier ===
