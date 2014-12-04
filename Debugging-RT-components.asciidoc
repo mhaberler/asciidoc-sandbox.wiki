@@ -310,7 +310,7 @@ I go about it like so:
   # make a directory in /tmp where coredumps are written
   # run this as root
   mkdir /tmp/coredump
-  chmod q+w /tmp/coredump
+  chmod a+w /tmp/coredump
   echo "/tmp/coredump/core.%e.%p" > /proc/sys/kernel/core_pattern
 
 
