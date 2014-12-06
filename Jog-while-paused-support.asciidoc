@@ -76,6 +76,7 @@ and state changed from running to paused.
 * reached causes an immediate stop of motion.
 
 Pause, Resume and Step:
+
 * the Axis 'Pause' button causes transition to the paused state at next chance (EMC_TASK_PLAN_PAUSE NML message).
 * The Axis 'Resume from pause' (clicking pause button in paused state) causes transition to the running state (EMC_TASK_PLAN_RESUME NML message).
 * The Axis 'Step' button resumes the pause for the current motion if paused in the initial pause position. If not in the initial pause position, it triggers a return move. (EMC_TASK_PLAN_STEP NML message).
@@ -86,7 +87,7 @@ Pause, Resume and Step:
 ** apply desired offset values to pause-offset*
 ** In state = 1 or 2:
 *** if pause-offset-in-range is true, enable pause-offset-enable -> move starts, state changes to 4 (jogging)
-*** stop current jog: disable pause-offset-enable, curent jog move inprogress stops immediately.
+*** stop current jog: disable pause-offset-enable, current jog move in progress stops immediately.
 ** end of jog move reached: keep pause-offset-enable applied until motion.in-position becomes true.
 ** continuous jogging: keep pause-offset-enabled - any change to pause-offset-* will be honored by a corresponding linear move immediately.
 * for pause, step, resume from HAL use halui.program.pause, halui.program.resume, halui.program.step
