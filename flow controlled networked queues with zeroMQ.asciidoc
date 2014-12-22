@@ -8,9 +8,12 @@ The recommended approach for a flow-controlled queue device with zeroMQ is a htt
 
 == the basic idea in a few steps ==
 
-- consumers register by announcing periodically how many messages they are willing to accept
+- at startup consumers register by signing on to a producer
+- a terminating consumer signs off the queue by sending a signoff message
+- consumers announce how many messages they are willing to accept
 - the producer records announcements, and uses the smallest announcement as the current send window.
-- unresponsive consumers are removed from the consumer table, resulting in unblocking the producer.
+- the producer may probe consumers for credit updates.
+- unresponsive consumers are eventually removed from the consumer table, resulting in unblocking the producer (prevents a queue becoming blocked by a crashed consumer).
 
 == Implementation outline ==
 
@@ -22,26 +25,47 @@ In a distributed scenario, such endpoints might be announced via the zeroconf lo
 
 === Producer ===
 
-- A producer creates a ROUTER socket and binds a zeroMQ endpoint; optionally announcing via zeroconf.
+- A producer creates a ROUTER socket and binds a zeroMQ endpoint (URI); optionally announcing that URI via zeroconf.
 
 === Consumer(s) ===
 
 - Each consumer creates a DEALER socket, and connects to the producer's endpoint (optionally looking up the endpoint via zeroconf).
+- Consumers are expected to use a unique socket identity of the DEALER socket (the default zeroMQ behavior is sufficient here).
 
 === Messages ===
 
 - messages flowing from producer to consumer may have arbitrary format and contents, but are assumed to be in the machinetalk protobuf format: a Container message with a required type field, and arbitrary optional fields as required by using code.
-- the only message type used by the queue device is the MT_CREDIT_PROBE message. 
-- in the consumer-to-producer direction, the only message type used by the queue device is the MT_CREDIT_UPDATE message type, with the _credit_ field filled in.
+- queue operational messages are of type MT_QUEUE_<purpose> and between producer and consumer(s) only, i.e. not to be passed on to using code.
+- producer and consumer(s) inspect the type field of messages flowing by, and act upon queue operational messages (in-band signaling with reserved message types)
+
+=== Message types ===
+
+-  MT_QUEUE_PING          // sent by consumer logging on to queue, and probing liveness of producer
+-  MT_QUEUE_DISCONNECT    // sent by consumer logging off queue
+-  MT_QUEUE_CREDIT_UPDATE // sent by consumer (implies keepalive of consumer)
+-  MT_QUEUE_CREDIT_PROBE  // sent by producer on window-zero, timeout, and QUEUE_PING
 
 === Producer state ===
 
 - For each consumer, the producer keeps a tuple _consumer socket identity_, _unused_credit_, and the _last heard_ timestamp.
-- the producer maintains a message sequence number, and a current window indicator.
+- the producer maintains a message serial, and a current window size indicator.
+
+=== Consumer state ===
+
+- the producer queue identifier (URI)
+- the expected serial number
+- a state indicator (really just ONLINE or PROBING)
 
 == Single-consumer flow - simplified scenario to show the general principle ==
 
 The sequence and window indicators start at zero (these are message, not byte counters). The producer may send messages only if sequence is less than window, and hence starts out in a 'waiting for credit' state.
+
+=== Consumer sign-on phase ===
+
+- A starting consumer starts out in state PROBING.
+- consumer sends periodic MT_QUEUE_PING messages until a MT_QUEUE_CREDIT_PROBE message is received.
+- once that message is received, state transitions to ONLINE.
+
 
 A consumer connecting to a queue is expected to send a MT_CREDIT_UPDATE message to the producer, including a credit field indicating how many messages the consumer is prepared to accept.
 
