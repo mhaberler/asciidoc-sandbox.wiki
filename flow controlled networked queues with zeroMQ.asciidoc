@@ -1,3 +1,7 @@
+= update: it might be possible to achieve the effect with new zeroMQ socket options =
+
+see http://lists.zeromq.org/pipermail/zeromq-dev/2015-January/028097.html
+
 = Scope =
 
 This outline addresses the requirements described in https://github.com/mhaberler/asciidoc-sandbox/wiki/requirements-for-flow-controlled-networked-queues[queue requirements].
