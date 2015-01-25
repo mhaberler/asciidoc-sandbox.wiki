@@ -76,7 +76,7 @@ When using zookeeper, etcd, redis or webis, a client C and Python library must b
 
 The way I am thinking about this can be depicted like so:
 
-image::images/state-replication-toplevel.png[align="center"]
+image::images/state-replication-toplevel.svg[align="center"]
 
 The idea is to provide a selective replication of state (you might think of this as sections with key-value pairs in an ini file). A using party would subscribe to 'its' section, and receive the pertinent set of key-value pairs - on whatever host that party happens to reside.
 
