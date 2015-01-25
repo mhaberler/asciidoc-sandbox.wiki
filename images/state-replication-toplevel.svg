@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created by diasvg.py -->
+<svg width="54.650cm" height="29.375cm" viewBox="9.925 -1.875 64.575 27.500"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+<ellipse cx="39.512" cy="2.356" rx="14.312" ry="4.156" fill="#FFFFFF" stroke="none"  /><ellipse cx="39.512" cy="2.356" rx="14.312" ry="4.156" fill="none" stroke="#000000"  stroke-width="0.150" /><text x="39.512" y="2.551"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+named state</text>
+<rect x="10.000" y="18.000" width="7.000" height="4.425" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="10.000" y="18.000" width="7.000" height="4.425" fill="none" stroke="#000000" stroke-width="0.150" />
+<text x="13.500" y="19.207"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+updater</text>
+<text x="13.500" y="20.008"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+may change</text>
+<text x="13.500" y="20.808"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+k-v-pairs</text>
+<rect x="18.000" y="23.000" width="7.000" height="4.425" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="18.000" y="23.000" width="7.000" height="4.425" fill="none" stroke="#000000" stroke-width="0.150" />
+<text x="21.500" y="25.407"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+updater</text>
+<rect x="39.000" y="18.000" width="7.000" height="4.425" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="39.000" y="18.000" width="7.000" height="4.425" fill="none" stroke="#000000" stroke-width="0.150" />
+<text x="42.500" y="20.407"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+subscriber</text>
+<rect x="45.000" y="14.637" width="7.000" height="5.150" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="45.000" y="14.637" width="7.000" height="5.150" fill="none" stroke="#000000" stroke-width="0.150" />
+<text x="48.500" y="15.808"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+subscriber</text>
+<text x="48.500" y="16.608"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+receives k-v pairs</text>
+<text x="48.500" y="17.408"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+and updates</text>
+<text x="48.500" y="18.208"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+for subscribed</text>
+<text x="48.500" y="19.008"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+topics</text>
+<rect x="28.000" y="19.000" width="7.000" height="8.075" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="28.000" y="19.000" width="7.000" height="8.075" fill="none" stroke="#000000" stroke-width="0.150" />
+<text x="31.500" y="20.833"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+subscriber</text>
+<text x="31.500" y="21.633"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+and</text>
+<text x="31.500" y="22.433"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+updater</text>
+<text x="31.500" y="24.033"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+receives topic</text>
+<text x="31.500" y="24.833"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+receives updates</text>
+<text x="31.500" y="25.633"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+may update</text>
+<line x1="19.687" y1="11.443" x2="15.114" y2="17.925" stroke="#000000" stroke-width="0.150" />
+<polygon fill="#000000" stroke="none" stroke-width="0.150" points="19.903,11.137 19.819,11.690 19.687,11.443 19.411,11.401 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.150"  points="19.903,11.137 19.819,11.690 19.687,11.443 19.411,11.401 "/>
+<line x1="21.436" y1="22.983" x2="23.891" y2="12.291" stroke="#000000" stroke-width="0.150" />
+<polygon fill="#000000" stroke="none" stroke-width="0.150" points="23.975,11.926 24.107,12.469 23.891,12.291 23.619,12.357 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.150"  points="23.975,11.926 24.107,12.469 23.891,12.291 23.619,12.357 "/>
+<line x1="29.813" y1="18.505" x2="29.835" y2="12.249" stroke="#000000" stroke-width="0.150" />
+<polygon fill="#000000" stroke="none" stroke-width="0.150" points="29.812,18.880 29.563,18.379 29.813,18.505 30.063,18.381 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.150"  points="29.812,18.880 29.563,18.379 29.813,18.505 30.063,18.381 "/>
+<ellipse cx="35.202" cy="5.563" rx="14.312" ry="4.156" fill="#FFFFFF" stroke="none"  /><ellipse cx="35.202" cy="5.563" rx="14.312" ry="4.156" fill="none" stroke="#000000"  stroke-width="0.150" /><text x="35.202" y="5.758"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+named state</text>
+<line x1="31.500" y1="19.000" x2="31.488" y2="12.668" stroke="#000000" stroke-width="0.150" />
+<polygon fill="#000000" stroke="none" stroke-width="0.150" points="31.488,12.293 31.739,12.792 31.488,12.668 31.239,12.793 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.150"  points="31.488,12.293 31.739,12.792 31.488,12.668 31.239,12.793 "/>
+<line x1="37.547" y1="11.519" x2="40.510" y2="17.513" stroke="#000000" stroke-width="0.150" />
+<polygon fill="#000000" stroke="none" stroke-width="0.150" points="40.676,17.850 40.230,17.512 40.510,17.513 40.678,17.291 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.150"  points="40.676,17.850 40.230,17.512 40.510,17.513 40.678,17.291 "/>
+<line x1="42.062" y1="10.226" x2="45.225" y2="14.578" stroke="#000000" stroke-width="0.150" />
+<polygon fill="#000000" stroke="none" stroke-width="0.150" points="45.445,14.882 44.949,14.624 45.225,14.578 45.354,14.330 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.150"  points="45.445,14.882 44.949,14.624 45.225,14.578 45.354,14.330 "/>
+<ellipse cx="29.849" cy="8.018" rx="14.312" ry="4.156" fill="#FFFFFF" stroke="none"  /><ellipse cx="29.849" cy="8.018" rx="14.312" ry="4.156" fill="none" stroke="#000000"  stroke-width="0.150" /><text x="29.849" y="7.413"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+named state - </text>
+<text x="29.849" y="8.213"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+&quot;topic&quot;</text>
+<text x="29.849" y="9.013"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+a set of key-value pairs</text>
+<ellipse cx="61.000" cy="3.381" rx="3.500" ry="0.881" fill="#FFFFFF" stroke="none"  /><ellipse cx="61.000" cy="3.381" rx="3.500" ry="0.881" fill="none" stroke="#000000"  stroke-width="0.150" /><ellipse cx="61.000" cy="8.381" rx="3.500" ry="0.881" fill="#FFFFFF" stroke="none"  /><ellipse cx="61.000" cy="8.381" rx="3.500" ry="0.881" fill="none" stroke="#000000"  stroke-width="0.150" /><line x1="57.500" y1="3.381" x2="57.500" y2="8.500" stroke="#000000" stroke-width="0.150" />
+<line x1="64.500" y1="3.500" x2="64.500" y2="8.500" stroke="#000000" stroke-width="0.150" />
+<text x="61.000" y="6.000"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+Persistence</text>
+<ellipse cx="61.000" cy="11.881" rx="3.500" ry="0.881" fill="#FFFFFF" stroke="none"  /><ellipse cx="61.000" cy="11.881" rx="3.500" ry="0.881" fill="none" stroke="#000000"  stroke-width="0.150" /><ellipse cx="61.000" cy="16.881" rx="3.500" ry="0.881" fill="#FFFFFF" stroke="none"  /><ellipse cx="61.000" cy="16.881" rx="3.500" ry="0.881" fill="none" stroke="#000000"  stroke-width="0.150" /><line x1="57.500" y1="11.881" x2="57.500" y2="17.000" stroke="#000000" stroke-width="0.150" />
+<line x1="64.500" y1="12.000" x2="64.500" y2="17.000" stroke="#000000" stroke-width="0.150" />
+<text x="61.000" y="14.500"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="400">
+Configuration</text>
+<line x1="43.390" y1="9.715" x2="57.500" y2="14.440" stroke="#000000" stroke-width="0.150" stroke-dasharray="1.00,0.45,0.10,0.45"/>
+<polyline fill="none" stroke="#000000" stroke-width="0.150"  points="43.784,9.584 43.231,9.662 43.625,10.058 "/>
+<line x1="49.835" y1="5.998" x2="57.165" y2="5.943" stroke="#000000" stroke-width="0.150" stroke-dasharray="1.00,0.45,0.10,0.45"/>
+<polyline fill="none" stroke="#000000" stroke-width="0.150"  points="50.166,5.745 49.668,5.999 50.170,6.245 "/>
+<polyline fill="none" stroke="#000000" stroke-width="0.150"  points="56.834,6.195 57.332,5.942 56.830,5.695 "/>
+<line x1="53.889" y1="3.370" x2="57.211" y2="5.330" stroke="#000000" stroke-width="0.150" stroke-dasharray="1.00,0.45,0.10,0.45"/>
+<polyline fill="none" stroke="#000000" stroke-width="0.150"  points="54.302,3.324 53.744,3.285 54.048,3.755 "/>
+<polyline fill="none" stroke="#000000" stroke-width="0.150"  points="56.798,5.376 57.356,5.415 57.052,4.945 "/>
+</svg>
