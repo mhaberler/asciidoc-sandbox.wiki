@@ -41,7 +41,7 @@ So this step might look like so:
 
   loadrt hal_i2c bus=/dev/i2c-0 enumerate=1
 
-- the instantiation function will take per-device-type parameters, and do 'the right thing', so it would need I2C address and device type as parameter
+- the instantiation function will take per-device-type parameters, and do 'the right thing', so it would need device type as parameter:
 
 - So for instance creating the accelerometer support could look like so:
 
