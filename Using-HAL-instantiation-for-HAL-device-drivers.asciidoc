@@ -55,3 +55,6 @@ So this step might look like so:
 
 In the above example the I2C bus address is implied by the device type (eg 0x68 for the mpu6050), but for other bus systems it could be an instance parameter (e.g. CANbus: 'nodeid=34'). Also, for CANbus the profile supported by the device would be an instance parameter.
 
+=== coding
+
+The instantiation function is the place where device-specific setup happens, so the instance parameter defining the device type drives the setup, and the associated creation of HAL pins. Also, a device-specific thread function is exported, which reads/writes the device and mirrors the resulting values to/from HAL pins.
