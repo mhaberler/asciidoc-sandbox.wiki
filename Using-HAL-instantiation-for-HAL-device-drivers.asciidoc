@@ -5,7 +5,7 @@ https://github.com/machinekit/machinekit/blob/master/src/hal/icomp-example/HAL-i
 
 Many components have been converted to use this feature, and downstream I think this will be the preferred way to write a component.
 
-It only occurred to me later that instantiation also an elegant way to deal with devices as controlled by HAL device drivers, which - other than components - talk to real hardware.
+It only occurred to me later that instantiation also is an elegant way to deal with devices as controlled by HAL device drivers, which - other than components - talk to real hardware.
 
 === the problem: basic plumbing and per-device support
 
