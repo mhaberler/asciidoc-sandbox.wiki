@@ -1,3 +1,10 @@
+
+=== update: please use the NOSIGHDLR feature introduced in commit 59317defb7 ===
+
+When debugging RT as per below, before startup export NOSIGHDLR=1 at the shell level, which greatly eases debugging the demons (haltalk, rtapi_app, webtalk etc) with gdb.
+
+
+
 Issues in RT components are harder to debug than normal user programs, but with the user thread styles it is in fact much easier than with RTAI. This note explains how to debug fatal errors in RT space, either "live" or "post-mortem", provided a core dump is available. I will focus exclusively on userland thread styles (posix, xenomai and rt-preempt).
 
 === The RT demons
@@ -312,7 +319,6 @@ I go about it like so:
   mkdir /tmp/coredump
   chmod a+w /tmp/coredump
   echo "/tmp/coredump/core.%e.%p" > /proc/sys/kernel/core_pattern
-
 
 
 
