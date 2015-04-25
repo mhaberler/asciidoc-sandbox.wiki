@@ -24,7 +24,7 @@ The two aspects mentioned above map nicely onto the two phases of a component li
 - the 'loadrt <driver> <parameters>' step can be used for the basic per-bus plumbing
 - a per-device instantiation step will create the device-specific pins, and tells the code to talk to a specific device in its native format.
 
-=== a made up example ==
+=== a made up example ===
 
 Let's assume an I2C sensor module like this one: http://www.ebay.com/itm/10DOF-IMU-MS5611-HMC5883L-MPU6050-Flight-Control-Sensor-Module-MWC-/221545330943?pt=LH_DefaultDomain_0&hash=item33952178ff
 
