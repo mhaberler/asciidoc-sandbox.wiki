@@ -45,11 +45,13 @@ So this step might look like so:
 
 - So for instance creating the accelerometer support could look like so:
 
-  newinst hal_i2c accel device=mpu6050 # I2C address is 0x68 - fixed by the MPU-6050
+  newinst hal_i2c accel device=mpu6050
   addf accel sensor-thread
 
 - now adding the pressure sensor might look like so:
 
- newinst hal_i2c pressure device=ms5611  # I2C address 
+ newinst hal_i2c pressure device=ms5611
  addf pressure sensor-thread
+
+In the above example the I2C bus address is implied by the device type (eg 0x68 for the mpu6050), but for other bus systems it could be an instance parameter (e.g. CANbus: 'nodeid=34'). Also, for CANbus the profile supported by the device would be an instance parameter.
 
