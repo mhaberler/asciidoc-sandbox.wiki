@@ -4,6 +4,6 @@ One method would be to assemble a variety of fieldbus client devices, connect th
 
 Such a setup might look like so:
 
-image::images/fieldbus-normal.svg[align="center"]
+image::images/fieldbus-normal.png[align="center"]
 
 But - this process likely to be manual, error-prone, tedious, and requiring fieldus interface and dedicated hardware which is likely unavailable in a build environment.
