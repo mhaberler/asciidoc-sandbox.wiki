@@ -1,0 +1,8 @@
+Sooner or later we will have HAL components which talk to fieldbus devices like over CAN/CANopen or other bus connections. This raises the question: how do we test implementations actually work?
+
+One method would be to assemble a variety of fieldbus client devices, connect them, and run a series of tests to verify functionality:
+
+Such a setup might look like so:
+
+
+But - this process likely to be manual, error-prone, tedious, and requiring fieldus interface and dedicated hardware which is likely unavailable in a build environment.
