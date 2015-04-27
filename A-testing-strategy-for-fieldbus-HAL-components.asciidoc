@@ -6,4 +6,30 @@ Such a setup might look like so:
 
 image::images/fieldbus-normal.png[align="center"]
 
-But - this process likely to be manual, error-prone, tedious, and requiring fieldus interface and dedicated hardware which is likely unavailable in a build environment.
+But - this process likely to be manual, error-prone, tedious, and requiring fieldbus interface and dedicated hardware which is likely unavailable in a build environment.
+
+
+=== making a slave dual-use
+
+One of the deliverables of the fieldbus effort would be an embedded CANopen slave, for instance using canopen-node. 
+
+While this would normally run on some embedded target, the CANopen-handling part is in fact generic C. With a small shim layer for the Linux HAL environment, the code for such an embedded client could well be linked to become a proper HAL component.
+
+The 'real' embedded slave would interface to the outside world through I/O pins which connect Leds, switches, motors etc.
+
+The simulated HAL slave however would instead use a set of HAL pins and be a component proper.
+
+In terms of network connection, slave and master would not connect through bus hardware, but the equivalent software loopback interface. SocketCAN supports such a loopback interface, as implemented by the vcan.ko module.
+
+Since now both the master and slave interface through HAL pins, a script (say based on the expanded Python bindings) could interface to those pins and verify functionality.  Such a setup might look like so:
+
+image::images/fieldbus-simulated.png[align="center"]
+
+=== a hypotethical test script
+
+Assuming that changing the master's HAL pins cause a CANopen message exchange with the slave which in turn causes the slave's pins to change, a test script could look like so:
+
+- load the slave component telling it to connect over the loopback interface (eg bus=vcan0)
+- do the same thing for the master component
+- have the test script change some master pins, wait for an appropriate delay for the interaction to finish, then test the slave's HAL pins have assumed the correct value.
+
