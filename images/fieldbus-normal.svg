@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created by diasvg.py -->
+<svg width="46.100cm" height="8.100cm" viewBox="19.950 9.950 66.050 18.050"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+<rect x="20.000" y="10.000" width="11.000" height="8.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="20.000" y="10.000" width="11.000" height="8.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<rect x="31.000" y="10.000" width="13.000" height="8.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="31.000" y="10.000" width="13.000" height="8.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<rect x="44.000" y="10.000" width="6.000" height="8.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="44.000" y="10.000" width="6.000" height="8.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<rect x="55.000" y="10.000" width="11.000" height="8.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="55.000" y="10.000" width="11.000" height="8.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<line x1="50.612" y1="14.000" x2="54.388" y2="14.000" stroke="#000000" stroke-width="0.100" />
+<polygon fill="none" stroke="#000000" stroke-width="0.100"  points="50.612,13.750 50.112,14.000 50.612,14.250 "/>
+<polygon fill="none" stroke="#000000" stroke-width="0.100"  points="54.388,14.250 54.888,14.000 54.388,13.750 "/>
+<text x="51.000" y="13.000"  fill="#000000" text-anchor="start" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+fieldbus</text>
+<text x="45.000" y="14.000"  fill="#000000" text-anchor="start" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+bus interface</text>
+<text x="45.000" y="14.800"  fill="#000000" text-anchor="start" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+(hardware)</text>
+<text x="61.000" y="13.000"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+fieldbus</text>
+<text x="61.000" y="13.800"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+device</text>
+<text x="61.000" y="14.600"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+motion drive</text>
+<text x="61.000" y="15.400"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+IO</text>
+<text x="61.000" y="16.200"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+PLC</text>
+<text x="37.500" y="14.000"  fill="#000000" text-anchor="start" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+HAL Bus driver</text>
+<text x="37.500" y="14.800"  fill="#000000" text-anchor="start" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+component</text>
+<rect x="31.000" y="10.000" width="4.000" height="1.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="31.000" y="10.000" width="4.000" height="1.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<text x="33.000" y="10.500"  fill="#000000" text-anchor="middle" font-size="0.63" font-family="sans" font-style="normal" font-weight="700">
+pin</text>
+<rect x="31.000" y="11.000" width="4.000" height="1.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="31.000" y="11.000" width="4.000" height="1.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<text x="33.000" y="11.500"  fill="#000000" text-anchor="middle" font-size="0.63" font-family="sans" font-style="normal" font-weight="700">
+pin</text>
+<rect x="31.000" y="12.000" width="4.000" height="1.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="31.000" y="12.000" width="4.000" height="1.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<text x="33.000" y="12.500"  fill="#000000" text-anchor="middle" font-size="0.63" font-family="sans" font-style="normal" font-weight="700">
+pin</text>
+<rect x="31.000" y="13.000" width="4.000" height="1.000" fill="#FFFFFF" stroke="none" stroke-width="0"/>
+<rect x="31.000" y="13.000" width="4.000" height="1.000" fill="none" stroke="#000000" stroke-width="0.100" />
+<text x="33.000" y="13.500"  fill="#000000" text-anchor="middle" font-size="0.63" font-family="sans" font-style="normal" font-weight="700">
+pin</text>
+<text x="25.500" y="14.000"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+machinekit</text>
+<text x="25.500" y="14.800"  fill="#000000" text-anchor="middle" font-size="0.80" font-family="sans" font-style="normal" font-weight="700">
+realtime environment</text>
+</svg>

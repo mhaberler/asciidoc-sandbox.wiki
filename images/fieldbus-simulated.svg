@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.0//EN" "http://www.w3.org/TR/2001/PR-SVG-20010719/DTD/svg10.dtd">
+<svg width="31cm" height="19cm" viewBox="398 198 603 363" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g>
+    <rect style="fill: #ffffff" x="400" y="200" width="220" height="360"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="400" y="200" width="220" height="360"/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="620" y="200" width="260" height="160"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="200" width="260" height="160"/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="880" y="200" width="120" height="160"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="880" y="200" width="120" height="160"/>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="620" y="400" width="380" height="160"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="400" width="380" height="160"/>
+  </g>
+  <g>
+    <line style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x1="940" y1="372.236" x2="940" y2="386.773"/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="945,372.236 940,362.236 935,372.236 "/>
+    <polygon style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" points="935,386.773 940,396.773 945,386.773 "/>
+  </g>
+  <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="900" y="260">
+    <tspan x="900" y="260">loopback</tspan>
+    <tspan x="900" y="276">virtual bus</tspan>
+    <tspan x="900" y="292"> interface</tspan>
+    <tspan x="900" y="308">(eg vcan)</tspan>
+    <tspan x="900" y="324"></tspan>
+  </text>
+  <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="750" y="280">
+    <tspan x="750" y="280">HAL Bus driver</tspan>
+    <tspan x="750" y="296">component</tspan>
+  </text>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="200" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="200" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="220">
+      <tspan x="620" y="220"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="210">
+      <tspan x="660" y="210">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="220" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="220" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="240">
+      <tspan x="620" y="240"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="230">
+      <tspan x="660" y="230">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="240" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="240" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="260">
+      <tspan x="620" y="260"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="250">
+      <tspan x="660" y="250">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="260" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="260" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="280">
+      <tspan x="620" y="280"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="270">
+      <tspan x="660" y="270">pin</tspan>
+    </text>
+  </g>
+  <text font-size="12.8" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="510" y="380">
+    <tspan x="510" y="380">machinekit</tspan>
+    <tspan x="510" y="396">realtime environment</tspan>
+    <tspan x="510" y="412"></tspan>
+  </text>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="400" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="400" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="420">
+      <tspan x="620" y="420"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="410">
+      <tspan x="660" y="410">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="420" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="420" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="440">
+      <tspan x="620" y="440"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="430">
+      <tspan x="660" y="430">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="440" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="440" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="460">
+      <tspan x="620" y="460"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="450">
+      <tspan x="660" y="450">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <g>
+      <rect style="fill: #ffffff" x="620" y="460" width="80" height="20"/>
+      <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="620" y="460" width="80" height="20"/>
+    </g>
+    <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="620" y="480">
+      <tspan x="620" y="480"></tspan>
+    </text>
+    <text font-size="10.16" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="660" y="470">
+      <tspan x="660" y="470">pin</tspan>
+    </text>
+  </g>
+  <g>
+    <rect style="fill: #ffffff" x="880" y="400" width="120" height="160"/>
+    <rect style="fill: none; fill-opacity:0; stroke-width: 2; stroke: #000000" x="880" y="400" width="120" height="160"/>
+  </g>
+  <text font-size="12.8" style="fill: #000000;text-anchor:start;font-family:sans-serif;font-style:normal;font-weight:700" x="900" y="460">
+    <tspan x="900" y="460">loopback</tspan>
+    <tspan x="900" y="476">virtual bus</tspan>
+    <tspan x="900" y="492"> interface</tspan>
+    <tspan x="900" y="508">(eg vcan)</tspan>
+    <tspan x="900" y="524"></tspan>
+  </text>
+  <text font-size="12.8" style="fill: #000000;text-anchor:middle;font-family:sans-serif;font-style:normal;font-weight:700" x="760" y="460">
+    <tspan x="760" y="460">Simulated</tspan>
+    <tspan x="760" y="476">slave</tspan>
+    <tspan x="760" y="492">component</tspan>
+    <tspan x="760" y="508"></tspan>
+  </text>
+</svg>
