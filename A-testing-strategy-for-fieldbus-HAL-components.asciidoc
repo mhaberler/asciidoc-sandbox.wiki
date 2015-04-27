@@ -25,7 +25,7 @@ Since now both the master and slave interface through HAL pins, a script (say ba
 
 image::images/fieldbus-simulated.png[align="center"]
 
-=== a hypotethical test script
+=== a hypothetical test script
 
 Assuming that changing the master's HAL pins cause a CANopen message exchange with the slave which in turn causes the slave's pins to change, a test script could look like so:
 
