@@ -9,8 +9,8 @@ The former can be used without regard for the RTAPI mutex. The latter functions 
 
 The legacy method of writing a mutex-protected function was like so (example taken from halcmd_commands.c) - this code retrieves the array of epsilon values from the hal_data shm segment and prints them out, while protecting against simultaneous modification from another thread:
 
-
-````
+[source,c]
+----
 static void print_eps_info(char **patterns)
 {
     rtapi_mutex_get(&(hal_data->mutex));
@@ -22,7 +22,7 @@ static void print_eps_info(char **patterns)
     rtapi_mutex_give(&(hal_data->mutex));
     halcmd_output("\n");
 }
-````
+____
 
 
 Technically this is a `hal_*` function - it acquires and releases the mutex. Note - if called from another function which already holds the mutex, then execution will block at the `rtapi_mutex_get(&(hal_data->mutex))` statement: RTAPI mutexes are not recursive.
