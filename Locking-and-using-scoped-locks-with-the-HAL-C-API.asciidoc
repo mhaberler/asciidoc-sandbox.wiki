@@ -61,5 +61,24 @@ int somefunct(...)
 }
 ----
 
-This is nasty to find, because at the point where the code deadlocks it is hard to tell which previous code failed to release the mutex.
+This is nasty to find, because at the point where the code deadlocks it is hard to tell which previous code failed to release the mutex. The core HAL library was full of such explicit unlocks at exit points (I counted some 95 of them).
+
+=== scoped locks to the remedy
+
+Coding such functions because much more fail-safe if one uses scoped locks. Here is the idea:
+
+[source,c]
+----
+void do_something()
+ {
+    //here in the constructor of scoped_lock, the mutex is locked, 
+    //and a reference to it is kept in the object `lock` for future use
+     scoped_lock lock(shared_mutex_obj);
+
+    //here goes the critical section code
+
+}//<---here : the object `lock` goes out of scope
+ //that means, the destructor of scoped_lock will run.
+ //in the destructor, the mutex is unlocked.
+----
 
