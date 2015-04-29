@@ -164,8 +164,40 @@ Now let's use this for a critical section, which is unlocked on exit - whatever 
 == notes on usage:
 
 - the actual nature and use of the variable with the cleanup attribute is irrelevant to the workings of the method; any scope-local variable does the trick. If there is none, just define one (say an `int foo __attribute__((cleanup(halpr_autorelease_mutex)));`
-- take care that there this variable declaration is immediately follow by `rtapi_mutex_get(&(hal_data->mutex));`
+- take care that there this variable declaration is *immediately* followed by `rtapi_mutex_get(&(hal_data->mutex));` - in particular, no conditional statements which could prevent the lock acquisition!
 - if there is no appropriate block (`{ ... }`) at hand to tack that variable onto, just define one.
 
+== a complete function as an example: hal_inst_delete()
 
+This function can be found in src/hal/lib/hal_instance.c and shows the proper usage of this technique (some comments added):
 
+[source,c]
+----
+int hal_inst_delete(const char *name)
+{
+    // preliminary checks without mutex held
+    CHECK_HALDATA();
+    CHECK_STR(name);
+
+    // this is the critical section, protected by
+    // a scoped lock:
+    {
+	hal_inst_t *inst  __attribute__((cleanup(halpr_autorelease_mutex)));
+	rtapi_mutex_get(&(hal_data->mutex));
+
+	// inst must exist
+	if ((inst = halpr_find_inst_by_name(name)) == NULL) {
+	    HALERR("instance '%s' does not exist", name);
+
+            // the following return statement will cause the
+            // halpr_autorelease_mutex() function to be called
+	    return -ENOENT;
+	}
+	// this does most of the heavy lifting
+	free_inst_struct(inst);
+
+    // the following scope exit als guarantees unlocking of the mutex:
+    }
+    return 0;
+}
+----
