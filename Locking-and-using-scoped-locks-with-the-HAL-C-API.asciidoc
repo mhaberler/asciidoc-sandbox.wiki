@@ -43,12 +43,15 @@ int somefunct(...)
     rtapi_mutex_get(&(hal_data->mutex));
 
     if (condition1...) { // nah, that didnt work
-       rtapi_mutex_give(&(hal_data->mutex)); // MUST release mutex or caller will deadlock
+       // MUST release mutex or calling code will eventually deadlock
+       rtapi_mutex_give(&(hal_data->mutex));
        return -1;
     }
     if (condition2...) { // that didnt work either
-       // ah, we forgot about the mutex: return works fine
-       // BUT the next function trying to rtapi_mutex_get(&(hal_data->mutex))
+       // we forget to release the mutex here
+       // returning per se works fine
+       // BUT the next function trying to
+       // rtapi_mutex_get(&(hal_data->mutex))
        // will deadlock!!
        return -1;
     }
@@ -57,3 +60,6 @@ int somefunct(...)
     return 0;
 }
 ----
+
+This is nasty to find, because at the point where the code deadlocks it is hard to tell which previous code failed to release the mutex.
+
