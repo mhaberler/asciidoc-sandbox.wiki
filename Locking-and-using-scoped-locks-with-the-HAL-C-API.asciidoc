@@ -11,7 +11,6 @@ The legacy method of writing a mutex-protected function was like so (example tak
 
 
 ````
-
 static void print_eps_info(char **patterns)
 {
     rtapi_mutex_get(&(hal_data->mutex));
@@ -24,6 +23,7 @@ static void print_eps_info(char **patterns)
     halcmd_output("\n");
 }
 ````
+
 
 Technically this is a `hal_*` function - it acquires and releases the mutex. Note - if called from another function which already holds the mutex, then execution will block at the `rtapi_mutex_get(&(hal_data->mutex))` statement: RTAPI mutexes are not recursive.
 
