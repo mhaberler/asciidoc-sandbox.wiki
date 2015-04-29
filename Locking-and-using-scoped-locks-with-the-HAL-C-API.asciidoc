@@ -209,7 +209,7 @@ int hal_inst_delete(const char *name)
 
 === Post scriptum: simplifying usage of the above with the WITH_HAL_MUTEX macro
 
-It just occurred to me this could be made easier to use with a creative cpp macro:
+It just occurred to me this could be made easier to use with a creative cpp macro, this is now in the https://github.com/mhaberler/machinekit/tree/halmutex-macro[halmutex-macro branch] which I'll add as a PR:
 
 [source,c]
 ----
