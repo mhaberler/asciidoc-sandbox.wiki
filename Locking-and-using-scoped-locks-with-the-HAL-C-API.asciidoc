@@ -29,5 +29,31 @@ Technically this is a `hal_*` function - it acquires and releases the mutex. Not
 The spectrum of `hal_*` versus `halpr_*` functions is somewhat arbitrary and cumbersome, but overall the following holds:
 
 - when doing a simple inspection of a value, and the value will not impact further execution, it is safe to use `hal_*` functions serially.
-- when doing a more complex flow where one step depends on values from the shared HAL segment as previously retrieved, it is better to acquire the mutex once and exclusively use `halpr_*` type functions. This assures the whole flow is non-interruptible by other threads.
+- when doing a more complex flow where one step depends on values from the shared HAL segment as previously retrieved, it is better to acquire the mutex once and exclusively use `halpr_*` type functions. This assures the whole flow is non-interruptible by other threads. Occasionally this means a suitable `hal_*` function cannot be used since because of the abovementioned deadlock problem; in this case one has to use the underlying `halpr_*` function directly.
 
+
+=== the issue of proper unlocking
+
+The above example is trivial: acquire lock, do its thing, release lock. In a more complex flow, it might be the case that the function holds the lock, and at one or several points it needs to return and hence exit the critical section. In this case, care needs to be taken that *every* exit path from the critical region releases the mutex just before returning - in pseudocode:
+
+[source,c]
+----
+int somefunct(...)
+{
+    rtapi_mutex_get(&(hal_data->mutex));
+
+    if (condition1...) { // nah, that didnt work
+       rtapi_mutex_give(&(hal_data->mutex)); // MUST release mutex or caller will deadlock
+       return -1;
+    }
+    if (condition2...) { // that didnt work either
+       // ah, we forgot about the mutex: return works fine
+       // BUT the next function trying to rtapi_mutex_get(&(hal_data->mutex))
+       // will deadlock!!
+       return -1;
+    }
+
+    rtapi_mutex_give(&(hal_data->mutex));
+    return 0;
+}
+----
