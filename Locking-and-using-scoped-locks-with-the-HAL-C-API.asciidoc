@@ -185,6 +185,10 @@ int hal_inst_delete(const char *name)
 	hal_inst_t *inst  __attribute__((cleanup(halpr_autorelease_mutex)));
 	rtapi_mutex_get(&(hal_data->mutex));
 
+        // here it is safe to use any halpr_* function
+        // do NOT call any hal_* function as these functions will try
+        // to re-acquire the lock and deadlock!
+
 	// inst must exist
 	if ((inst = halpr_find_inst_by_name(name)) == NULL) {
 	    HALERR("instance '%s' does not exist", name);
