@@ -63,9 +63,9 @@ int somefunct(...)
 
 This is nasty to find, because at the point where the code deadlocks it is hard to tell which previous code failed to release the mutex. The core HAL library was full of such explicit unlocks at exit points (I counted some 95 of them).
 
-=== scoped locks to the remedy
+=== scoped locks to the rescue
 
-Coding such functions because much more fail-safe if one uses scoped locks. Here is the idea, taken from http://stackoverflow.com/questions/14276508/how-does-scope-locking-work[stack overflow]:
+Coding such functions becomes much more fail-safe if one uses scoped locks. Here is the idea, taken from http://stackoverflow.com/questions/14276508/how-does-scope-locking-work[stack overflow]:
 
 [source,c]
 ----
@@ -82,7 +82,7 @@ void do_something()
  //in the destructor, the mutex is unlocked.
 ----
 
-That's neat because no matter which way `do_something` is exited, the lock will be released. Unfortunately scoped locks are a C++ feature and the HAL library is in C. But gcc as well as clang have a feature which allows us to simulate a scoped lock in plain C: the scope cleanup attribute, which can be associated with a variable. Citing from gcc docs:
+That's neat because no matter which way `do_something` is exited, the lock will be released. Unfortunately scoped locks are a C++ feature and the HAL library is written in C. But gcc as well as clang have a feature which allows us to simulate a scoped lock in plain C: the scope cleanup attribute, which can be associated with a variable. Citing from gcc docs:
 
 ____
 cleanup (cleanup_function)
@@ -166,6 +166,7 @@ Now let's use this for a critical section, which is unlocked on exit - whatever 
 - the actual nature and use of the variable with the cleanup attribute is irrelevant to the workings of the method; any scope-local variable does the trick. If there is none, just define one (say an `int foo __attribute__((cleanup(halpr_autorelease_mutex)));`
 - take care that there this variable declaration is *immediately* followed by `rtapi_mutex_get(&(hal_data->mutex));` - in particular, no conditional statements which could prevent the lock acquisition!
 - if there is no appropriate block (`{ ... }`) at hand to tack that variable onto, just define one.
+- usage could likely be simplified a bit by a creative cpp macro which declares a temporary variable with the cleanup attribute and locks the HAL mutex
 
 == a complete function as an example: hal_inst_delete()
 
