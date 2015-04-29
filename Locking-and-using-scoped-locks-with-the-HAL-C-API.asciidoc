@@ -115,3 +115,57 @@ before scope
 variable (42) goes out of scope
 after scope
 ----
+
+=== using this technique with rtapi_mutex()
+
+First, we need a scope exit function for the lock. This is already available in the HAL library, and it reads like so:
+
+[source,c]
+----
+void halpr_autorelease_mutex(void *variable)
+{
+    if (hal_data != NULL)
+	rtapi_mutex_give(&(hal_data->mutex));
+    else
+	// programming error
+	HALERR("BUG: halpr_autorelease_mutex called before hal_data inited");
+}
+----
+
+So we actually do not care about the variable which has the cleanup attribute, we just unlock the hal_data mutex.
+
+Now let's use this for a critical section, which is unlocked on exit - whatever the exit path is. To do so, we use a C block (`{ ... }`) to delineate the critical section:
+
+[source,c]
+----
+....
+{
+    // declare a scope-local variable with a cleanup handler
+    int somevar __attribute__((cleanup(halpr_autorelease_mutex)));
+    // immediately after the declaration, acquire the mutex:
+    rtapi_mutex_get(&(hal_data->mutex));
+
+    // critical section, now we can leave the scope any way we want
+    // and the mutex will be released properly:
+
+    if (condition1...) { // nah, that didnt work
+       // this exits scope, so the cleanup function will be called
+       // automatically - so we cannot forget to release the mutex
+       return -1; 
+    }
+    if (condition2...) { 
+       return -2; // same here
+    }
+}
+// and if we 'fall through' to here,
+// that is a scope exit as well, so again the mutex is unlocked
+----
+
+== notes on usage:
+
+- the actual nature and use of the variable with the cleanup attribute is irrelevant to the workings of the method; any scope-local variable does the trick. If there is none, just define one (say an `int foo __attribute__((cleanup(halpr_autorelease_mutex)));`
+- take care that there this variable declaration is immediately follow by `rtapi_mutex_get(&(hal_data->mutex));`
+- if there is no appropriate block (`{ ... }`) at hand to tack that variable onto, just define one.
+
+
+
