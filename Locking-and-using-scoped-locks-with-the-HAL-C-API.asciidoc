@@ -65,8 +65,7 @@ This is nasty to find, because at the point where the code deadlocks it is hard 
 
 === scoped locks to the remedy
 
-Coding such functions because much more fail-safe if one uses scoped locks. Here is the idea, taken from :
-[stack overflow](http://stackoverflow.com/questions/14276508/how-does-scope-locking-work):
+Coding such functions because much more fail-safe if one uses scoped locks. Here is the idea, taken from http://stackoverflow.com/questions/14276508/how-does-scope-locking-work[stack overflow]:
 
 [source,c]
 ----
@@ -82,4 +81,13 @@ void do_something()
  //that means, the destructor of scoped_lock will run.
  //in the destructor, the mutex is unlocked.
 ----
+
+That's neat because no matter which way `do_something` is exited, the lock will be released. Unfortunately scoped locks are a C++ feature and the HAL library is in C. But gcc as well as clang have a feature which allows us to simulate a scoped lock in plain C: the scope cleanup attribute, which can be associated with a variable. Citing from gcc docs:
+
+____
+cleanup (cleanup_function)
+The cleanup attribute runs a function when the variable goes out of scope. This attribute can only be applied to auto function scope variables; it may not be applied to parameters or variables with static storage duration. The function must take one parameter, a pointer to a type compatible with the variable. The return value of the function (if any) is ignored.
+____
+
+ __attribute__((cleanup(some variable)));
 
