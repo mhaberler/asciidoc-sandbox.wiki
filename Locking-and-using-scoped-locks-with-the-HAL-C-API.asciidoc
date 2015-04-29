@@ -11,6 +11,7 @@ The legacy method of writing a mutex-protected function was like so (example tak
 
 
 ````
+
 static void print_eps_info(char **patterns)
 {
     rtapi_mutex_get(&(hal_data->mutex));
