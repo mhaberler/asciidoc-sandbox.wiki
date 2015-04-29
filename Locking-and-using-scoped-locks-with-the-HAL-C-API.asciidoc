@@ -206,6 +206,38 @@ int hal_inst_delete(const char *name)
 }
 ----
 
+=== using this technique in Cython
+
+The HAL bindings need access to `halpr_*` functions a lot. Here's a usage example for scoped locks in Cython (from src/hal/cython/machinekit/hal_compdict.pyx):
+
+[source,python]
+----
+cdef list comp_names():
+    names = []
+
+    with HALMutex():
+        rc = halpr_foreach_comp(NULL,  _collect_comp_names, <void *>names);
+        if rc < 0:
+            raise RuntimeError("comp_names: halpr_foreach_comp failed %d: %s" %
+                               (rc, hal_lasterror()))
+    return names
+----
+
+and the definition of the scoped lock class (src/hal/cython/machinekit/hal.pyx):
+
+[source,python]
+----
+@cython.final
+cdef class HALMutex(object):
+
+    def  __enter__(self):
+        rtapi_mutex_get(&hal_data.mutex)
+        return hal_data.mutex
+
+    def __exit__(self,exc_type, exc_value, exc_tb):
+        rtapi_mutex_give(&hal_data.mutex)
+        return 0
+----
 
 === Post scriptum: simplifying usage of the above with the WITH_HAL_MUTEX macro
 
