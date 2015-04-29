@@ -110,9 +110,8 @@ int main(void) {
 }
 ----
 which will print:
-
-````
+----
 before scope
 variable (42) goes out of scope
 after scope
-````
+----
