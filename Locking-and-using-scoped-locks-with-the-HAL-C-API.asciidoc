@@ -86,8 +86,33 @@ That's neat because no matter which way `do_something` is exited, the lock will 
 
 ____
 cleanup (cleanup_function)
+
 The cleanup attribute runs a function when the variable goes out of scope. This attribute can only be applied to auto function scope variables; it may not be applied to parameters or variables with static storage duration. The function must take one parameter, a pointer to a type compatible with the variable. The return value of the function (if any) is ignored.
 ____
 
- __attribute__((cleanup(some variable)));
+Here's a usage example:
 
+[source,c]
+----
+#include <stdio.h>
+
+void scoped(int * pvariable) {
+    printf("variable (%d) goes out of scope\n", *pvariable);
+}
+
+int main(void) {
+    printf("before scope\n");
+    {
+        int watched __attribute__((cleanup (scoped)));
+        watched = 42;
+    }
+    printf("after scope\n");
+}
+----
+which will print:
+
+````
+before scope
+variable (42) goes out of scope
+after scope
+````
