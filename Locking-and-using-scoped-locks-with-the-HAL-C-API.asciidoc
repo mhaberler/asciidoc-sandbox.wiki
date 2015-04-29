@@ -1,0 +1,32 @@
+HAL library functions which inspect or modify HAL objects must be secured against simultaneous access by different threads. There is a single, global mutex for protection: `hal_data->mutex` .
+
+The legacy HAL C API divides functions into two categories:
+
+- functions which acquire the RTAPI mutex (hal_* functions), and release it before returning
+- functions which assume the caller holds the RTAPI mutex (halpr_* functions)
+
+The former can be used without regard for the RTAPI mutex. The latter functions require the lock to be acquired by the caller, and released when done.
+
+The legacy method of writing a mutex-protected function was like so (example taken from halcmd_commands.c) - this code retrieves the array of epsilon values from the hal_data shm segment and prints them out, while protecting against simultaneous modification from another thread:
+
+`````
+static void print_eps_info(char **patterns)
+{
+    rtapi_mutex_get(&(hal_data->mutex));
+    int i;
+
+    halcmd_output("Epsilon\tValue\n");
+    for (i = 0; i < MAX_EPSILON; i++)
+	halcmd_output("%-d\t%f\n", i, hal_data->epsilon[i]);
+    rtapi_mutex_give(&(hal_data->mutex));
+    halcmd_output("\n");
+}
+`````
+
+Technically this is a `hal_*` function - it acquires and releases the mutex. Note - if called from another function which already holds the mutex, then execution will block at the `rtapi_mutex_get(&(hal_data->mutex))` statement: RTAPI mutexes are not recursive.
+
+The spectrum of `hal_*` versus `halpr_*` functions is somewhat arbitrary and cumbersome, but overall the following holds:
+
+- when doing a simple inspection of a value, and the value will not impact further execution, it is safe to use `hal_*` functions serially.
+- when doing a more complex flow where one step depends on values from the shared HAL segment as previously retrieved, it is better to acquire the mutex once and exclusively use `halpr_*` type functions. This assures the whole flow is non-interruptiple by other threads.
+
