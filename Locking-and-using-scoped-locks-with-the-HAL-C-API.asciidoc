@@ -90,7 +90,7 @@ cleanup (cleanup_function)
 The cleanup attribute runs a function when the variable goes out of scope. This attribute can only be applied to auto function scope variables; it may not be applied to parameters or variables with static storage duration. The function must take one parameter, a pointer to a type compatible with the variable. The return value of the function (if any) is ignored.
 ____
 
-Here's a usage example:
+Here's a usage example - go ahead and try it to get the hang of it:
 
 [source,c]
 ----
