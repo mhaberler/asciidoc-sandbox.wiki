@@ -7,7 +7,7 @@ The legacy HAL C API divides functions into two categories:
 
 The former can be used without regard for the RTAPI mutex. The latter functions require the lock to be acquired by the caller, and released when done.
 
-The legacy method of writing a mutex-protected function was like so (example taken from halcmd_commands.c) - this code retrieves the array of epsilon values from the hal_data shm segment and prints them out, while protecting against simultaneous modification from another thread:
+The legacy method of writing a mutex-protected function was like so (example taken from halcmd_commands.c) - this code walks the array of epsilon values from the hal_data shm segment and prints them out, while protecting against simultaneous modification from another thread:
 
 [source,c]
 ----
@@ -29,5 +29,5 @@ Technically this is a `hal_*` function - it acquires and releases the mutex. Not
 The spectrum of `hal_*` versus `halpr_*` functions is somewhat arbitrary and cumbersome, but overall the following holds:
 
 - when doing a simple inspection of a value, and the value will not impact further execution, it is safe to use `hal_*` functions serially.
-- when doing a more complex flow where one step depends on values from the shared HAL segment as previously retrieved, it is better to acquire the mutex once and exclusively use `halpr_*` type functions. This assures the whole flow is non-interruptiple by other threads.
+- when doing a more complex flow where one step depends on values from the shared HAL segment as previously retrieved, it is better to acquire the mutex once and exclusively use `halpr_*` type functions. This assures the whole flow is non-interruptible by other threads.
 
