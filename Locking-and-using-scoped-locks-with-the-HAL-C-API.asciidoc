@@ -65,7 +65,8 @@ This is nasty to find, because at the point where the code deadlocks it is hard 
 
 === scoped locks to the remedy
 
-Coding such functions because much more fail-safe if one uses scoped locks. Here is the idea:
+Coding such functions because much more fail-safe if one uses scoped locks. Here is the idea, taken from :
+[stack overflow](http://stackoverflow.com/questions/14276508/how-does-scope-locking-work):
 
 [source,c]
 ----
