@@ -3,9 +3,9 @@ HAL library functions which inspect or modify HAL objects must be secured agains
 The legacy HAL C API divides functions into two categories:
 
 - functions which acquire the RTAPI mutex (hal_* functions), and release it before returning
-- functions which assume the caller holds the RTAPI mutex (halpr_* functions)
+- functions which assume the caller holds the HAL mutex (halpr_* functions)
 
-The former can be used without regard for the RTAPI mutex. The latter functions require the lock to be acquired by the caller, and released when done.
+The former can be used without regard for the HAL mutex. The latter functions require the lock to be acquired by the caller, and released when done.
 
 The legacy method of writing a mutex-protected function was like so (example taken from halcmd_commands.c) - this code walks the array of epsilon values from the hal_data shm segment and prints them out, while protecting against simultaneous modification from another thread:
 
@@ -24,7 +24,7 @@ static void print_eps_info(char **patterns)
 }
 ----
 
-Technically this is a `hal_*` function - it acquires and releases the mutex. Note - if called from another function which already holds the mutex, then execution will block at the `rtapi_mutex_get(&(hal_data->mutex))` statement: RTAPI mutexes are not recursive.
+Technically this is a `hal_*` function - it acquires and releases the mutex. Note - if called from another function which already holds the mutex, then execution will block at the `rtapi_mutex_get(&(hal_data->mutex))` statement: mutexes as provided by RTAPI are not recursive.
 
 The spectrum of `hal_*` versus `halpr_*` functions is somewhat arbitrary and cumbersome, but overall the following holds:
 
