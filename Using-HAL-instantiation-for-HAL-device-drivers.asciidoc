@@ -71,6 +71,8 @@ This could be mitigated by the following technique:
 - the platform-dependent code for dealing with a particular interface is farmed out into a vtable
 - the same technique is applied for each peripheral.
 
+What needs to be added is two vtable definitions, one being the API for the platform interface, and one as the API for the per-device interface; this API will very likely look very similar like the kernel device switch model.
+
 So the HAL commands to load such a vtable-based driver might look like so:
 
   # platform-specific I2C module:
@@ -88,5 +90,9 @@ So the HAL commands to load such a vtable-based driver might look like so:
   # target-specific vtable for this peripheral:
   newinst i2c mpu6050 vtable=MPU6050
 
-Admittedly this is very similar to Linux device driver assembly - hopefully also in its flexibility.
+Admittedly this is very similar to Linux device driver assembly - hopefully also in its flexibility: it should now be possible to write a HAL driver for a certain peripheral without assuming a particular host interface. It should also be possible to add a new platform driver which automatically enables usage of *all existing peripheral drivers* for the new platform without any further changes.
+
+
+
+The following in should now be possible
 
