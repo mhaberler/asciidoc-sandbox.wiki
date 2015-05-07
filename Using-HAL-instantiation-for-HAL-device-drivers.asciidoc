@@ -58,3 +58,35 @@ In the above example the I2C bus address is implied by the device type (eg 0x68 
 === coding
 
 The instantiation function is the place where device-specific setup happens, so the instance parameter defining the device type drives the setup, and the associated creation of HAL pins. Also, a device-specific thread function is exported, which reads/writes the device and mirrors the resulting values to/from HAL pins.
+
+
+=== make it modular: extending the range of devices by vtable modules
+
+The above technique has two obvious disadvantages:
+
+- the code will likely support only a particular platform (like the I2C interface provided by the Raspberry SoC, the TI Sitara processor etc)
+- all the code dealing with  particular peripherals (above example: MPU6050, HMC5883L, and MS5611) will be compiled in and loaded whether used or not
+
+This could be mitigated by the following technique:
+- the platform-dependent code for dealing with a particular interface is farmed out into a vtable
+- the same technique is applied for each peripheral.
+
+So the HAL commands to load such a vtable-based driver might look like so:
+
+  # platform-specific I2C module:
+  # the next module will export a vtable called 'i2c-0'
+  loadrt rpi-i2c bus=/dev/i2c-0 vtable=i2c-0
+
+  # target-specific module for the MPU6050 accelerometer/gyro:
+  # this exports a vtable called MPU6050
+  loadrt MPU6050
+
+  # the generic I2C component using the platform-specific vtable:
+  loadrt i2c platform=i2c-0
+
+  # for each peripheral serviced, instantiate i2c, passing the
+  # target-specific vtable for this peripheral:
+  newinst i2c mpu6050 vtable=MPU6050
+
+Admittedly this is very similar to Linux device driver assembly - hopefully also in its flexibility.
+
