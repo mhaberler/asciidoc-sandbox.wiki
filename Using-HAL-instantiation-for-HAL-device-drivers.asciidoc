@@ -94,5 +94,3 @@ Admittedly this is very similar to Linux device driver assembly - hopefully also
 
 
 
-The following in should now be possible
-
