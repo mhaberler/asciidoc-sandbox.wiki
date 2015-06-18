@@ -1,6 +1,7 @@
 these are notes on how to generate clock interrupts for Mesanet PCI cards, with the intent to make them work with https://github.com/machinekit/machinekit/issues/687[external thread clocking feature].
 
 this is based on a extended exchange with Peter Wallace of Mesanet - thanks, Peter!
+
 === status ===
 
 hostmot2 drivers do not as of now generate interrupts in any flavor (kernel or userland threads). However, (at least) PC cards are able to do so. Looking at the http://freeby.mesanet.com/regmap[HostMot2 Register map] we find:
