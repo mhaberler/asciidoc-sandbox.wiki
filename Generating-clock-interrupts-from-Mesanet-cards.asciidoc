@@ -7,6 +7,7 @@ this is based on a extended exchange with Peter Wallace of Mesanet - thanks, Pet
 hostmot2 drivers do not as of now generate interrupts in any flavor (kernel or userland threads). However, (at least) PC cards are able to do so. Looking at the http://freeby.mesanet.com/regmap[HostMot2 Register map] we find:
 
  
+----
 
  0x0A00  IRQStatus
 
@@ -23,6 +24,8 @@ hostmot2 drivers do not as of now generate interrupts in any flavor (kernel or u
 
  0x0B00  ClearIRQ: Writes here clear IRQ
 
+
+----
 
 
 so to generate interrupts we need to unmask the low level interrupt by
