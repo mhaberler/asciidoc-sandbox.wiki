@@ -6,24 +6,24 @@ this is based on a extended exchange with Peter Wallace of Mesanet - thanks, Pet
 
 hostmot2 drivers do not as of now generate interrupts in any flavor (kernel or userland threads). However, (at least) PC cards are able to do so. Looking at the http://freeby.mesanet.com/regmap[HostMot2 Register map] we find:
 
-````
+ 
 
-0x0A00  IRQStatus
+ 0x0A00  IRQStatus
 
-Bit 2..4  Select which timer is used as IRQ  source:
-000 = Timer Reference
-001 = Timer1
-010 = Timer2
-011 = Timer3
-100 = Timer4
+ Bit 2..4  Select which timer is used as IRQ  source:
+ 000 = Timer Reference
+ 001 = Timer1
+ 010 = Timer2
+ 011 = Timer3
+ 100 = Timer4
 
-Bit 1 = Irq mask: 0 = masked
+ Bit 1 = Irq mask: 0 = masked
 
-Bit 0 = IRQ status (R/W)
+ Bit 0 = IRQ status (R/W)
 
-0x0B00  ClearIRQ: Writes here clear IRQ
+ 0x0B00  ClearIRQ: Writes here clear IRQ
 
-````
+
 
 so to generate interrupts we need to unmask the low level interrupt by
 setting the mask bit  ( bit 1 @ 0x0A00 ) true
