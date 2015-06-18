@@ -130,7 +130,7 @@ mesaflash --device 5i25 --wpo 0x0a00=0x0
 - the output from the uio program should stop
 
 
-==== what#s left
+==== what is left
 
 wrap this into a PCI RTDM kernel driver, and integrate into the hal-triggers branch.
 
