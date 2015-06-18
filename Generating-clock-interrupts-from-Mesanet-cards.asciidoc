@@ -6,7 +6,6 @@ this is based on a extended exchange with Peter Wallace of Mesanet - thanks, Pet
 
 hostmot2 drivers do not as of now generate interrupts in any flavor (kernel or userland threads). However, (at least) PC cards are able to do so. Looking at the http://freeby.mesanet.com/regmap[HostMot2 Register map] we find:
 
- 
 ----
 
  0x0A00  IRQStatus
@@ -41,7 +40,7 @@ Also, we need a PCI driver which registers the card, registers and enables an in
 - machinekit installed on the x86 platform
 - make sure card is recognized:
 
-`````
+----
 # lspci -v
 ....
 04:00.0 DPIO module: Device 2718:5125 (rev 01)
@@ -49,7 +48,7 @@ Also, we need a PCI driver which registers the card, registers and enables an in
 	Flags: medium devsel, IRQ 18
 	Memory at d0600000 (32-bit, non-prefetchable) [size=64K]
 	Kernel driver in use: uio_pci_generic
-`````
+----
 
 (2718 is the Mesanet PCI vendor ID)
  
@@ -61,7 +60,7 @@ Also, we need a PCI driver which registers the card, registers and enables an in
 - verify it works with your card, for instance: sudo mesaflash --device 5i25 --readhmid
 - flash it like so:
 
-`````
+----
 root@dumpster:/home/mah/external-clocking# mesaflash --device 5i25 --verbose --write 7i76x2d.bit
 Checking file... OK
   File type: BIT file
@@ -81,55 +80,59 @@ Programming EEPROM sectors starting from 0x80000...
 Board configuration updated successfully.
 
 You must power cycle board or use --reload command to load updated firmware.
-`````
+----
 
 - power cycle the box to activate the new firmware
 - load the UIO driver and verify it did:
 
-`````
+----
 # modprobe uio_pci_generic
 # lsmod
 Module                  Size  Used by
 uio_pci_generic        12432  1
-`````
+----
 
 - bind the UIO driver to the mesanet card: 
-`````
+----
  echo "2718 5125" > /sys/bus/pci/drivers/uio_pci_generic/new_id
-``````
+----
 - verify the UIO driver has registered the interrupt for the Mesanet card: 
-`````
+----
 # grep uio /proc/interrupts
   18:          1          0     290700          0   IO-APIC-fasteoi   uio_pci_generic
-`````
+----
 - now start a machinekit config which uses the Mesanet card, I used configs/hm2-stepper
 - run the UIO test program from above as root:
-`````
+----
 # ./uio
 Started uio test driver.
-`````
+----
 - from a separate root window, enable the low-level interrupt by
-`````
+----
 mesaflash --device 5i25 --wpo 0x0a00=0x02
-`````
+----
 - the uio program should generate lots of output showing it received the interrupts:
-`````
+----
 ...
 Interrupts: 884164
 Interrupts: 884165
 Interrupts: 884166
 Interrupts: 884167
 Interrupts: 884168
-`````
+----
 
 
 - disable interrupts by:
-`````
+----
 mesaflash --device 5i25 --wpo 0x0a00=0x0
 
-`````
+----
 - the output from the uio program should stop
 
+
+==== what#s left
+
+wrap this into a PCI RTDM kernel driver, and integrate into the hal-triggers branch.
 
 
 
