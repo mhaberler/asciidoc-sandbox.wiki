@@ -22,6 +22,7 @@ Bit 1 = Irq mask: 0 = masked
 Bit 0 = IRQ status (R/W)
 
 0x0B00  ClearIRQ: Writes here clear IRQ
+
 `````
 
 so to generate interrupts we need to unmask the low level interrupt by
@@ -57,7 +58,7 @@ Also, we need a PCI driver which registers the card, registers and enables an in
 - verify it works with your card, for instance: sudo mesaflash --device 5i25 --readhmid
 - flash it like so:
 
-````
+`````
 root@dumpster:/home/mah/external-clocking# mesaflash --device 5i25 --verbose --write 7i76x2d.bit
 Checking file... OK
   File type: BIT file
@@ -77,10 +78,11 @@ Programming EEPROM sectors starting from 0x80000...
 Board configuration updated successfully.
 
 You must power cycle board or use --reload command to load updated firmware.
-````
+`````
 
 - power cycle the box to activate the new firmware
 - load the UIO driver and verify it did:
+
 `````
 # modprobe uio_pci_generic
 # lsmod
