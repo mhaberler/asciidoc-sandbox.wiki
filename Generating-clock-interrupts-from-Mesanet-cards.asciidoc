@@ -132,7 +132,8 @@ mesaflash --device 5i25 --wpo 0x0a00=0x0
 
 ==== what is left
 
-wrap this into a PCI RTDM kernel driver, and integrate into the hal-triggers branch.
+- document how to verify the board firmware is capable of the DPLL feature (Peter?)
+- wrap this into a PCI RTDM kernel driver, and integrate into the hal-triggers branch.
 
 
 
