@@ -1,0 +1,77 @@
+machinekit uses the  https://travis-ci.org/ for continuous integration and package builds.
+
+.Flow - in a nutshell:
+
+A pull request is posted, to or merged into https://github.com/machinekit/machinekit
+This PR triggers the travis integration as defined by https://github.com/machinekit/machinekit/blob/master/.travis.yml, using supporting scripts in https://github.com/machinekit/machinekit/tree/master/.travis
+packages are built for a merge only; for a mere pull request, only regression tests are run.
+If regressions pass, and the debian packages build successfully, packages uploaded from travis to the distribution host and (currently) to packagecloud.io
+On these hosts, packages are signed and made available for download via apt-get.
+
+
+Setup on the distribution host:
+
+There are four docker containers controlled by https://github.com/kinsamanka/mkdebs/blob/master/docker-compose.yml, named data, sftp, reprepro and web
+
+
+to view them, run “docker ps”: 
+
+56a8a3392d4f        nginx                                     "nginx -g 'daemon off"   5 weeks ago         Up 5 weeks          0.0.0.0:9080->80/tcp, 0.0.0.0:9443->443/tcp   mk_web_server
+b8daa26cafba        mkdebs_reprepro                           "/bin/sh -c /run.sh"     5 weeks ago         Up 15 minutes                                                     mk_reprepro
+d98a875452b1        mkdebs_sftp                               "/bin/sh -c '/run.sh "   5 weeks ago         Up 5 weeks          0.0.0.0:9022->22/tcp                          mk_sftp_server
+
+data is essentially being a folder, not a process - just a container for storing data that is being shared between the 3 containers
+
+mkdebs_sftp runs the sftp server accepting incoming packages from travis
+mkdebs_reprepro  signs the packages and inserts the packages into the repo hierarchy
+nginx serves http requests from apt-get
+
+The docker containers start automatically after a reboot because of these lines:
+https://github.com/kinsamanka/mkdebs/blob/master/docker-compose.yml#L8
+https://github.com/kinsamanka/mkdebs/blob/master/docker-compose.yml#L20
+https://github.com/kinsamanka/mkdebs/blob/master/docker-compose.yml#L34
+
+as long as docker starts on reboot, the containers will be started automatically
+
+
+
+IP address setup on the distribution host (assuming shorewall):
+
+Docker containers live in the dock zone, virtual interface docker0, 172.17.0.1/16.
+The public IP address used for the sftp and nginx containers: 86.59.12.252 on eth0 .
+
+To make the web and sftp container reachable, masquerading is used: 
+
+mah2:/etc/shorewall# cat masq
+#INTERFACE:DEST         SOURCE
+eth0                    172.17.0.0/16
+
+Requests for port 22 and 80 on the public IP address are redirected to ports 9022 and 9080 in the masqueraded nework:
+
+/etc/shorewall/rules:
+#
+#       - 9080, 9443 is where nginx listens and requests to 80/443 are forwarded to 9080/9443
+#       - 9022 is for the sftp server
+ACCEPT          net     fw:86.59.12.252 tcp     80
+ACCEPT          net     fw:86.59.12.252 tcp     443
+ACCEPT          net     fw:86.59.12.252 tcp     9022
+ACCEPT          net     fw:86.59.12.252 tcp     9080
+REDIRECT        net     9080    tcp 80  -       86.59.12.252
+ACCEPT          net     fw:86.59.12.252 tcp     9443
+REDIRECT        net     9443    tcp 443 -       86.59.12.252
+ACCEPT          net     fw:86.59.12.252         icmp
+REJECT          net     fw:86.59.12.252         tcp
+
+
+
+Replicating the distribution host setup:
+
+- install docker and make sure docker starts automatically on reboot
+install docker-compose
+clone the repo https://github.com/kinsamanka/mkdebs and follow the instructions in README.md
+open up the according to the above IP setup instructions
+
+
+Setting up a signing key for reprepro:
+
+terra incognita for me.
