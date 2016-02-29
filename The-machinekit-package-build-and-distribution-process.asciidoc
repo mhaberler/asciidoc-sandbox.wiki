@@ -1,9 +1,9 @@
-machinekit uses the  https://travis-ci.org/ for continuous integration and package builds.
+machinekit uses the https://travis-ci.org/[Travis service] for continuous integration and package builds.
 
 ==== Flow - in a nutshell:
 
 . A pull request is posted, to or merged into https://github.com/machinekit/machinekit
-. this PR triggers the [travis integration as defined here]( https://github.com/machinekit/machinekit/blob/master/.travis.yml), using [these supporting scripts](https://github.com/machinekit/machinekit/tree/master/.travis).
+. this PR triggers the  https://github.com/machinekit/machinekit/blob/master/.travis.yml[travis integration as defined here], using https://github.com/machinekit/machinekit/tree/master/.travis[these supporting scripts].
 . packages are built for a merge only; for a mere pull request, only regression tests are run.
 . If regressions pass, and the debian packages build successfully, packages uploaded from travis to the distribution host and (currently) to packagecloud.io
 . On these hosts, packages are signed and made available for download via apt-get.
@@ -11,7 +11,7 @@ machinekit uses the  https://travis-ci.org/ for continuous integration and packa
 
 === Setup on the distribution host:
 
-There are four docker containers controlled by https://github.com/kinsamanka/mkdebs/blob/master/docker-compose.yml, named data, sftp, reprepro and web
+There are four docker containers controlled by https://github.com/machinekit/mk_deb_server/blob/master/docker-compose.yml, named data, sftp, reprepro and web
 
 
 to view them, run “docker ps”: 
@@ -22,7 +22,7 @@ d98a875452b1        mkdebs_sftp                               "/bin/sh -c '/run.
 ----
 data is essentially being a folder, not a process - just a container for storing data that is being shared between the 3 containers
 
-- mkdebs_sftp runs the sftp server accepting incoming packages from travis, listening on port 9022 - see [matching travis config](https://travis-ci.org/machinekit/machinekit/settings)
+- mkdebs_sftp runs the sftp server accepting incoming packages from travis, listening on port 9022 - see https://travis-ci.org/machinekit/machinekit/settings[matching travis config]
 - mkdebs_reprepro  signs the packages and inserts the packages into the repo hierarchy
 - nginx serves http requests from apt-get
 
@@ -69,7 +69,7 @@ REJECT          net     fw:86.59.12.252         tcp
 
 - install docker and make sure docker starts automatically on reboot
 install docker-compose
-- clone the repo https://github.com/kinsamanka/mkdebs and follow the instructions in README.md
+- clone the repo https://github.com/machinekit/mk_deb_server and follow the instructions in README.md
 - open up the firewall according to the above IP setup instructions
 
 
