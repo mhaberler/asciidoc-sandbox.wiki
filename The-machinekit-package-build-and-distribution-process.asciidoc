@@ -22,7 +22,7 @@ d98a875452b1        mkdebs_sftp                               "/bin/sh -c '/run.
 ----
 data is essentially being a folder, not a process - just a container for storing data that is being shared between the 3 containers
 
-- mkdebs_sftp runs the sftp server accepting incoming packages from travis
+- mkdebs_sftp runs the sftp server accepting incoming packages from travis, listening on port 9022 - see [matching travis config](https://travis-ci.org/machinekit/machinekit/settings)
 - mkdebs_reprepro  signs the packages and inserts the packages into the repo hierarchy
 - nginx serves http requests from apt-get
 
