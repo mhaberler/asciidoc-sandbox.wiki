@@ -75,4 +75,21 @@ install docker-compose
 
 === Setting up a signing key for reprepro:
 
-TBD
+The current master key is 43ddf224, see http://keyserver.ubuntu.com/pks/lookup?op=vindex&search=0x31b5958f43ddf224&fingerprint=on&exact=on
+
+Signing happens with a subkey, which needs to be exported to `/home/bin/mk_repo/keys/no_passwd_reprepro.key`.
+
+This subkey may not have a passphrase. Current subkey id is 499BE968 .
+
+==== Generating a new signing subkey
+
+Cheatsheet for key owner only (that'd be me).
+In case the current subkey is compromised:
+
+Using the keyring containing 43ddf224:
+
+- revoke the current signing subkey
+- generate a new subkey of 43ddf224 for signing (DSA, 2048)
+- export the updated 43ddf224 public key in the keyservers
+- export that new signing subkey in ascii-armor into no_passwd_reprepro.key
+- transfer key to serving host into `/home/bin/mk_repo/keys/`
