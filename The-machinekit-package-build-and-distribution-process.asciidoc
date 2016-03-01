@@ -75,4 +75,4 @@ install docker-compose
 
 === Setting up a signing key for reprepro:
 
-terra incognita for me.
+TBD
