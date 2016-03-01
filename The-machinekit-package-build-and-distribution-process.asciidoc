@@ -92,4 +92,12 @@ Using the keyring containing 43ddf224:
 - generate a new subkey of 43ddf224 for signing (DSA, 2048)
 - export the updated 43ddf224 public key in the keyservers
 - export that new signing subkey in ascii-armor into no_passwd_reprepro.key
+
+
+-- gpg --export-secret-subkeys --export-options export-reset-subkey-passwd <subkey-id> >signing.key
+-- gpg --armor --output no_passwd_reprepro.key --export-secret-subkeys <subkey>!
+
 - transfer key to serving host into `/home/bin/mk_repo/keys/`
+
+- tell clients to update: `apt-key adv --keyserver keyserver.ubuntu.com --recv 43DDF224`
+
