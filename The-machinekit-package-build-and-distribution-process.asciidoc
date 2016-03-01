@@ -91,6 +91,8 @@ Using the keyring containing 43ddf224:
 - revoke the current signing subkey
 - generate a new subkey of 43ddf224 for signing (DSA, 2048)
 - export the updated 43ddf224 public key in the keyservers
+
+gpg --keyserver keyserver.ubuntu.com --send-key 43ddf224
 - export that new signing subkey in ascii-armor into no_passwd_reprepro.key
 
 
