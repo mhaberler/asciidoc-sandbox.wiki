@@ -16,20 +16,20 @@ so post setup, to make a user fall into his chroot, just add this user to the sf
 `/etc/ssh/sshd_config`:
 
 `````
-# assume special port is 4222
+# assume special port is 9422
 Port 22
-Port 4222  # if listening on all interfaces
+Port 9422  # if listening on all interfaces
 # Use these options to restrict which interfaces/protocols sshd will bind to
 #ListenAddress ::
 #ListenAddress 0.0.0.0
 # if listening just on a specific IP and the special port, comment out above 'Port 4222' and use:
-ListenAddress 172.16.0.20:4222
+ListenAddress 172.16.0.20:9422
 
 #Subsystem sftp /usr/lib/openssh/sftp-server
 
 Subsystem sftp internal-sftp
 Match LocalAddress 172.16.0.20  # match inbound interface
-Match LocalPort 4222            # match inbound port
+Match LocalPort 9422            # match inbound port
 Match Group sftponly            # match user's group membership
         PermitRootLogin no  # paranoia
         ForceCommand internal-sftp
