@@ -32,6 +32,7 @@ Match LocalAddress 172.16.0.20  # match inbound interface
 Match LocalPort 9422            # match inbound port
 Match Group sftponly            # match user's group membership
         PermitRootLogin no  # paranoia
+        PasswordAuthentication yes
         ForceCommand internal-sftp
         ChrootDirectory %h      # force chroot to /home/<user>
         X11Forwarding no
