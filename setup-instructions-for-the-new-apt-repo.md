@@ -1,3 +1,5 @@
+## SFTP setup
+
 Overall plan:
 
 - have an internal-sftp SSH subsystem in /etc/ssh/sshd_config
@@ -64,4 +66,31 @@ now connect:
 sftp -P <special port> mkjail@<special IP>
 cd incoming
 put somefile
+`````
+
+## Apache setup
+
+`````
+<VirtualHost FIXME:80 >
+
+   	ServerName static.machinekit.io
+   	ServerAdmin postmaster@machinekit.io
+
+	DocumentRoot /home/mk_repo/archive
+
+	<Directory /home/mk_repo/archive>
+		Options All
+		AllowOverride All
+		Require all granted
+	</Directory>
+
+
+	# Possible values include: debug, info, notice, warn, error, crit,
+	# alert, emerg.
+	LogLevel info
+	CustomLog /var/log/apache2/mk-static.access.log combined
+	ErrorLog  /var/log/apache2/mk-static.error.log
+
+
+</VirtualHost>
 `````
