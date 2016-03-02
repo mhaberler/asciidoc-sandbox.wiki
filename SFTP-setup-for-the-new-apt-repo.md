@@ -53,7 +53,7 @@ adduser mkjail
 addgroup mkjail sftponly
 chown root.root /home/mkjail
 mkdir /home/mkjail/incoming
-chgrp mkjail.mkjail /home/mkjail/incoming
+chown mkjail.mkjail /home/mkjail/incoming
 ````
 
 now connect:
