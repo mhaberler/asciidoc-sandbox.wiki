@@ -43,6 +43,7 @@ Match Group sftponly            # match user's group membership
 so incantations are:
 
 - add above to /etc/ssh/sshd_config
+- test the config with `sshd -t` - no output: good to go
 - `sudo systemctl restart sshd.service`
 - check /var/log/daemon.log and /var/log/auth.log that normal ssh login and sftp from non-jail users still works
 - assure firewall has special port accessible (eg in /etc/shorewall/rules)
