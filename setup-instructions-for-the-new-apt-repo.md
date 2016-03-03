@@ -1,8 +1,8 @@
 ## Flow overview
 
 - build artefacts are uploaded from travis-ci with sftp, using the mkjail user
-- the files are deposited in `$MKJAIL/shared/incoming/machinekit.machinekit_master_<NUM1>.<NUM2>.tgz`,
-   `$MKJAIL/shared/info/info/machinekit.machinekit_master_<NUM1>.<NUM2>` and   `$MKJAIL/shared/info/info/machinekit.machinekit_master_<NUM1>.<NUM2>._(passed|failed)` respectively
+- the files are deposited in `$MKJAIL/shared/incoming/machinekit.machinekit_master_<TRAVIS_BRANCH>.< TRAVIS_JOB_NUMBER >.tgz`,
+   `$MKJAIL/shared/info/info/machinekit.machinekit_master_<TRAVIS_BRANCH>.<TRAVIS_JOB_NUMBER >` and   `$MKJAIL/shared/info/info/machinekit.machinekit_master_<TRAVIS_BRANCH>.< TRAVIS_JOB_NUMBER >._(passed|failed)` respectively
 - the `$MKJAIL/shared/info/` directory is watched with `inoticoming` for changes - on change, the reprepro processing script is executed
 - reprepro deposits packages in the archive tree and updates and signs the repo metadata
 - the webserver sits on the archive subtree and just serves files therein request by apt-get.
