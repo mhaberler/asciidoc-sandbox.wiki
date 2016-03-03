@@ -79,7 +79,7 @@ adduser mkjail
 addgroup mkjail sftponly
 chown root.root /home/mkjail
 mkdir -p /home/mkjail/shared/incoming /home/mkjail/shared/info
-chown mkjail.mkjail /home/mkjail/shared
+chown -R mkjail.mkjail /home/mkjail/shared
 ````
 
 now connect:
