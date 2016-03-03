@@ -10,23 +10,60 @@
 ## Directory structure
 
 `/home/mkjail` - the sftp jail home
+
 `/home/mkjail/shared/info`, `/home/mkjail/shared/incoming` - spool directories for sftp uploads
 
 `/home/debrepo` - the reprepo user
+
 `/home/debrepo/conf` - reprepo options, crontab entry, service entry,distributions.in template
+
 `/home/debrepo/config.sh` - shell variables containing directory layout
+
 `/home/debrepo/data` - reprepo db directory
+
 `/home/debrepo/keys/no_passwd_reprepro.key` - metadata signing key
+
 `/home/debrepo/scripts/cleanup.sh` - cleanup script called by cron
+
 `/home/debrepo/scripts/run.sh` - inoticoming watcher - sets up stuff then waits for sftp'd files
+
 `/home/debrepo/scripts/process.sh` - fired off by inoticoming to process an upload
+
 `/home/debrepo/scripts/manual_upload.sh` - for remote use - manually insert a .deb via sftp
+
 `/home/debrepo/scripts/import.sh` - mass import from existing pools hierarchy, imports debs and dsc's
 
 ## Users and permissions
 
 - sftp handling: user `mkjail`, login shell `/bin/false`,  groups `mkjail sftponly` (see below, sftponly forces chroot on login)
 - reprepro processing: user `debrepo`, login shell `/bin/false`, groups `debrepo mkjail` (mkjail - such that it can remove files from `$MKJAIL/shared` when done)
+
+## systemd service - jailwatch
+
+This service keeps the `inoticoming` watcher running on the sftp spool directory:
+
+`````
+[Service]
+Type=simple
+User=debrepo
+Group=mkjail
+Restart=always
+RestartSec=10
+ExecStart=/home/debrepo/scripts/run.sh
+
+[Install]
+WantedBy=multi-user.target
+`````
+
+Install with:
+
+`````
+sudo cp /home/debrepo/conf/jailwatch.service /etc/systemd/system
+systemctl daemon-reload
+systemctl enable jailwatch
+systemctl start jailwatch
+systemctl status jailwatch
+`````
 
 ## Cleanup jobs - cron
 
