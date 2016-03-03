@@ -64,7 +64,7 @@ now connect:
 
 `````
 sftp -P <special port> mkjail@<special IP>
-cd incoming
+cd shared/incoming
 put somefile
 `````
 
