@@ -147,6 +147,14 @@ cd shared/incoming
 put somefile
 `````
 
+## Manual remote package upload
+
+For the occasional package upload, use like so:
+
+`scripts/manual_upload.sh -i <directory with debs> -d <wheezy|jessie|raspbian> -w PASSWORD HOST`
+
+
+
 ## Apache setup
 
 `````
