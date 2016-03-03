@@ -10,7 +10,7 @@
 ## Users and permissions
 
 - sftp handling: user `mkjail`, login shell `/bin/false`,  groups `mkjail sftponly` (see below, sftponly forces chroot on login)
-- reprepro processing: user `mkrepo` groups `mkrepo mkjail` (mkjail - such that it can remove files from `$MKJAIL/shared` when done)
+- reprepro processing: user `debrepo`, login shell `/bin/false`, groups `debrepo mkjail` (mkjail - such that it can remove files from `$MKJAIL/shared` when done)
 
 ## Cleanup jobs - cron
 
