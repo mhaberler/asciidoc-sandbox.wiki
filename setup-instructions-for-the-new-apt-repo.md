@@ -56,8 +56,8 @@ addgroup sftponly
 adduser mkjail
 addgroup mkjail sftponly
 chown root.root /home/mkjail
-mkdir /home/mkjail/incoming
-chown mkjail.mkjail /home/mkjail/incoming
+mkdir -p /home/mkjail/shared/incoming /home/mkjail/shared/info
+chown mkjail.mkjail /home/mkjail/shared
 ````
 
 now connect:
