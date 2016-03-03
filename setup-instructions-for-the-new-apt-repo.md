@@ -58,7 +58,7 @@ WantedBy=multi-user.target
 Install with:
 
 `````
-sudo cp /home/debrepo/conf/jailwatch.service /etc/systemd/system
+cp /home/debrepo/conf/jailwatch.service /etc/systemd/system
 systemctl daemon-reload
 systemctl enable jailwatch
 systemctl start jailwatch
