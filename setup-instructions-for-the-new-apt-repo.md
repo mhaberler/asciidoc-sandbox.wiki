@@ -74,7 +74,8 @@ systemctl status jailwatch
 ## Logs
 - sftp: `tail -f /var/log/auth.log`
 - reprepro processing: `tail -f /var/log/auth.log`
-- web access: `tail -f /var/log/auth.log`
+- www access: `tail -f deb.machinekit.io.access.log`
+- www errors: `tail -f deb.machinekit.io.errors.log`
 
 ## SFTP setup
 
