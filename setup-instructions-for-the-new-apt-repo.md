@@ -7,6 +7,19 @@
 - reprepro deposits packages in the archive tree and updates and signs the repo metadata
 - the webserver sits on the archive subtree and just serves files therein request by apt-get.
 
+## Users and permissions
+
+- sftp handling: user `mkjail` groups `mkjail sftponly` (see below, sftponly forces chroot on login)
+- reprepro processing: user `mkrepo` groups `mkrepo mkjail` (mkjail - such that it can remove files from `$MKJAIL/shared` when done
+
+## Cleanup jobs - cron
+
+xxx
+
+## Logs
+
+TBD
+
 ## SFTP setup
 
 Overall plan:
