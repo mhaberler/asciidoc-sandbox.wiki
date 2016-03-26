@@ -43,7 +43,7 @@ dd if=<u-boot-build-directory>/u-boot-with-spl.sfp of=/dev/sdb1 bs=512 conv=notr
 Install as desired to the second partition.
 
 # Files in /boot
-By default u-boot will load from boot:
+By default u-boot will load from /boot:
 
 - `socfpga.rbf` - the FPGA bit file
 - `socfpga.dtb` - device tree blob
