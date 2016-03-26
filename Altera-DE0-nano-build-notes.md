@@ -125,3 +125,99 @@ Kernel image @ 0x1000000 [ 0x000000 - 0x354160 ]
 Starting kernel ...
 
 `````
+
+
+# Things to do on first boot
+
+This assumes a serial console is connected.
+
+Break into the uboot prompt by hitting return during startup.
+
+First erase any environment settings with `env default -a` .
+
+Running `printenv` should now show the compiled-in defaults.
+
+Next, set the MAC address: `setenv ethaddr fc:aa:14:7d:03:f6`   
+(when making up a MAC address, make sure bits 0 and 1 of the third byte are zero).
+
+Run `saveenv` to store the MAC address permanently.
+
+`````
+ 
+U-Boot SPL 2016.03-00004-g02e456f (Mar 26 2016 - 15:48:59)
+drivers/ddr/altera/sequencer.c: Preparing to start memory calibration
+drivers/ddr/altera/sequencer.c: CALIBRATION PASSED
+drivers/ddr/altera/sequencer.c: Calibration complete
+Trying to boot from MMC
+ 
+ 
+U-Boot 2016.03-00004-g02e456f (Mar 26 2016 - 15:48:59 +0100)
+ 
+CPU:   Altera SoCFPGA Platform
+FPGA:  Altera Cyclone V, SE/A4 or SX/C4, version 0x0
+BOOT:  SD/MMC Internal Transceiver (3.0V)
+       Watchdog enabled
+I2C:   ready
+DRAM:  1 GiB
+MMC:   dwmmc0@ff704000: 0
+In:    serial
+Out:   serial
+Err:   serial
+Model: Terasic DE0-Nano(Atlas)
+Net:   eth0: ethernet@ff702000
+Hit any key to stop autoboot:  0 
+=> 
+=> env default -a
+## Resetting to default environment
+=> setenv ethaddr  fc:aa:14:7f:e6:8d
+=> saveenv
+Saving Environment to MMC...
+Writing to MMC(0)... done
+=> 
+`````
+
+# Listing the contents of /boot
+`````
+=> run lsboot
+<DIR>       4096 .
+<DIR>       4096 ..
+<DIR>       4096 uboot
+         3490144 zImage
+           42061 socfpga.dts
+           19446 socfpga.dtb
+         1555496 socfpga.rbf
+         3490144 vmlinuz-4.4.4-rt11-ga161eb3
+           66308 config-4.4.4-rt11-ga161eb3
+         3437784 zImage.44-mib
+           19446 socfpga_cyclone5_de0_sockit.dtb
+            2227 socfpga_cyclone5_de0_sockit.dts
+           62404 config-3.10.37-ltsi-rt37-05841-g81c6be3
+           21547 socfpga.dtb.44-mib
+           19742 socfpga_cyclone5.dtb
+         1548685 System.map-4.4.4-rt11-ga161eb3
+         3552688 vmlinuz-3.10.37-ltsi-rt37-05841-g81c6be3
+            3681 socfpga_cyclone5.dts
+         2584418 initrd.img-3.10.37-ltsi-rt37-05841-g81c6be3
+         1413694 System.map-3.10.37-ltsi-rt37-05841-g81c6be3
+             245 uEnv.txt
+``````
+
+
+# Merge in contents of /boot/uEnv.txt to see the changes:
+
+`run loadbootenv`
+
+`run importbootenv`
+
+`````
+
+=> print uenvcmd
+## Error: "uenvcmd" not defined  <--------------- no compiled-in default
+=> run loadbootenv 
+245 bytes read in 36 ms (5.9 KiB/s)
+=> run importbootenv
+Importing environment from /boot/uEnv.txt ...
+=> print uenvcmd    
+uenvcmd=echo "testing uenvcmd..."; <--------------- now set from /boot/uEnv.txt
+=> 
+````
