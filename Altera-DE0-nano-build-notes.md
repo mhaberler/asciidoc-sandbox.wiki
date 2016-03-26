@@ -80,3 +80,48 @@ see also: https://gist.github.com/17twenty/2718613
 # exercise uenvcmd - just demonstrating it's executed; could be an arbitrary boot command
 uenvcmd=echo "testing uenvcmd..."; 
 `````
+
+boot log:
+`````
+[ 1129.589509] reboot: Restarting system
+ 
+U-Boot SPL 2016.03-00004-g02e456f (Mar 26 2016 - 15:48:59)
+drivers/ddr/altera/sequencer.c: Preparing to start memory calibration
+drivers/ddr/altera/sequencer.c: CALIBRATION PASSED
+drivers/ddr/altera/sequencer.c: Calibration complete
+Trying to boot from MMC
+ 
+ 
+U-Boot 2016.03-00004-g02e456f (Mar 26 2016 - 15:48:59 +0100)
+ 
+CPU:   Altera SoCFPGA Platform
+FPGA:  Altera Cyclone V, SE/A4 or SX/C4, version 0x0
+BOOT:  SD/MMC Internal Transceiver (3.0V)
+       Watchdog enabled
+I2C:   ready
+DRAM:  1 GiB
+MMC:   dwmmc0@ff704000: 0
+In:    serial
+Out:   serial
+Err:   serial
+Model: Terasic DE0-Nano(Atlas)
+Net:   eth0: ethernet@ff702000
+Hit any key to stop autoboot:  0 
+1555496 bytes read in 164 ms (9 MiB/s)
+245 bytes read in 36 ms (5.9 KiB/s)
+Loaded environment from uEnv.txt
+Importing environment from /boot/uEnv.txt ...
+Running uenvcmd: echo testing uenvcmd...; ...
+testing uenvcmd...
+1555496 bytes read in 165 ms (9 MiB/s)
+3490144 bytes read in 347 ms (9.6 MiB/s)
+19446 bytes read in 19 ms (999 KiB/s)
+Kernel image @ 0x1000000 [ 0x000000 - 0x354160 ]
+## Flattened Device Tree blob at 00000100
+   Booting using the fdt blob at 0x000100
+   reserving fdt memory region: addr=0 size=1000
+   Loading Device Tree to 03ff8000, end 03fffbf5 ... OK
+ 
+Starting kernel ...
+
+`````
