@@ -29,6 +29,7 @@ make mrproper
 make socfpga_de0_nano_soc_defconfig
 make
 # this leaves u-boot-with-spl.sfp in the current directory
+# Size is ca 700kB so a 1MB partition A2 is fine
 ````
 
 # Installing u-boot
