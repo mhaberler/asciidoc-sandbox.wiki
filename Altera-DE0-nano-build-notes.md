@@ -81,7 +81,7 @@ see also: https://gist.github.com/17twenty/2718613
 uenvcmd=echo "testing uenvcmd..."; 
 `````
 
-boot log:
+boot log with above line:
 `````
 [ 1129.589509] reboot: Restarting system
  
