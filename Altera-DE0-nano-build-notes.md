@@ -1,35 +1,82 @@
-# u-boot
+# Preparing the SD image
 
-assumes arm host.
+The layout is:
+- a 1MB size partition with ID A2 which contains u-boot-with-spl.sfp . The primary boot loader looks for a
+partition with ID A2 and transfers control there.
+- the root partition (ext4).
 
 ````
-apt install device-tree-compiler
-git clone git://git.denx.de/u-boot.git
-cd u-boot/
-git checkout v2016.03 -b tmp
-
-make mrproper
-make socfpga_de0_nano_soc_defconfig
-make u-boot-with-spl.sfp
-
 root@j1900:/# fdisk /dev/sdb
-
-Welcome to fdisk (util-linux 2.25.2).
-Changes will remain in memory only, until you decide to write them.
-Be careful before using the write command.
-
-
-Command (m for help): p
-Disk /dev/sdb: 3.7 GiB, 3997171712 bytes, 7806976 sectors
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-Disklabel type: dos
-Disk identifier: 0xd68e23ba
-
+..
 Device     Boot Start     End Sectors  Size Id Type
 /dev/sdb1        2048    4095    2048    1M a2 unknown
 /dev/sdb2        4096 7806975 7802880  3.7G 83 Linux
+````
 
-dd if=/tmp/xxx/u-boot-with-spl.sfp of=/dev/sdb1 bs=512 conv=notrunc
-```
+# Building u-boot
+
+Stock v2016.03 u-boot with environment settings in `include/configs/socfpga_de0_nano_soc.h``
+.
+
+This assumes the build happens on an arm host.
+
+````
+apt install device-tree-compiler
+git clone -b v2016.03-terasic-de0-nano-machinekit --single-branch https://github.com/mhaberler/u-boot
+cd u-boot/
+
+make mrproper
+make socfpga_de0_nano_soc_defconfig
+make
+# this leaves u-boot-with-spl.sfp in the current directory
+````
+
+# Installing u-boot
+
+DD u-boot to the partition with ID A2:
+
+````
+dd if=<u-boot-build-directory>/u-boot-with-spl.sfp of=/dev/sdb1 bs=512 conv=notrunc
+````
+
+# Root filesystem
+Install as desired to the second partition.
+
+# Files in /boot
+By default u-boot will load from boot:
+
+- `socfpga.rbf` - the FPGA bit file
+- `socfpga.dtb` - device tree blob
+- `zImage` - the kernel
+
+These defaults can be changed by editing `/boot/uEnv.txt` - example:
+
+`````
+boot@arm:/home/debian# cat /boot/uEnv.txt 
+
+
+# compiled-in u-boot defaults:
+#fdtimage=socfpga.dtb
+#fpgaimage=socfpga.rbf
+#bootimage=zImage
+
+# Alternatives
+#fdtimage=socfpga_cyclone5.dtb
+#fpgaimage=socfpga.rbf
+#bootimage=vmlinuz-3.10.37-ltsi-rt37-05841-g81c6be3
+ 
+#fdtimage=socfpga.dtb
+#fpgaimage=socfpga.rbf
+#bootimage=vmlinuz-4.4.4-rt11-ga161eb3
+`````
+
+# uenvcmd - overriding the boot command from uEnv.txt
+
+This u-boot handles `uenvcmd` like the Beaglebone u-boot - if this macro is present, it is executed after consulting the environment. Can be used to completely override the boot command from uEnv.txt - no fiddling with the u-boot environment necessary.
+
+see also: https://gist.github.com/17twenty/2718613 
+
+`````
+# exercise uenvcmd - just demonstrating it's executed; could be an arbitrary boot command
+uenvcmd=echo "testing uenvcmd..."; 
+`````
