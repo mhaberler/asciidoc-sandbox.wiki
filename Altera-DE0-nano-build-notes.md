@@ -28,7 +28,7 @@ cd u-boot/
 
 make mrproper
 make socfpga_de0_nano_soc_defconfig
-make
+make   # -j4
 # this leaves u-boot-with-spl.sfp in the current directory
 # Size is ca 700kB so a 1MB partition A2 is fine
 ````
@@ -37,12 +37,36 @@ make
 
 DD u-boot to the partition with ID A2:
 
+`partition_name` would be typically `/dev/sdb1` if the SD card is mounted on say an USB SD adapter on a PC,
+and `/dev/mmcblk0p1` if doing on the running target
 ````
-dd if=<u-boot-build-directory>/u-boot-with-spl.sfp of=/dev/sdb1 bs=512 conv=notrunc
+dd if=<u-boot-build-directory>/u-boot-with-spl.sfp of=partition_name bs=512 conv=notrunc
 ````
 
 # Root filesystem
-Install as desired to the second partition.
+Install as desired to the second partition. I formatted as ext4.
+
+I used https://rcn-ee.com/rootfs/eewiki/minfs/debian-8.3-minimal-armhf-2016-01-25.tar.xz as a starting point - contents:
+
+`````
+
+mah@j1900:~/sd$ tar Jtvf debian-8.3-minimal-armhf-2016-01-25.tar.xz
+drwxr-xr-x jenkins/jenkins   0 2016-01-25 17:01 ./debian-8.3-minimal-armhf-2016-01-25/
+-rw-r--r-- jenkins/jenkins  15 2016-01-25 17:01 ./debian-8.3-minimal-armhf-2016-01-25/user_password.list
+-rw-r--r-- jenkins/jenkins 1675 2016-01-25 17:01 ./debian-8.3-minimal-armhf-2016-01-25/image-builder.project
+-rw-r--r-- jenkins/jenkins 369920000 2016-01-25 17:01 ./debian-8.3-minimal-armhf-2016-01-25/armhf-rootfs-debian-jessie.tar
+`````
+Extract, and extract armhf-rootfs-debian-jessie.tar onto partition 2.
+
+This image does not have a kernel; for a start I manually copied over zImage from Michael's beta image. Once booted, add the machinekit deb repo and install the proper kernel:
+
+`````
+cat /etc/apt/sources.list.d/debmk.list
+deb http://deb.machinekit.io/debian jessie main
+
+apt-get update
+apt-get install linux-headers-3.10.37-ltsi-rt37-05841-g81c6be3 linux-image-3.10.37-ltsi-rt37-05841-g81c6be3
+`````
 
 # Files in /boot
 By default u-boot will load from /boot:
