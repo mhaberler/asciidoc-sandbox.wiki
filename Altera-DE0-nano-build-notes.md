@@ -23,7 +23,7 @@ This assumes the build happens on an arm host.
 
 ````
 apt install device-tree-compiler
-git clone -b v2016.03-terasic-de0-nano-machinekit --single-branch https://github.com/mhaberler/u-boot
+git clone -b v2016.03-terasic-de0-nano-machinekit-squashed --single-branch https://github.com/mhaberler/u-boot
 cd u-boot/
 
 make mrproper
