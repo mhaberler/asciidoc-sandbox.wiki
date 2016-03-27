@@ -68,6 +68,10 @@ apt-get update
 apt-get install linux-headers-3.10.37-ltsi-rt37-05841-g81c6be3 linux-image-3.10.37-ltsi-rt37-05841-g81c6be3
 `````
 
+Also, install the DKMS packages for the hm2reg_uio and adcreg kernel drivers:
+
+`apt-get install  hm2reg-uio-dkms   adcreg-dkms`
+
 # Files in /boot
 By default u-boot will load from /boot:
 
