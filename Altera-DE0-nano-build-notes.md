@@ -2,9 +2,10 @@
 
 The layout is:
 - a 1MB size partition with ID A2 which contains u-boot-with-spl.sfp . The primary boot loader looks for a
-partition with ID A2 and transfers control there.
+partition with ID A2 and transfers control there. 
 - the root partition (ext4).
 
+Read up on a good [overview of the socfpga boot process](http://xillybus.com/tutorials/u-boot-image-altera-soc).
 ````
 root@j1900:/# fdisk /dev/sdb
 ..
