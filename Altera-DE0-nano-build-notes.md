@@ -251,3 +251,12 @@ Importing environment from /boot/uEnv.txt ...
 uenvcmd=echo "testing uenvcmd..."; <--------------- now set from /boot/uEnv.txt
 => 
 ````
+
+# Altera Software Installation
+
+Quartus Prime Lite Edition, v15.1 currently QuartusSetup-15.1.2.193-linux.run
+SoC Embedded Design Suite, v15.1, currently SoCEDSSetup-15.1.0.185-linux.run
+
+
+hints: http://www.alterawiki.com/wiki/SoCEDSGettingStarted
+http://www.armadeus.com/wiki/index.php?title=Quartus_installation_on_Linux
