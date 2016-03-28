@@ -26,3 +26,8 @@ mah@cubox-i:~/omap-image-builder/deploy/debian-8.3-machinekit-armhf-2016-03-28$
 `````
 
 
+#extracting root fs
+
+`	tar --numeric-owner --preserve-permissions --verbose -xf "${DIR}/${ROOTFS}" -C ${TEMPDIR}/disk/`
+
+
