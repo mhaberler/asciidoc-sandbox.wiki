@@ -1,3 +1,9 @@
+# The plan for producing initial machinekit SD images
+
+- build all non-stock debian packages and add them to http://debian.machinekit.io
+- use https://github.com/RobertCNelson/omap-image-builder
+- all binaries needed for that build process but not available in package repos are put up in github repos (u-boot, dtb/dts, FPGA images), the omap-image-builder scripts pull these together to finalize the image
+
 # Preparing the SD image
 
 The layout is:
