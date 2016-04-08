@@ -44,7 +44,7 @@ dd if=<u-boot-build-directory>/u-boot-with-spl.sfp of=partition_name bs=512 conv
 ````
 
 # Root filesystem
-Install as desired to the second partition. I formatted as ext4.
+Install as desired to the second partition. I formatted as ext4. NB: debian stretch introduced default options for mkfs.ext4 which the current u-boot ext4 source cannot handle: https://github.com/RobertCNelson/omap-image-builder/commit/333ac2d31558f144e87e99cf93514997baf5684a
 
 I used https://rcn-ee.com/rootfs/eewiki/minfs/debian-8.3-minimal-armhf-2016-01-25.tar.xz as a starting point - contents:
 
