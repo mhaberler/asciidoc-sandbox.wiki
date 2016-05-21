@@ -4,7 +4,7 @@ this is based on a extended exchange with Peter Wallace of Mesanet - thanks, Pet
 
 === status ===
 
-hostmot2 drivers do not as of now generate interrupts in any flavor (kernel or userland threads). However, (at least) PC cards are able to do so. Looking at the http://freeby.mesanet.com/regmap[HostMot2 Register map] we find:
+hostmot2 drivers do not as of now supports interrupts in any flavor (kernel or userland threads). However, (at least) PC cards are able to do so. Looking at the http://freeby.mesanet.com/regmap[HostMot2 Register map] we find:
 
 ----
 
